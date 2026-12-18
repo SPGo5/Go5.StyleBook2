@@ -1,0 +1,279 @@
+<!-- === FILE: SPGo Style Book (reading edition)  |  REPO: Go5.StyleBook2  |  upload it as "index.html" in that repo, next to SPGO-STYLEBOOK.txt === -->
+<!--
+  WHAT THIS PAGE IS: the readable, full-screen version of the SPGo style book.
+  ONE SOURCE: all the words live in SPGO-STYLEBOOK.txt (same folder). This page only READS that file and formats it. To change the book, change the txt and upload it; this page never needs to change.
+  WHAT IT SHOWS: defined terms in a box · every colour code in its own colour with a copy button · every font in its true form · live samples drawn with the real shared styles.
+  Shared design (for the live samples): https://spgo5.github.io/Go5.SHARED/spgo-core.css
+  The page's own layout rules below all start with  sb-  (they belong to this reading page only, never to an app).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SPGo Style Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:wght@300;400;600;700&family=Quattrocento+Sans:wght@400;700&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&family=Klee+One&family=Ma+Shan+Zheng&family=Iansui&family=New+Tegomin&family=Love+You+Like+A+Sister&family=Corinthia&family=Grey+Qo&family=Orbitron:wght@700&family=IM+Fell+English&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://spgo5.github.io/Go5.SHARED/spgo-core.css">
+<style>
+  :root { --sb-bg: #070b2a; --sb-panel: #0d1340; --sb-line: #1c2766; --sb-text: #e6e9ff; --sb-dim: #9aa3d6; --sb-sky: #00BFFF; --sb-side: 300px; }
+  html, body { background: var(--sb-bg); color: var(--sb-text); font-family: 'Crimson Pro', Georgia, serif; font-size: 17px; line-height: 1.65; }
+  html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+
+  /* top bar */
+  .sb-top { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: rgba(7,11,42,0.94); border-bottom: 1px solid var(--sb-line); backdrop-filter: blur(6px); }
+  .sb-top-title { font-family: 'Cinzel', serif; font-weight: 700; font-size: 18px; letter-spacing: .06em; color: #f5f0e8; white-space: nowrap; }
+  .sb-top-space { flex: 1; }
+  .sb-find { width: 230px; max-width: 38vw; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--sb-line); background: #0a0f36; color: var(--sb-text); font: 16px 'Crimson Pro', serif; }
+  .sb-find:focus { outline: 2px solid var(--sb-sky); }
+  .sb-tbtn { height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--sb-line); background: #111952; color: var(--sb-text); font: 600 14px 'Crimson Pro', serif; cursor: pointer; white-space: nowrap; }
+  .sb-tbtn:hover { border-color: var(--sb-sky); }
+  .sb-menu-btn { display: none; }
+
+  /* side contents */
+  .sb-side { position: fixed; top: 58px; left: 0; bottom: 0; width: var(--sb-side); overflow-y: auto; padding: 18px 14px 40px 18px; border-right: 1px solid var(--sb-line); background: #080d33; z-index: 40; }
+  .sb-side h4 { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .08em; color: var(--sb-dim); margin: 14px 0 6px; text-transform: uppercase; }
+  .sb-side a { display: block; color: var(--sb-text); text-decoration: none; padding: 3px 8px; border-radius: 5px; font-size: 15px; line-height: 1.35; }
+  .sb-side a:hover { background: rgba(0,191,255,0.14); }
+  .sb-side a.sb-s-h2 { font-family: 'Cinzel', serif; font-weight: 600; font-size: 15px; margin-top: 12px; color: #f5f0e8; }
+  .sb-side a.sb-s-term { padding-left: 22px; color: #c9d0ff; font-size: 14.5px; }
+  .sb-side a.sb-hide { display: none; }
+  .sb-none { color: var(--sb-dim); font-size: 14px; padding: 6px 8px; display: none; }
+
+  /* main reading column */
+  .sb-main { margin-left: var(--sb-side); padding: 86px 34px 120px; }
+  .sb-col { max-width: 940px; margin: 0 auto; }
+  .sb-col h1 { font-family: 'Cinzel', serif; font-weight: 700; font-size: 48px; line-height: 1.15; color: #f5f0e8; letter-spacing: .02em; margin: 6px 0 22px; }
+  .sb-col h2 { font-family: 'Cinzel', serif; font-weight: 700; font-size: 34px; line-height: 1.2; color: #f5f0e8; margin: 64px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--sb-sky); }
+  .sb-col h3 { font-family: 'Crimson Pro', serif; font-weight: 700; font-size: 23px; line-height: 1.3; color: #ffffff; margin: 38px 0 6px; }
+  .sb-col p { margin: 8px 0; }
+  .sb-col .sb-sub { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 14px; color: var(--sb-dim); margin: 0 0 10px; }
+  .sb-col ul, .sb-col ol { margin: 10px 0 10px 24px; }
+  .sb-col li { margin: 5px 0; }
+  .sb-lab { font-weight: 700; color: #ffffff; }
+  .sb-col code, .sb-cls { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.86em; background: rgba(255,255,255,0.08); border-radius: 4px; padding: 1px 5px; color: #d8dcff; white-space: nowrap; }
+
+  /* DEFINED TERM: a thin rectangle round the word, like a character border in Word */
+  .term { display: inline-block; border: 1.5px solid var(--sb-sky); border-radius: 2px; padding: 0 .4em; line-height: 1.35; background: rgba(0,191,255,0.10); color: #ffffff; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  a.term:hover { background: rgba(0,191,255,0.28); }
+  .term.sb-broken { border-color: #ff5a5a; border-style: dashed; }
+  h3 .term { font-size: 1em; padding: 0 .5em; }
+
+  /* colour code chip: the code is written IN its own colour, with a copy button */
+  .sb-chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 4px 1px 7px; border-radius: 6px; background: var(--chipbg); border: 1px solid rgba(128,128,160,0.45); vertical-align: baseline; white-space: nowrap; }
+  .sb-chip b { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; font-size: 0.92em; color: var(--c); }
+  .sb-dot { width: 13px; height: 13px; border-radius: 3px; background: var(--c); border: 1px solid rgba(255,255,255,0.5); flex: none; }
+  .sb-copy { border: none; background: none; cursor: pointer; font-size: 15px; line-height: 1; padding: 3px 3px; border-radius: 4px; }
+  .sb-copy:hover { background: rgba(128,128,160,0.35); }
+  .sb-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); opacity: 0; background: #14206b; color: #fff; border: 1px solid var(--sb-sky); padding: 8px 16px; border-radius: 8px; z-index: 200; pointer-events: none; transition: opacity .18s, transform .18s; font-size: 16px; }
+  .sb-toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* colour gallery */
+  .sb-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; margin: 16px 0 10px; }
+  .sb-colcard { display: flex; flex-direction: column; border: 1px solid var(--sb-line); border-radius: 10px; overflow: hidden; background: var(--sb-panel); }
+  .sb-swatch { height: 64px; background: var(--c); }
+  .sb-colbody { padding: 10px 12px 12px; }
+  .sb-colname { font-family: 'Cinzel', serif; font-weight: 600; font-size: 16px; color: #f5f0e8; margin-bottom: 4px; }
+  .sb-coluse { font-size: 15px; color: var(--sb-dim); margin-top: 6px; line-height: 1.4; }
+
+  /* font gallery */
+  .sb-fonts { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 16px 0 10px; }
+  .sb-fontcard { border: 1px solid var(--sb-line); border-radius: 10px; background: var(--sb-panel); padding: 14px 18px 16px; }
+  .sb-fontname { font-size: 38px; line-height: 1.2; color: #ffffff; }
+  .sb-fontsample { font-size: 22px; line-height: 1.5; color: #dfe3ff; margin-top: 4px; }
+  .sb-fontuse { margin-top: 8px; font-family: 'Crimson Pro', serif; font-size: 15.5px; color: var(--sb-dim); }
+
+  /* live samples: drawn with the REAL shared styles on an app-like navy background */
+  .sb-demo { margin: 14px 0 6px; padding: 22px 18px 18px; border-radius: 10px; border: 1px solid var(--sb-line); background: radial-gradient(ellipse at 50% 0%, #00008f 0%, #000073 45%, #00004a 100%); position: relative; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
+  .sb-demo::before { content: 'Live sample'; position: absolute; top: 5px; left: 10px; font: 600 11px 'Cinzel', serif; letter-spacing: .1em; color: rgba(255,255,255,0.45); text-transform: uppercase; }
+  .sb-demo > .sb-wide { width: 100%; max-width: 420px; }
+  .sb-demo .sb-block { width: 100%; display: flex; justify-content: center; }
+  .sb-lightwrap { width: 100%; max-width: 320px; padding: 14px; border-radius: 12px; background: #f0efe9; }
+  .sb-cardwrap { width: 100%; max-width: 320px; }
+  .sb-closewrap { position: relative; width: 70px; height: 50px; }
+  .sb-staticcard { position: relative; width: 100%; max-width: 420px; }
+  .sb-logo-ph { position: absolute; right: 14px; bottom: 10px; height: 38px; width: 38px; border-radius: 50%; border: 2px dashed #000073; display: flex; align-items: center; justify-content: center; font: 10px/1 'Inter', sans-serif; color: #000073; text-align: center; }
+  .sb-note-cap { font-size: 14px; color: var(--sb-dim); margin: 2px 0 12px; }
+
+  .sb-error { border: 1px solid #ff5a5a; border-radius: 10px; padding: 16px; color: #ffb4b4; background: rgba(255,90,90,0.08); }
+
+  /* phone / narrow */
+  @media (max-width: 900px) {
+    .sb-menu-btn { display: inline-block; }
+    .sb-side { transform: translateX(-102%); transition: transform .2s; width: min(86vw, 340px); box-shadow: 0 0 40px rgba(0,0,0,0.6); }
+    .sb-side.open { transform: none; }
+    .sb-main { margin-left: 0; padding: 82px 16px 100px; }
+    .sb-col h1 { font-size: 36px; }
+    .sb-col h2 { font-size: 27px; margin-top: 50px; }
+    .sb-col h3 { font-size: 21px; }
+    .sb-top-title { display: none; }                  /* on a phone the bar keeps only Contents, Find and Full screen so all three fit */
+    .sb-find { width: auto; flex: 1; min-width: 0; max-width: none; }
+    .sb-top-space { display: none; }
+    .sb-fontname { font-size: 30px; }
+    .sb-fontsample { font-size: 19px; }
+  }
+  body.sb-full .sb-top-title::after { content: ' · full screen'; font-weight: 400; color: var(--sb-dim); }
+</style>
+</head>
+<body>
+
+<div class="sb-top">
+  <button class="sb-tbtn sb-menu-btn" id="sb-menu" type="button" aria-label="Open the contents">☰ Contents</button>
+  <div class="sb-top-title">SPGo Style Book</div>
+  <div class="sb-top-space"></div>
+  <input class="sb-find" id="sb-find" type="search" placeholder="Find a term…" aria-label="Find a term">
+  <button class="sb-tbtn" id="sb-fs" type="button">⛶ Full screen</button>
+</div>
+
+<nav class="sb-side" id="sb-side" aria-label="Contents"></nav>
+
+<main class="sb-main">
+  <div class="sb-col" id="sb-book"><p>Reading the style book…</p></div>
+</main>
+
+<div class="sb-toast" id="sb-toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var TXT = 'SPGO-STYLEBOOK.txt';
+  var FONTS = ['Love You Like A Sister', 'Quattrocento Sans', 'Ma Shan Zheng', 'IM Fell English', 'New Tegomin', 'EB Garamond', 'Crimson Pro', 'Klee One', 'Corinthia', 'Grey Qo', 'Orbitron', 'Iansui', 'Cinzel', 'Inter'];
+  var SAMPLES = {
+    'Klee One': '丙午 甲子 日月 天地 吉凶', 'Ma Shan Zheng': '丙午 甲子 日月 天地 吉凶', 'Iansui': '閉 建 除 滿 平 定 執 破',
+    'New Tegomin': 'Bính Ngọ — Bingwu', 'Corinthia': 'What will tomorrow bring?', 'Orbitron': '12:34  0123456789',
+    'Grey Qo': 'SPGo Portal', 'Love You Like A Sister': 'My own opinion: lovely day', 'IM Fell English': 'Look up · Go · Another'
+  };
+  var DEFAULT_SAMPLE = 'The quick brown fox · 0123456789 · Tiếng Việt';
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function lum(hex) { var h = hex.slice(1); if (h.length === 3) h = h.replace(/./g, '$&$&'); var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255;
+    function f(v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); } return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); }
+  function chip(code) { var bg = lum(code) > 0.42 ? '#0b0f33' : '#eef0fb';          /* light colours sit on a dark chip, dark colours on a light chip, so the code is always readable */
+    return '<span class="sb-chip" style="--c:' + code + ';--chipbg:' + bg + '"><i class="sb-dot"></i><b>' + code + '</b><button class="sb-copy" type="button" data-code="' + code + '" title="Copy ' + code + '" aria-label="Copy ' + code + '">📋</button></span>'; }
+
+  var defined = {};      // slug -> true (filled in a first pass)
+  var MASTER = new RegExp('\\[\\[(.+?)\\]\\]|(#[0-9a-fA-F]{6}\\b|#[0-9a-fA-F]{3}\\b)|\\b(' + FONTS.map(function (f) { return f.replace(/ /g, ' '); }).join('|') + ')\\b|\\b((?:sp|btn|han|star|glow|brand|result|light)-[a-z0-9][a-z0-9-]*)\\b', 'g');
+  function inline(raw) {
+    return esc(raw).replace(MASTER, function (m, term, col, font, cls) {
+      if (term) { var s = slug(term); return '<a class="term' + (defined[s] ? '' : ' sb-broken') + '" href="#t-' + s + '">' + term + '</a>'; }
+      if (col) return chip(col);
+      if (font) return '<span style="font-family:\'' + font + '\',serif">' + font + '</span>';
+      if (cls) return '<code>' + cls + '</code>';
+      return m;
+    });
+  }
+
+  /* ---------- live samples (real shared classes) ---------- */
+  var DEMOS = {
+    'standard-button': '<button class="sp-btn" type="button">Standard Button</button><button class="sp-btn" type="button" disabled>Disabled</button>',
+    'main-button': '<button class="sp-btn sp-btn--main" type="button">Look up</button>',
+    'small-button': '<button class="sp-btn sp-btn--std" type="button">Small Button</button>',
+    'current-button': '<button class="sp-btn sp-btn--std is-current" type="button">Today</button><button class="sp-btn sp-btn--std" type="button">Tomorrow</button>',
+    'light-button': '<div class="sb-lightwrap"><button class="btn-light" type="button">Light Button</button></div>',
+    'choice-tile': '<div class="sp-choice-row"><button class="sp-btn sp-choice sp-choice--round is-on" type="button">1</button><button class="sp-btn sp-choice sp-choice--round" type="button">2</button><button class="sp-btn sp-choice sp-choice--round" type="button">3</button><button class="sp-btn sp-choice sp-choice--round" type="button">4</button></div>',
+    'card': '<div class="sb-cardwrap"><div class="card"><span>🎲</span><span>Dice Roller</span></div></div>',
+    'fold-line': '<div class="sp-fold sb-wide"><div class="sp-hint">Expand to view the details</div><button class="sp-fold-btn" type="button" aria-expanded="false"><span class="sp-fold-line"></span><svg class="sp-fold-tri" viewBox="0 0 24 24"><path d="M5 8l7 8 7-8z"/></svg><span class="sp-fold-line"></span></button></div>',
+    'glowing-emoji': '<span class="sp-tappable sp-tappable--icon">📷</span><span class="sp-tappable sp-tappable--icon">📄</span><span class="sp-tappable">A star name</span>',
+    'randomness-row': '<div class="sp-rng-row"><button class="sp-rng-pick is-on" type="button">⚛️</button><button class="sp-rng-pick" type="button">📡</button><button class="sp-rng-pick" type="button">🔐</button><button class="sp-rng-pick sp-rng-help" type="button">ℹ️</button></div>',
+    'close-sign': '<div class="sb-closewrap"><button class="sp-pop-x" type="button" aria-label="Close">✕</button></div>',
+    'instruction-text': '<div class="sp-hint">Tap anywhere outside to close</div>',
+    'warning-instruction': '<div class="sp-hint sp-warn">⚠️ Do not roll again until you have asked your question.</div>',
+    'status-text': '<div class="sp-status">Searching… No results found.</div>',
+    'handwritten-text': '<div class="sp-hand">What will tomorrow bring?</div>',
+    'note': '<p class="sp-note">Press the button to see when this app was last updated.</p>',
+    'text-field': '<div class="sb-wide"><input class="sp-input" type="text" placeholder="Type your question here" style="width:100%"></div>',
+    'info-message': '<div class="sp-pop-card light-box sp-info-card has-logo sb-staticcard"><span class="sp-info-i">ℹ️</span><button class="sp-pop-x" type="button" aria-label="Close">✕</button><div class="sp-info-title">Title of the message</div><div class="sp-info-text">First paragraph of the explanation. It is only information.</div><div class="sp-info-sep"></div><div class="sp-info-text">Second paragraph. The ✕ is the only way to close.</div><a class="sp-btn sp-info-link" href="#" onclick="return false">Link Button</a><div class="sb-logo-ph">app logo</div></div>',
+    'notice-popup': '<div class="sp-pop-card light-box sb-staticcard"><button class="sp-pop-x" type="button" aria-label="Close">✕</button><div class="sp-pop-title">Something went wrong</div><div class="sp-pop-text">Please try again in a moment.</div></div>',
+    'oracle-popup': '<div class="sp-pop-card light-box sp-oracle-card sb-staticcard"><button class="sp-pop-x" type="button" aria-label="Close">✕</button><div class="sp-pop-title">Oracle</div><div class="sp-pop-text">A gentle wind carries the answer.</div></div>',
+    'busy-overlay': '<div class="sp-busy-text" style="display:block">Searching</div>'
+  };
+
+  /* ---------- parse the txt and build the page ---------- */
+  function build(text) {
+    var lines = text.replace(/\r/g, '').split('\n');
+    var i, ln;
+    for (i = 0; i < lines.length; i++) { var m = /^###\s+\[\[(.+?)\]\]/.exec(lines[i]); if (m) defined[slug(m[1])] = true; }
+    var out = [], side = [], h2n = 0, terms = [], list = null, listKind = '';
+    function closeList() { if (list) { out.push('</' + listKind + '>'); list = null; } }
+    for (i = 0; i < lines.length; i++) {
+      ln = lines[i];
+      if (!ln.trim() || /^\/\//.test(ln)) { if (!ln.trim()) closeList(); continue; }
+      var t;
+      if ((t = /^#\s+(.*)$/.exec(ln)) && !/^##/.test(ln)) { closeList(); out.push('<h1>' + inline(t[1]) + '</h1>'); continue; }
+      if ((t = /^##\s+(.*)$/.exec(ln)) && !/^###/.test(ln)) { closeList(); h2n++; out.push('<h2 id="s-' + h2n + '">' + inline(t[1]) + '</h2>'); side.push({ k: 'h2', id: 's-' + h2n, t: t[1] }); continue; }
+      if ((t = /^###\s+\[\[(.+?)\]\]\s*(.*)$/.exec(ln))) { closeList(); var s = slug(t[1]); out.push('<h3 id="t-' + s + '"><span class="term">' + esc(t[1]) + '</span></h3>' + (t[2] ? '<div class="sb-sub">' + inline(t[2]) + '</div>' : '')); side.push({ k: 'term', id: 't-' + s, t: t[1] }); terms.push(t[1]); continue; }
+      if (/^@colours\b/.test(ln)) { closeList(); var rows = []; while (i + 1 < lines.length && / \| /.test(lines[i + 1])) { rows.push(lines[++i].split(' | ')); }
+        out.push('<div class="sb-cols">' + rows.map(function (r) { var code = (r[1] || '').trim(); return '<div class="sb-colcard"><div class="sb-swatch" style="--c:' + code + '"></div><div class="sb-colbody"><div class="sb-colname">' + esc(r[0]) + '</div>' + chip(code) + '<div class="sb-coluse">' + inline(r[2] || '') + '</div></div></div>'; }).join('') + '</div>'); continue; }
+      if (/^@fonts\b/.test(ln)) { closeList(); var frows = []; while (i + 1 < lines.length && / \| /.test(lines[i + 1])) { frows.push(lines[++i].split(' | ')); }
+        out.push('<div class="sb-fonts">' + frows.map(function (r) { var f = r[0].trim(); return '<div class="sb-fontcard"><div class="sb-fontname" style="font-family:\'' + f + '\',serif">' + esc(f) + '</div><div class="sb-fontsample" style="font-family:\'' + f + '\',serif">' + esc(SAMPLES[f] || DEFAULT_SAMPLE) + '</div><div class="sb-fontuse">' + inline(r[1] || '') + '</div></div>'; }).join('') + '</div>'); continue; }
+      if ((t = /^@demo\s+(\S+)/.exec(ln))) { closeList(); out.push('<div class="sb-demo">' + (DEMOS[t[1]] || '<span class="sb-note-cap">(sample "' + esc(t[1]) + '" is not drawn yet)</span>') + '</div>'); continue; }
+      if ((t = /^-\s+(.*)$/.exec(ln))) { if (listKind !== 'ul' || !list) { closeList(); out.push('<ul>'); list = true; listKind = 'ul'; } out.push('<li>' + inline(t[1]) + '</li>'); continue; }
+      if ((t = /^(\d+)\.\s+(.*)$/.exec(ln))) { if (listKind !== 'ol' || !list) { closeList(); out.push('<ol start="' + t[1] + '">'); list = true; listKind = 'ol'; } out.push('<li>' + inline(t[2]) + '</li>'); continue; }
+      closeList();
+      var lab = /^([A-Z][A-Za-z0-9 \/-]{1,22}):\s+(.*)$/.exec(ln);
+      out.push('<p>' + (lab ? '<span class="sb-lab">' + esc(lab[1]) + ':</span> ' + inline(lab[2]) : inline(ln)) + '</p>');
+    }
+    closeList();
+    document.getElementById('sb-book').innerHTML = out.join('\n');
+    document.title = 'SPGo Style Book';
+
+    var sh = ['<h4>Contents</h4>'];
+    side.forEach(function (x) { sh.push('<a class="' + (x.k === 'h2' ? 'sb-s-h2' : 'sb-s-term') + '" data-q="' + esc(x.t.toLowerCase()) + '" data-k="' + x.k + '" href="#' + x.id + '">' + esc(x.t) + '</a>'); });
+    sh.push('<div class="sb-none" id="sb-none">No term matches.</div>');
+    document.getElementById('sb-side').innerHTML = sh.join('');
+    if (location.hash) { var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) setTimeout(function () { el.scrollIntoView(); }, 60); }
+  }
+
+  /* ---------- copy buttons ---------- */
+  var toastT;
+  function toast(msg) { var t = document.getElementById('sb-toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 1500); }
+  function copyText(txt) {
+    function fallback() { var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-999px;top:0;opacity:0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); return ok; }
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).then(function () { return true; }, function () { return fallback(); });
+    return Promise.resolve(fallback());
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.sb-copy');
+    if (b) { var code = b.getAttribute('data-code'); copyText(code).then(function (ok) { toast(ok ? 'Copied ' + code : 'Could not copy ' + code + ' — select it and copy by hand'); if (ok) { b.textContent = '✅'; setTimeout(function () { b.textContent = '📋'; }, 1300); } }); return; }
+    var f = e.target.closest && e.target.closest('.sp-fold-btn');          /* live sample of the fold line */
+    if (f) { f.setAttribute('aria-expanded', f.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); }
+    var r = e.target.closest && e.target.closest('.sp-rng-pick:not(.sp-rng-help)');   /* live sample of the randomness row */
+    if (r) { Array.prototype.forEach.call(r.parentNode.querySelectorAll('.sp-rng-pick'), function (x) { x.classList.toggle('is-on', x === r); }); }
+    var side = document.getElementById('sb-side'); if (side.classList.contains('open') && e.target.closest && e.target.closest('#sb-side a')) side.classList.remove('open');
+  });
+
+  /* ---------- find, menu, full screen ---------- */
+  document.getElementById('sb-find').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase(), any = false;
+    Array.prototype.forEach.call(document.querySelectorAll('#sb-side a'), function (a) {
+      if (a.getAttribute('data-k') === 'h2') { a.classList.toggle('sb-hide', !!q); return; }
+      var hit = !q || a.getAttribute('data-q').indexOf(q) !== -1; a.classList.toggle('sb-hide', !hit); if (hit) any = true;
+    });
+    document.getElementById('sb-none').style.display = (q && !any) ? 'block' : 'none';
+    if (q) document.getElementById('sb-side').classList.add('open');
+  });
+  document.getElementById('sb-menu').addEventListener('click', function () { document.getElementById('sb-side').classList.toggle('open'); });
+  var fsBtn = document.getElementById('sb-fs');
+  function fsOn() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function fsSync() { fsBtn.textContent = fsOn() ? '⛶ Exit full screen' : '⛶ Full screen'; document.body.classList.toggle('sb-full', !!fsOn()); }
+  var root = document.documentElement;
+  if (!(root.requestFullscreen || root.webkitRequestFullscreen)) { fsBtn.title = 'This browser cannot do full screen from a page: use its own full-screen command (F11 on a computer).'; }
+  fsBtn.addEventListener('click', function () {
+    if (fsOn()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    var rq = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!rq) { toast('Use your browser\'s own full-screen command (F11 on a computer)'); return; }
+    try { var p = rq.call(root); if (p && p.catch) p.catch(function () { toast('Full screen was refused by the browser'); }); } catch (e) { toast('Full screen was refused by the browser'); }
+  });
+  document.addEventListener('fullscreenchange', fsSync); document.addEventListener('webkitfullscreenchange', fsSync);
+
+  /* ---------- go ---------- */
+  fetch(TXT, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(build).catch(function (e) {
+    document.getElementById('sb-book').innerHTML = '<div class="sb-error"><b>The style book text could not be read.</b><br>This page needs the file <code>' + TXT + '</code> in the same folder (same repo, next to index.html). Reason: ' + esc(e.message || e) + '</div>';
+  });
+})();
+</script>
+</body>
+</html>
