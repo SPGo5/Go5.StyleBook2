@@ -51,17 +51,42 @@ Glow pale green | #CBFFC0 | logo glow, the scroll-down arrow
 Fonts are shown in their true form.
 @fonts
 Cinzel | names, titles, sub-titles, footer, ordinary button words
+~ Header name | #f5f0e8 | 22 | Super Portal Go
+~ Header sub-title | #E0B0FF | 10 | THE PORTAL OF SPGO
+~ Home title | #f5f0e8 | 48 | SPGo
+~ Home sub-title | #E0B0FF | 14 | PORTAL
+~ Label above a box | #ffffff/55 | 12 | DATE OF BIRTH
 Grey Qo | the second (decorative) name
+~ Second name on a card | #e0b0ff | 16 | SPGo Portal
 Crimson Pro | normal body text, notes, date buttons, cards, light buttons
+~ Note | #ffffff/50 | 14 | A short note under a button.
+~ Typed text | #ffffff | 16 | What you type in a box
+~ Pop-up text | #000073 | 19 | The text inside a pop-up card.
+~ Hour gloss | #ffffff/38 | 11 | hour meaning in English
 Quattrocento Sans | instruction text (hint)
+~ Instruction text (hint) | #B0B2C6 | 12 | Choose a date, then press Look up.
 EB Garamond | status text
+~ Status text | #CCFF00 | 18 | Looking up the stars ...
+~ Status text on its own screen | #CCFF00 | 20 | Please wait ...
 Corinthia | handwritten content
+~ Handwritten text | #00E5FF | 28 | Good morning, dear friend
 Inter | ONLY inside the info box
+~ Info box title | #000073 | 16 | What this does|600
+~ Info box text | #000073 | 14.5 | Plain explanation text inside the info box.
 Klee One | all Chinese text (Ma Shan Zheng is its back-up)
+~ Chinese on an hour button | #f5f0e8 | 26 | 子丑寅卯
+~ Star name | #000073 | 20 | 天機
+~ Star info line | #000073 | 16 | 紫微斗數
 Iansui | second Chinese font (12DO)
+~ Chinese in 12DO | #f5f0e8 | 36 | 子丑寅卯
 New Tegomin | Han Viet and pinyin
-Love You Like A Sister | the owner's opinion / comment
+~ Pinyin | #980000 | 16 | Zǐ wēi dǒu shù
+~ Han Viet | #9900ff | 16 | Tử vi đẩu số
+~ Han Viet gloss | #9900ff | 12 | Tử, Sửu, Dần
+Love Ya Like A Sister | the owner's opinion / comment
+~ Owner's opinion (size follows the line it sits in, 16 px as in star info) | #ff007f | 16 | My own opinion: lovely day
 Orbitron | the digital clock
+~ Clock | #CCFF00 | 23 | 23:31:07|700
 
 ## 🔘 2. Buttons
 Everything clickable. If it does not click, it is not in this list. Two families: WITH WORDS (a box you read) and ICON ONLY (emoji or small drawing).
@@ -125,8 +150,9 @@ What: the entries of the profile menu: Profile 📝, Settings ⚙️, Log out. C
 What: NOT a box. A thin line with a glowing sky-blue TRIANGLE (30 px) in the middle; the triangle is what is pressed. The text above it is an [[Instruction Text]].
 @demo fold-line
 
-### [[Glowing Emoji]]  class sp-tappable  (bigger: sp-tappable sp-tappable--icon, 26 px)
+### [[Glowing Emoji]]  class sp-tappable  (bigger: sp-tappable sp-tappable--icon, 17 px)
 What: any emoji, icon, star name or short text that can be pressed but is not a button.
+Size: the normal one follows the text around it. The icon size (sp-tappable--icon) is 17 px, with 4 px space round it (about 25 x 25 px to tap). It was 26 px until 19 Dec 2026 and was reduced to two thirds because four of them took half the phone screen in GYO.
 Look: NO frame, NO background. Only a soft blue glow (4 px) that grows on hover and shrinks a little when pressed.
 Used for: star names, 📷 📄 under the GYO result, ↺ 📷 🗑️ in the history, ↶ ✕ in the question box.
 @demo glowing-emoji
@@ -202,7 +228,7 @@ What: Crimson Pro 16 px, white text on a dark see-through fill (black 35%). Also
 What: the Chinese is Klee One; the Han Viet line under it is New Tegomin purple (#9900ff, class sp-hv); the English or pinyin line is see-through white (pinyin class sp-py, #980000). Skip an empty gloss line.
 
 ### [[Opinion Text]]  class sp-opinion
-What: Love You Like A Sister, pink #ff007f. The owner's own opinion or comment.
+What: Love Ya Like A Sister, pink #ff007f. The owner's own opinion or comment.
 
 ### [[Star Columns]]  classes star-cols and star-col
 What: good stars blue (#5aa9ff), bad stars red (#ff5a5a), the "OK" mark is a blue box with white text. NEVER a line between the two columns.
@@ -292,3 +318,23 @@ Found while measuring. To be settled by the owner, NOT changed silently.
 2. Some older notes in SPGO-DESIGN-RULES.txt say "Inter is no longer used", "status 20 px" or "information is never in a box". Reality: Inter is used by the Info Message; status text is 18 px inline and 20 px when it owns the screen; the Info Message is the one allowed information box. THIS BOOK is the current truth.
 3. GYO has its own small classes for its icon rows (kw-qicons, kw-res-tools, hist-slot-icons). They follow the Glowing Emoji rule but have local names.
 4. Not measured on a real phone: the exact position of the splash ℹ️, the font size on very small screens, forced dark mode on some phones.
+
+## 🔗 8. Links to every app
+Each address opens the app. 📋 copies it. Pattern: https://spgo5.github.io/ + repo name + /
+@links
+Go5 | the launcher (home of all apps) | https://spgo5.github.io/Go5/
+Go5.GYO | GYO | https://spgo5.github.io/Go5.GYO/
+Go5.GYO.Directory | GYO directory (iframe repo) | https://spgo5.github.io/Go5.GYO.Directory/
+Go5.DSSKosame | DSS Kosame | https://spgo5.github.io/Go5.DSSKosame/
+Go5.DSSKami | DSS Kami | https://spgo5.github.io/Go5.DSSKami/
+Go5.DSSJikan | DSS Jikan | https://spgo5.github.io/Go5.DSSJikan/
+Go5.2Hs | 2Hs | https://spgo5.github.io/Go5.2Hs/
+Go5.24JQs | 24JQs | https://spgo5.github.io/Go5.24JQs/
+Go5.FORTUNEWHEEL | Fortune Wheel | https://spgo5.github.io/Go5.FORTUNEWHEEL/
+Go5.DICEROLLER | Dice Roller | https://spgo5.github.io/Go5.DICEROLLER/
+Go5.FengshuiMOMO | Feng Shui Momo | https://spgo5.github.io/Go5.FengshuiMOMO/
+Go5.StyleBook | old style book | https://spgo5.github.io/Go5.StyleBook/
+Go5.StyleBook2 | this style book (admins only) | https://spgo5.github.io/Go5.StyleBook2/
+Go5.SHARED | shared files (not an app) | https://spgo5.github.io/Go5.SHARED/
+Structure-full | structure chart, full | https://spgo5.github.io/Structure-full/
+Structure-drilldown | structure chart, drill-down | https://spgo5.github.io/Structure-drilldown/
