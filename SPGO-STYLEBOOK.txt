@@ -53,42 +53,42 @@ Glow pale green | #CBFFC0 | logo glow, the scroll-down arrow
 Fonts are shown in their true form.
 @fonts
 Cinzel | names, titles, sub-titles, footer, ordinary button words
-~ Header name | #f5f0e8 | 22 | Super Portal Go
-~ Header sub-title | #E0B0FF | 10 | THE PORTAL OF SPGO
-~ Home title | #f5f0e8 | 48 | SPGo
-~ Home sub-title | #E0B0FF | 14 | PORTAL
-~ Label above a box | #ffffff/55 | 12 | DATE OF BIRTH
+~ Header name | #f5f0e8 | 22 | Super Portal Go | 400 | Header
+~ Header sub-title | #E0B0FF | 10 | THE PORTAL OF SPGO | 400 | Header
+~ Home title | #f5f0e8 | 48 | SPGo | 400 | Brand
+~ Home sub-title | #E0B0FF | 14 | PORTAL | 400 | Brand
+~ Label above a box | #ffffff/55 | 12 | DATE OF BIRTH | 400 | Field Label
 Grey Qo | the second (decorative) name
-~ Second name on a card | #e0b0ff | 16 | SPGo Portal
+~ Second name on a card | #e0b0ff | 16 | SPGo Portal | 400 | Card
 Crimson Pro | normal body text, notes, date buttons, cards, light buttons
-~ Note | #ffffff/50 | 14 | A short note under a button.
-~ Typed text | #ffffff | 16 | What you type in a box
-~ Pop-up text | #000073 | 19 | The text inside a pop-up card.
-~ Hour gloss | #ffffff/38 | 11 | hour meaning in English
+~ Note | #ffffff/50 | 14 | A short note under a button. | 400 | Note
+~ Typed text | #ffffff | 16 | What you type in a box | 400 | Text Field
+~ Pop-up text | #000073 | 19 | The text inside a pop-up card. | 400 | Notice Pop-up
+~ Hour gloss | #ffffff/38 | 11 | hour meaning in English | 400 | Chinese With Gloss
 Quattrocento Sans | instruction text (hint)
-~ Instruction text (hint) | #B0B2C6 | 12 | Choose a date, then press Look up.
+~ Instruction text (hint) | #B0B2C6 | 12 | Choose a date, then press Look up. | 400 | Instruction Text
 EB Garamond | status text
-~ Status text | #CCFF00 | 18 | Looking up the stars ...
-~ Status text on its own screen | #CCFF00 | 20 | Please wait ...
+~ Status text | #CCFF00 | 18 | Looking up the stars ... | 400 | Status Text
+~ Status text on its own screen | #CCFF00 | 20 | Please wait ... | 400 | Status Text
 Corinthia | handwritten content
-~ Handwritten text | #00E5FF | 28 | Good morning, dear friend
+~ Handwritten text | #00E5FF | 28 | Good morning, dear friend | 400 | Handwritten Text
 Inter | ONLY inside the info box
-~ Info box title | #000073 | 16 | What this does | 600
-~ Info box text | #000073 | 14.5 | Plain explanation text inside the info box.
+~ Info box title | #000073 | 16 | What this does | 600 | Info Message
+~ Info box text | #000073 | 14.5 | Plain explanation text inside the info box. | 400 | Info Message
 Klee One | all Chinese text (Ma Shan Zheng is its back-up)
-~ Chinese on an hour button | #f5f0e8 | 26 | 子丑寅卯
-~ Star name | #000073 | 20 | 天機
-~ Star info line | #000073 | 16 | 紫微斗數
+~ Chinese on an hour button | #f5f0e8 | 26 | 子丑寅卯 | 400 | Hour Button
+~ Star name | #000073 | 20 | 天機 | 400 | Glowing Emoji
+~ Star info line | #000073 | 16 | 紫微斗數 | 400 | Star Columns
 Iansui | second Chinese font (12DO)
-~ Chinese in 12DO | #f5f0e8 | 36 | 子丑寅卯
+~ Chinese in 12DO | #f5f0e8 | 36 | 子丑寅卯 | 400 | Hour Button
 New Tegomin | Han Viet and pinyin
-~ Pinyin | #980000 | 16 | Zǐ wēi dǒu shù
-~ Han Viet | #9900ff | 16 | Tử vi đẩu số
-~ Han Viet gloss | #9900ff | 12 | Tử, Sửu, Dần
+~ Pinyin | #980000 | 16 | Zǐ wēi dǒu shù | 400 | Chinese With Gloss
+~ Han Viet | #9900ff | 16 | Tử vi đẩu số | 400 | Chinese With Gloss
+~ Han Viet gloss | #9900ff | 12 | Tử, Sửu, Dần | 400 | Chinese With Gloss
 Love Ya Like A Sister | the owner's opinion / comment
-~ Owner's opinion (size follows the line it sits in, 16 px as in star info) | #ff007f | 16 | My own opinion: lovely day
+~ Owner's opinion | #ff007f | 16 | My own opinion: lovely day | 400 | Opinion Text
 Orbitron | the digital clock
-~ Clock | #CCFF00 | 23 | 23:31:07 | 700
+~ Clock | #CCFF00 | 23 | 23:31:07 | 700 | Digital Clock
 
 ## 🔘 2. Buttons
 Everything clickable. If it does not click, it is not in this list. Two families: WITH WORDS (a box you read) and ICON ONLY (emoji or small drawing).
