@@ -26,6 +26,8 @@ Colours that differ only by transparency are not separate colours: a see-through
 11. If you need a component that is not in this book: STOP and ask the owner. Do not invent one.
 12. Before delivering: open every screen at 412 px width, click every button, check the console is empty.
 
+Labels used under each term: What it is = its job in plain words. Look = how it looks (font, size, colour). Box, Font, Size, Used for, Optional, Disabled, Behaviour = just what they say.
+
 ## 🎨 1. Colours and fonts
 Colours are named by what they are for.
 @colours
@@ -71,7 +73,7 @@ EB Garamond | status text
 Corinthia | handwritten content
 ~ Handwritten text | #00E5FF | 28 | Good morning, dear friend
 Inter | ONLY inside the info box
-~ Info box title | #000073 | 16 | What this does|600
+~ Info box title | #000073 | 16 | What this does | 600
 ~ Info box text | #000073 | 14.5 | Plain explanation text inside the info box.
 Klee One | all Chinese text (Ma Shan Zheng is its back-up)
 ~ Chinese on an hour button | #f5f0e8 | 26 | 子丑寅卯
@@ -86,107 +88,107 @@ New Tegomin | Han Viet and pinyin
 Love Ya Like A Sister | the owner's opinion / comment
 ~ Owner's opinion (size follows the line it sits in, 16 px as in star info) | #ff007f | 16 | My own opinion: lovely day
 Orbitron | the digital clock
-~ Clock | #CCFF00 | 23 | 23:31:07|700
+~ Clock | #CCFF00 | 23 | 23:31:07 | 700
 
 ## 🔘 2. Buttons
 Everything clickable. If it does not click, it is not in this list. Two families: WITH WORDS (a box you read) and ICON ONLY (emoji or small drawing).
 
 ### [[Standard Button]]  class sp-btn
-What: the normal button for any action (Look up, Draw, Copy, Back to menu ...). There is no separate back style: a back button is a Standard Button.
+What it is: the normal button for any action (Look up, Draw, Copy, Back to menu ...). There is no separate back style: a back button is a Standard Button.
 Box: yes. Navy gradient (#1b2a8f to #0b1466), 1.5 px sky-blue border (#00BFFF), rounded corners 10 px, soft blue glow, pops a little when pressed.
 Font: Cinzel 12 px, white. Small padding (12 px top and bottom).
 Disabled: 40% see-through, no glow. Never remove a disabled button, dim it.
 @demo standard-button
 
 ### [[Main Button]]  class sp-btn sp-btn--main
-What: the ONE primary action of a screen. Same look as the Standard Button but Cinzel 16 px BOLD, wider (66% of the width, at most 277 px), taller padding (14 px).
+What it is: the ONE primary action of a screen. Same look as the Standard Button but Cinzel 16 px BOLD, wider (66% of the width, at most 277 px), taller padding (14 px).
 @demo main-button
 
 ### [[Small Button]]  class sp-btn sp-btn--std
-What: a Standard Button inside a row. Cinzel 12 px, padding 12 x 14.
+What it is: a Standard Button inside a row. Cinzel 12 px, padding 12 x 14.
 @demo small-button
 
 ### [[Current Button]]  class sp-btn is-current
-What: marks "today" or "the current hour". Lime fill (#CCFF00), dark navy text, bold, lime glow. Only the CURRENT item gets it.
+What it is: marks "today" or "the current hour". Lime fill (#CCFF00), dark navy text, bold, lime glow. Only the CURRENT item gets it.
 @demo current-button
 
 ### [[Light Button]]  class btn-light
-What: a button that sits on a light box. Cream (#f0efe9), navy text, Crimson Pro 19 px bold, rounded 12 px, full width, thin navy border.
+What it is: a button that sits on a light box. Cream (#f0efe9), navy text, Crimson Pro 19 px bold, rounded 12 px, full width, thin navy border.
 @demo light-button
 
 ### [[Choice Tile]]  class sp-btn sp-choice  (also sp-choice--round, sp-choice--tile)
-What: pick one of several (dice count, die type, randomness source). The chosen one carries class is-on and glows. Sizes seen: round 40 x 40 (a number inside), tile about 110 x 99. Wrap them in sp-choice-row (a centred row).
+What it is: pick one of several (dice count, die type, randomness source). The chosen one carries class is-on and glows. Sizes seen: round 40 x 40 (a number inside), tile about 110 x 99. Wrap them in sp-choice-row (a centred row).
 @demo choice-tile
 
 ### [[Link Button]]  class sp-btn sp-info-link
-What: an address button inside an [[Info Message]] (for example "Get your own free ANU API key"). Full width, standard look, Inter font.
+What it is: an address button inside an [[Info Message]] (for example "Get your own free ANU API key"). Full width, standard look, Inter font.
 
 ### [[Card]]  class card
-What: a big row on a main screen that opens another page or app.
+What it is: a big row on a main screen that opens another page or app.
 Box: yes. See-through white (12%) fill, 1 px sky-blue border (25%), rounded 16 px, padding 10 x 14, icon and text side by side, 16 px gap.
 Font: Crimson Pro 16 px, white. Pressed: shrinks slightly and turns sky-tinted. A greyed-out card (class grayed) is 35% see-through and not clickable.
 Colour types (hub, portal, external, tool, screen) come from the --color-*-bg / border / glow tokens.
 @demo card
 
 ### [[Date Picker]]  built by SPGo.datePicker:  [calendar icon] [Day] [Month] [Year]
-What: Day, Month and Year are Standard Buttons (class sp-btn sp-dp-btn): Crimson Pro 18 px, about 47 px high. The label above each is Cinzel 11 px, see-through white.
+What it is: Day, Month and Year are Standard Buttons (class sp-btn sp-dp-btn): Crimson Pro 18 px, about 47 px high. The label above each is Cinzel 11 px, see-through white.
 The calendar icon is a PICTURE button (48 x 48, no box, a slow pulsing glow). Its picture comes from links.txt, name calendar-icon (an emoji if empty).
 
 ### [[Hour Button]]  built by SPGo.hourButton and SPGo.hourList (12 buttons, 3 x 4)
-What: 144 px tall, rounded 12 px, Standard Button colours.
+What it is: 144 px tall, rounded 12 px, Standard Button colours.
 Left 4/5: animal emoji, Chinese hour (Klee One 26 px), Han Viet and English, time (Crimson Pro 9 to 11 px), extra line (11 px). Right 1/5: small mark emojis stacked from the bottom.
 An app may only change the two colour tokens --sp-hour-top-fg and --sp-hour-bot-fg.
 
 ### [[Copy Pair]]  classes sp-copy-pair and sp-copy-cell
-What: two buttons side by side, EQUAL width, same height (46 px), one line each. Labels "Copy Result 📷" and "Copy Result 📄" (in some apps).
+What it is: two buttons side by side, EQUAL width, same height (46 px), one line each. Labels "Copy Result 📷" and "Copy Result 📄" (in some apps).
 
 ### [[Settings Row]]  class sp-set-line
-What: one Standard Button (276 x 46) plus its [[Info Icon]] on the right. Every row identical. Rows: Reload text files, Version info.
+What it is: one Standard Button (276 x 46) plus its [[Info Icon]] on the right. Every row identical. Rows: Reload text files, Version info.
 
 ### [[Menu Item]]  class btn-blue sp-menu-item
-What: the entries of the profile menu: Profile 📝, Settings ⚙️, Log out. Cinzel 12 px, sky-blue text, no fill.
+What it is: the entries of the profile menu: Profile 📝, Settings ⚙️, Log out. Cinzel 12 px, sky-blue text, no fill.
 
 ### [[Fold Line]]  class sp-fold
-What: NOT a box. A thin line with a glowing sky-blue TRIANGLE (30 px) in the middle; the triangle is what is pressed. The text above it is an [[Instruction Text]].
+What it is: NOT a box. A thin line with a glowing sky-blue TRIANGLE (30 px) in the middle; the triangle is what is pressed. The text above it is an [[Instruction Text]].
 @demo fold-line
 
 ### [[Glowing Emoji]]  class sp-tappable  (bigger: sp-tappable sp-tappable--icon, 17 px)
-What: any emoji, icon, star name or short text that can be pressed but is not a button.
+What it is: any emoji, icon, star name or short text that can be pressed but is not a button.
 Size: the normal one follows the text around it. The icon size (sp-tappable--icon) is 17 px, with 4 px space round it (about 25 x 25 px to tap). It was 26 px until 19 Dec 2026 and was reduced to two thirds because four of them took half the phone screen in GYO.
 Look: NO frame, NO background. Only a soft blue glow (4 px) that grows on hover and shrinks a little when pressed.
 Used for: star names, 📷 📄 under the GYO result, ↺ 📷 🗑️ in the history, ↶ ✕ in the question box.
 @demo glowing-emoji
 
 ### [[Randomness Row]]  class sp-rng-row with sp-rng-pick buttons: [⚛️][📡][🔐][ℹ️]
-What: 38 x 38 each, emoji 22 px, no box. The chosen one is full strength and glows lime; the others are 35% see-through. The ℹ️ (class sp-rng-help) explains all three. Left-aligned, directly under the thing it serves. Same widget in every app: SPGo.random.mount.
+What it is: 38 x 38 each, emoji 22 px, no box. The chosen one is full strength and glows lime; the others are 35% see-through. The ℹ️ (class sp-rng-help) explains all three. Left-aligned, directly under the thing it serves. Same widget in every app: SPGo.random.mount.
 @demo randomness-row
 
 ### [[Info Icon]]  classes sp-set-info and sp-info-corner
-What: a ℹ️ that opens an [[Info Message]]. No box. In Settings (sp-set-info): ℹ️ 20 px in a 38 x 38 hit area. On a splash or single-screen app (sp-info-corner): ℹ️ 24 px, top-left, 38 x 38, soft shadow. Never bottom-right.
+What it is: a ℹ️ that opens an [[Info Message]]. No box. In Settings (sp-set-info): ℹ️ 20 px in a 38 x 38 hit area. On a splash or single-screen app (sp-info-corner): ℹ️ 24 px, top-left, 38 x 38, soft shadow. Never bottom-right.
 
 ### [[Splash Controls]]  class sp-splash-btn
-What: plain WHITE signs, 40 x 40, no circle and no background: ⏮ ⏯ ⏭ stacked at the bottom right, and ℹ️ at the top-left.
+What it is: plain WHITE signs, 40 x 40, no circle and no background: ⏮ ⏯ ⏭ stacked at the bottom right, and ℹ️ at the top-left.
 
 ### [[Exit Button]]  class sp-exit
-What: top 10 px, right 22 px. Red circle 34 px (#d62828), thin white border, red glow, white drawn X. THE ONLY RED BUTTON. Automatic on every page: never build it, never restyle it.
+What it is: top 10 px, right 22 px. Red circle 34 px (#d62828), thin white border, red glow, white drawn X. THE ONLY RED BUTTON. Automatic on every page: never build it, never restyle it.
 
 ### [[Profile Picture]]  #profile-corner
-What: right side, 50 px wide: a round picture with the user code under it. Press it to open the menu (Profile, Settings, Log out). Automatic.
+What it is: right side, 50 px wide: a round picture with the user code under it. Press it to open the menu (Profile, Settings, Log out). Automatic.
 
 ### [[Camera Button]]  class sp-cam
-What: right side, below the profile (top 150 px). Dark navy circle 34 px with sky-blue border and icon. Saves the screen as a picture. Automatic.
+What it is: right side, below the profile (top 150 px). Dark navy circle 34 px with sky-blue border and icon. Saves the screen as a picture. Automatic.
 
 ### [[Full Screen Button]]  class sp-fs
-What: bottom-left, 38 px rounded square, dark see-through, white icon. Browser only (not on an installed app). Automatic.
+What it is: bottom-left, 38 px rounded square, dark see-through, white icon. Browser only (not on an installed app). Automatic.
 
 ### [[Reload Button]]  class sp-rf
-What: bottom-left above the full-screen button, 38 px rounded square. ONLY on splash screens (and in Settings). Reloads the text files. Automatic.
+What it is: bottom-left above the full-screen button, 38 px rounded square. ONLY on splash screens (and in Settings). Reloads the text files. Automatic.
 
 ### [[Scroll Down Button]]  class sp-more
-What: bottom-right, 46 px circle, pale-green glow (#CBFFC0), double arrow. Appears only on pages longer than the screen. Automatic.
+What it is: bottom-right, 46 px circle, pale-green glow (#CBFFC0), double arrow. Appears only on pages longer than the screen. Automatic.
 
 ### [[Close Sign]]  class sp-pop-x
-What: a BLACK circle (#111, 34 px), thin white border, white ✕ (the text character U+2715, 18 px), top right of the pop-up (8 px from the top, 10 px from the right).
+What it is: a BLACK circle (#111, 34 px), thin white border, white ✕ (the text character U+2715, 18 px), top right of the pop-up (8 px from the top, 10 px from the right).
 It is the ONLY way to close an [[Info Message]]. It is never red, never coloured. A pop-up that closes by tapping outside may drop it but must say so in an [[Instruction Text]].
 @demo close-sign
 
@@ -194,59 +196,59 @@ It is the ONLY way to close an [[Info Message]]. It is never red, never coloured
 Use the class. Never restyle.
 
 ### [[Instruction Text]]  class sp-hint
-What: Quattrocento Sans 12 px, #B0B2C6, centred, no italic, no bold, sentence case. Example: "Tap anywhere outside to close".
+Look: Quattrocento Sans 12 px, #B0B2C6, centred, no italic, no bold, sentence case. Example: "Tap anywhere outside to close".
 @demo instruction-text
 
 ### [[Warning Instruction]]  class sp-hint sp-warn
-What: the same as the Instruction Text but #ff3b3b. Any hint that starts with the warning sign turns red automatically.
+Look: the same as the Instruction Text but #ff3b3b. Any hint that starts with the warning sign turns red automatically.
 @demo warning-instruction
 
 ### [[Section Title]]  class sp-section-title
-What: looks exactly like an Instruction Text; it names a part of the page reached by scrolling and is followed by the animated double chevron (sp-chevrons).
+Look: looks exactly like an Instruction Text; it names a part of the page reached by scrolling and is followed by the animated double chevron (sp-chevrons).
 
 ### [[Status Text]]  class sp-status
-What: EB Garamond 18 px, lime #CCFF00, no italic. Loading…, Saving…, No results found, Something went wrong.
+Look: EB Garamond 18 px, lime #CCFF00, no italic. Loading…, Saving…, No results found, Something went wrong.
 When the status owns the whole screen ("Loading…") it is the same font and colour at 20 px (token --status-screen-size). Classes sp-loading and sp-busy-text.
 @demo status-text
 
 ### [[Handwritten Text]]  class sp-hand
-What: Corinthia, cyan #00E5FF, line height 1.5, no bold, no italic. Size by place (28 px in the oracle pop-up). The font follows the MEANING: questions, saved questions, advice for a date, personal messages, result words.
+Look: Corinthia, cyan #00E5FF, line height 1.5, no bold, no italic. Size by place (28 px in the oracle pop-up). The font follows the MEANING: questions, saved questions, advice for a date, personal messages, result words.
 @demo handwritten-text
 
 ### [[Note]]  class sp-note
-What: Crimson Pro 14 px, white 50%, centred. A small explanation. An app may only change the colour (--note-color).
+Look: Crimson Pro 14 px, white 50%, centred. A small explanation. An app may only change the colour (--note-color).
 @demo note
 
 ### [[Field Label]]  class sp-label
-What: the small label above a field. Cinzel 12 px, see-through white.
+Look: the small label above a field. Cinzel 12 px, see-through white.
 
 ### [[Text Field]]  class sp-input
-What: Crimson Pro 16 px, white text on a dark see-through fill (black 35%). Also used for a textarea.
+Look: Crimson Pro 16 px, white text on a dark see-through fill (black 35%). Also used for a textarea.
 @demo text-field
 
 ### [[Chinese With Gloss]]  classes han-gloss, han, han-gloss-hv, han-gloss-en
-What: the Chinese is Klee One; the Han Viet line under it is New Tegomin purple (#9900ff, class sp-hv); the English or pinyin line is see-through white (pinyin class sp-py, #980000). Skip an empty gloss line.
+Look: the Chinese is Klee One; the Han Viet line under it is New Tegomin purple (#9900ff, class sp-hv); the English or pinyin line is see-through white (pinyin class sp-py, #980000). Skip an empty gloss line.
 
 ### [[Opinion Text]]  class sp-opinion
-What: Love Ya Like A Sister, pink #ff007f. The owner's own opinion or comment.
+Look: Love Ya Like A Sister, pink #ff007f. The owner's own opinion or comment.
 
 ### [[Star Columns]]  classes star-cols and star-col
-What: good stars blue (#5aa9ff), bad stars red (#ff5a5a), the "OK" mark is a blue box with white text. NEVER a line between the two columns.
+Look: good stars blue (#5aa9ff), bad stars red (#ff5a5a), the "OK" mark is a blue box with white text. NEVER a line between the two columns.
 
 ### [[Glow Text]]  classes glow-crisp and glow-crisp-dark
-What: a glow on letters: glow-crisp for coloured text, glow-crisp-dark for black text.
+Look: a glow on letters: glow-crisp for coloured text, glow-crisp-dark for black text.
 
 ### [[Digital Clock]]  SPGo.clock()  class sp-clock
-What: Orbitron 23 px bold, lime, the colon blinks.
+Look: Orbitron 23 px bold, lime, the colon blinks.
 
 ### [[Latin In Chinese]]  SPGo.mixText  class sp-latin
-What: Latin letters inside a Chinese-font title use Cinzel.
+Look: Latin letters inside a Chinese-font title use Cinzel.
 
 ## 🪟 4. Pop-ups
 Every pop-up has the same dim background: dark navy 82% over the page, 24 px edge space.
 
 ### [[Info Message]]  SPGo.info({title, text, links})  or  SPGo.infoKey('key')
-What: explains something. It is information, NOT a question. It is the one allowed information box.
+What it is: explains something. It is information, NOT a question. It is the one allowed information box.
 Box: light grey #e4e7ee, NO border, rounded 14 px, soft shadow, width up to 420 px. Padding 44 px top, 22 px sides, 24 px bottom (62 px bottom when the logo is shown).
 Top-left: ℹ️ (20 px), so people know it is only information.
 Top-right: the [[Close Sign]]. It is the ONLY button that closes it. NEVER a "Close" or "OK" button at the bottom.
@@ -257,51 +259,51 @@ Behaviour: always opens ABOVE the menu or settings box. Tapping the dark area ou
 @demo info-message
 
 ### [[Notice Pop-up]]  classes sp-pop, sp-pop-card light-box, with sp-pop-x, sp-pop-title, sp-pop-text
-What: an error or notice. Box: cream #f0efe9, navy text, rounded 14 px. Title Cinzel 12 px in CAPITALS, navy 60%. Text Crimson Pro 19 px, line height 1.6. The [[Close Sign]] at top right. Errors show a small "Technical detail" line so a failure can be reported precisely.
+What it is: an error or notice. Box: cream #f0efe9, navy text, rounded 14 px. Title Cinzel 12 px in CAPITALS, navy 60%. Text Crimson Pro 19 px, line height 1.6. The [[Close Sign]] at top right. Errors show a small "Technical detail" line so a failure can be reported precisely.
 @demo notice-popup
 
 ### [[Choice Pop-up]]  the Notice Pop-up plus class sp-pop-choices
-What: stacked full-width Standard Buttons (min 44 px high, 8 px apart, 16 px under the text). A pop-up that offers a choice keeps its choice buttons; a notice has only the Close Sign.
+What it is: stacked full-width Standard Buttons (min 44 px high, 8 px apart, 16 px under the text). A pop-up that offers a choice keeps its choice buttons; a notice has only the Close Sign.
 
 ### [[Pick-list Pop-up]]  class sp-pop sp-pop-clear
-What: for choosing a day, month, year or hour. No card: the page below stays visible, dimmed (78%). Title in white 80%, centred. The choices are Standard Buttons.
+What it is: for choosing a day, month, year or hour. No card: the page below stays visible, dimmed (78%). Title in white 80%, centred. The choices are Standard Buttons.
 
 ### [[Oracle Pop-up]]  class sp-oracle-card
-What: dark navy #00004a card with a thin cyan border. Text is [[Handwritten Text]] (Corinthia 28 px cyan). Chinese lines Klee One 21 px cyan.
+What it is: dark navy #00004a card with a thin cyan border. Text is [[Handwritten Text]] (Corinthia 28 px cyan). Chinese lines Klee One 21 px cyan.
 @demo oracle-popup
 
 ### [[Busy Overlay]]  class sp-busy  with sp-busy-text  (add or remove class show)
-What: dark navy 78% over everything. The text is Status Text owning the screen (EB Garamond 20 px lime). The three dots animate by themselves: never type them.
+What it is: dark navy 78% over everything. The text is Status Text owning the screen (EB Garamond 20 px lime). The three dots animate by themselves: never type them.
 @demo busy-overlay
 
 ### [[Settings Box]]
-What: opens from the profile menu. Its rows are [[Settings Row]]s. Its ℹ️ opens an [[Info Message]].
+What it is: opens from the profile menu. Its rows are [[Settings Row]]s. Its ℹ️ opens an [[Info Message]].
 
 ## 🏗️ 5. Page parts
 
 ### [[Header]]  <div class="sp-header" data-header="app-header.txt">
-What: the same on every screen. Logo with glow, app name (Cinzel 22 px #f5f0e8), sub-title (Cinzel 10 px lilac #E0B0FF). About 1/5 of the screen height. Text from Header_App.txt and Header_SubApp.txt.
+What it is: the same on every screen. Logo with glow, app name (Cinzel 22 px #f5f0e8), sub-title (Cinzel 10 px lilac #E0B0FF). About 1/5 of the screen height. Text from Header_App.txt and Header_SubApp.txt.
 A field that is empty or only a dash is NOT shown and takes NO space; all empty = no header at all. An app opened inside another app (frame) shows no header.
 
 ### [[Brand]]  classes brand, brand-logo, brand-title, brand-sub
-What: the big name and logo on the splash and login. Title Cinzel 48 px, sub Cinzel 14 px lilac. Sizes: brand--lg splash, brand--md login, brand--sm inner screens.
+What it is: the big name and logo on the splash and login. Title Cinzel 48 px, sub Cinzel 14 px lilac. Sizes: brand--lg splash, brand--md login, brand--sm inner screens.
 
 ### [[Footer]]  <div class="sp-footer" data-stat="visits_APPNAME">
-What: the app must call SPGo.footer() once.
+What it is: the app must call SPGo.footer() once.
 FULL (home screen only): visit count (Cinzel 11 px), thin divider, random system logo, credit (10 px), copyright (9 px), Last Updated line (10 px).
 COMPACT (every other screen): SPGo logo (30 px high) with the word "SPGo" (Cinzel 10 px) under it. Tap the logo to open SPGo. The splash has no footer.
 
 ### [[Blocks]]  class sp-blocks
-What: wrap screens in sp-blocks. One space only: 24 px between blocks, 20 px at the left and right edge, 12 px inside a block. No one-off margins.
+What it is: wrap screens in sp-blocks. One space only: 24 px between blocks, 20 px at the left and right edge, 12 px inside a block. No one-off margins.
 
 ### [[Result Box]]  class result-box
-What: see-through white fill (12%) with a thin sky border. The container for result lists.
+What it is: see-through white fill (12%) with a thin sky border. The container for result lists.
 
 ### [[Light Box]]  class light-box
-What: cream #f0efe9 with navy text.
+What it is: cream #f0efe9 with navy text.
 
 ### [[Page Background]]
-What: the splash picture from splashes.txt (random, never the same twice in a row). Every other page of an app that has a splash shows the SAME picture dimmed (78%, token --page-dim in ui.txt, 0 = no dimming). An empty splashes.txt means solid dark navy everywhere.
+What it is: the splash picture from splashes.txt (random, never the same twice in a row). Every other page of an app that has a splash shows the SAME picture dimmed (78%, token --page-dim in ui.txt, 0 = no dimming). An empty splashes.txt means solid dark navy everywhere.
 Every pressable thing also shrinks a little while pressed (automatic).
 
 ## 🧭 6. How to build (for the chat that writes code)
