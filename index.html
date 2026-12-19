@@ -15,7 +15,7 @@
 <title>SPGo Style Book</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:wght@300;400;600;700&family=Quattrocento+Sans:wght@400;700&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&family=Klee+One&family=Ma+Shan+Zheng&family=Iansui&family=New+Tegomin&family=Love+You+Like+A+Sister&family=Corinthia&family=Grey+Qo&family=Orbitron:wght@700&family=IM+Fell+English&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:wght@300;400;600;700&family=Quattrocento+Sans:wght@400;700&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&family=Klee+One&family=Ma+Shan+Zheng&family=Iansui&family=New+Tegomin&family=Love+Ya+Like+A+Sister&family=Corinthia&family=Grey+Qo&family=Orbitron:wght@700&family=IM+Fell+English&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://spgo5.github.io/Go5.SHARED/spgo-core.css">
 <style>
   :root { --sb-bg: #070b2a; --sb-panel: #0d1340; --sb-line: #1c2766; --sb-text: #e6e9ff; --sb-dim: #9aa3d6; --sb-sky: #00BFFF; --sb-side: 300px; }
@@ -82,6 +82,24 @@
   .sb-fonts { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 16px 0 10px; }
   .sb-fontcard { border: 1px solid var(--sb-line); border-radius: 10px; background: var(--sb-panel); padding: 14px 18px 16px; }
   .sb-fontname { font-size: 38px; line-height: 1.2; color: #ffffff; }
+  .sb-gate { position: fixed; inset: 0; z-index: 9999; background: #05082e; align-items: center; justify-content: center; padding: 16px; }
+  .sb-gate-card { max-width: 380px; width: 100%; text-align: center; }
+  .sb-gate-title { font-family: 'Cinzel', serif; font-size: 28px; color: #f5f0e8; margin-bottom: 18px; }
+  .sb-gate-msg { font-family: 'Crimson Pro', serif; font-size: 19px; color: #dfe3ff; line-height: 1.4; margin-bottom: 22px; }
+  .sb-gate-btn { font-family: 'Cinzel', serif; font-size: 14px; color: #fff; background: linear-gradient(#1b2a8f,#0b1466); border: 1.5px solid #00BFFF; border-radius: 10px; padding: 14px 26px; cursor: pointer; }
+  .sb-links { margin: 12px 0; }
+  .sb-linkrow { display: grid; grid-template-columns: 190px 1fr; gap: 2px 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--sb-line); }
+  .sb-linkname { font-weight: 700; color: #fff; }
+  .sb-linkwhat { color: var(--sb-dim, #aab); }
+  .sb-linkurl { grid-column: 1; word-break: break-all; color: #7fd4ff; }
+  .sb-linkrow .sb-copy { justify-self: start; }
+  @media (max-width: 700px) { .sb-linkrow { grid-template-columns: 1fr auto; } .sb-linkname, .sb-linkwhat { grid-column: 1 / -1; } .sb-linkurl { grid-column: 1; } .sb-linkrow .sb-copy { grid-column: 2; justify-self: end; font-size: 20px; padding: 6px; } }
+  .sb-xline { margin-top: 12px; }
+  .sb-xlabel { font-size: 14px; color: var(--sb-dim, #aab); font-family: inherit; }
+  .sb-xmeta { margin: 3px 0 5px; font-size: 13px; }
+  .sb-xsize { color: var(--sb-dim, #aab); margin-left: 6px; }
+  .sb-xsample { background: #0b1466; border-radius: 8px; padding: 8px 12px; line-height: 1.35; overflow-wrap: anywhere; }
+  .sb-xsample.sb-xlight { background: #f2f2fa; }
   .sb-fontsample { font-size: 22px; line-height: 1.5; color: #dfe3ff; margin-top: 4px; }
   .sb-fontuse { margin-top: 8px; font-family: 'Crimson Pro', serif; font-size: 15.5px; color: var(--sb-dim); }
 
@@ -119,6 +137,14 @@
 </head>
 <body>
 
+<div id="sb-gate" class="sb-gate" style="display:none">
+  <div class="sb-gate-card">
+    <div class="sb-gate-title">SPGo Style Book</div>
+    <div class="sb-gate-msg" id="sb-gate-msg">Checking ...</div>
+    <button type="button" class="sb-gate-btn" id="sb-gate-btn" style="display:none">Sign in with Google</button>
+  </div>
+</div>
+
 <div class="sb-top">
   <button class="sb-tbtn sb-menu-btn" id="sb-menu" type="button" aria-label="Open the contents">☰ Contents</button>
   <div class="sb-top-title">SPGo Style Book</div>
@@ -139,11 +165,11 @@
 (function () {
   'use strict';
   var TXT = 'SPGO-STYLEBOOK.txt';
-  var FONTS = ['Love You Like A Sister', 'Quattrocento Sans', 'Ma Shan Zheng', 'IM Fell English', 'New Tegomin', 'EB Garamond', 'Crimson Pro', 'Klee One', 'Corinthia', 'Grey Qo', 'Orbitron', 'Iansui', 'Cinzel', 'Inter'];
+  var FONTS = ['Love Ya Like A Sister', 'Quattrocento Sans', 'Ma Shan Zheng', 'IM Fell English', 'New Tegomin', 'EB Garamond', 'Crimson Pro', 'Klee One', 'Corinthia', 'Grey Qo', 'Orbitron', 'Iansui', 'Cinzel', 'Inter'];
   var SAMPLES = {
     'Klee One': '丙午 甲子 日月 天地 吉凶', 'Ma Shan Zheng': '丙午 甲子 日月 天地 吉凶', 'Iansui': '閉 建 除 滿 平 定 執 破',
     'New Tegomin': 'Bính Ngọ — Bingwu', 'Corinthia': 'What will tomorrow bring?', 'Orbitron': '12:34  0123456789',
-    'Grey Qo': 'SPGo Portal', 'Love You Like A Sister': 'My own opinion: lovely day', 'IM Fell English': 'Look up · Go · Another'
+    'Grey Qo': 'SPGo Portal', 'Love Ya Like A Sister': 'My own opinion: lovely day', 'IM Fell English': 'Look up · Go · Another'
   };
   var DEFAULT_SAMPLE = 'The quick brown fox · 0123456789 · Tiếng Việt';
 
@@ -207,8 +233,10 @@
       if ((t = /^###\s+\[\[(.+?)\]\]\s*(.*)$/.exec(ln))) { closeList(); var s = slug(t[1]); out.push('<h3 id="t-' + s + '"><span class="term">' + esc(t[1]) + '</span></h3>' + (t[2] ? '<div class="sb-sub">' + inline(t[2]) + '</div>' : '')); side.push({ k: 'term', id: 't-' + s, t: t[1] }); terms.push(t[1]); continue; }
       if (/^@colours\b/.test(ln)) { closeList(); var rows = []; while (i + 1 < lines.length && / \| /.test(lines[i + 1])) { rows.push(lines[++i].split(' | ')); }
         out.push('<div class="sb-cols">' + rows.map(function (r) { var code = (r[1] || '').trim(); return '<div class="sb-colcard"><div class="sb-swatch" style="--c:' + code + '"></div><div class="sb-colbody"><div class="sb-colname">' + esc(r[0]) + '</div>' + chip(code) + '<div class="sb-coluse">' + inline(r[2] || '') + '</div></div></div>'; }).join('') + '</div>'); continue; }
-      if (/^@fonts\b/.test(ln)) { closeList(); var frows = []; while (i + 1 < lines.length && / \| /.test(lines[i + 1])) { frows.push(lines[++i].split(' | ')); }
-        out.push('<div class="sb-fonts">' + frows.map(function (r) { var f = r[0].trim(); return '<div class="sb-fontcard"><div class="sb-fontname" style="font-family:\'' + f + '\',serif">' + esc(f) + '</div><div class="sb-fontsample" style="font-family:\'' + f + '\',serif">' + esc(SAMPLES[f] || DEFAULT_SAMPLE) + '</div><div class="sb-fontuse">' + inline(r[1] || '') + '</div></div>'; }).join('') + '</div>'); continue; }
+      if (/^@fonts\b/.test(ln)) { closeList(); var frows = []; while (i + 1 < lines.length && / \| /.test(lines[i + 1])) { var fl = lines[++i]; if (/^~\s/.test(fl)) { if (frows.length) frows[frows.length - 1].ex.push(fl.replace(/^~\s+/, '').split(' | ')); } else { var fr = fl.split(' | '); fr.ex = []; frows.push(fr); } }
+        out.push('<div class="sb-fonts">' + frows.map(function (r) { var f = r[0].trim(); return '<div class="sb-fontcard"><div class="sb-fontname" style="font-family:\'' + f + '\',serif">' + esc(f) + '</div><div class="sb-fontsample" style="font-family:\'' + f + '\',serif">' + esc(SAMPLES[f] || DEFAULT_SAMPLE) + '</div><div class="sb-fontuse">' + inline(r[1] || '') + '</div>' + r.ex.map(function (e) { var cs = (e[1] || '#ffffff').trim().split('/'), col = cs[0], op = cs[1] ? (+cs[1] / 100) : 1, wt = (e[4] || '400').trim(); var rr = parseInt(col.substr(1, 2), 16), gg = parseInt(col.substr(3, 2), 16), bb = parseInt(col.substr(5, 2), 16), lum = (0.299 * rr + 0.587 * gg + 0.114 * bb) / 255; var light = lum < 0.35; return '<div class="sb-xline"><div class="sb-xlabel">' + esc(e[0]) + '</div><div class="sb-xmeta">' + chip(col) + ' <span class="sb-xsize">' + esc((e[2] || '').trim()) + ' px' + (cs[1] ? ', ' + cs[1] + '% see-through' : '') + (wt !== '400' ? ', weight ' + wt : '') + '</span></div><div class="sb-xsample' + (light ? ' sb-xlight' : '') + '" style="font-family:\'' + f + '\',serif;font-size:' + (e[2] || '16').trim() + 'px;color:' + col + ';opacity:' + op + ';font-weight:' + wt + '">' + esc(e[3] || '') + '</div></div>'; }).join('') + '</div>'; }).join('') + '</div>'); continue; }
+      if (/^@links\b/.test(ln)) { closeList(); var lrows = []; while (i + 1 < lines.length && / \| /.test(lines[i + 1])) { lrows.push(lines[++i].split(' | ')); }
+        out.push('<div class="sb-links">' + lrows.map(function (r) { var u = (r[2] || '').trim(); return '<div class="sb-linkrow"><span class="sb-linkname">' + esc(r[0]) + '</span><span class="sb-linkwhat">' + esc(r[1] || '') + '</span><a class="sb-linkurl" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u) + '</a><button type="button" class="sb-copy" data-code="' + esc(u) + '" aria-label="Copy the address">📋</button></div>'; }).join('') + '</div>'); continue; }
       if ((t = /^@demo\s+(\S+)/.exec(ln))) { closeList(); out.push('<div class="sb-demo">' + (DEMOS[t[1]] || '<span class="sb-note-cap">(sample "' + esc(t[1]) + '" is not drawn yet)</span>') + '</div>'); continue; }
       if ((t = /^-\s+(.*)$/.exec(ln))) { if (listKind !== 'ul' || !list) { closeList(); out.push('<ul>'); list = true; listKind = 'ul'; } out.push('<li>' + inline(t[1]) + '</li>'); continue; }
       if ((t = /^(\d+)\.\s+(.*)$/.exec(ln))) { if (listKind !== 'ol' || !list) { closeList(); out.push('<ol start="' + t[1] + '">'); list = true; listKind = 'ol'; } out.push('<li>' + inline(t[2]) + '</li>'); continue; }
@@ -269,10 +297,60 @@
   });
   document.addEventListener('fullscreenchange', fsSync); document.addEventListener('webkitfullscreenchange', fsSync);
 
+  /* ---------- admin gate ---------- */
+  var SHARED_CORE = 'https://spgo5.github.io/Go5.SHARED/spgo-core.js';
+  var OK_KEY = 'sb2_admin_ok', OK_DAYS = 30;
+  var gate = document.getElementById('sb-gate'), gmsg = document.getElementById('sb-gate-msg'), gbtn = document.getElementById('sb-gate-btn');
+  function gateShow(msg, showBtn) { gate.style.display = 'flex'; gmsg.textContent = msg; gbtn.style.display = showBtn ? '' : 'none'; }
+  function savedOk() { try { var o = JSON.parse(localStorage.getItem(OK_KEY) || 'null'); return !!(o && o.t && (Date.now() - o.t) < OK_DAYS * 86400000); } catch (e) { return false; } }
+  function readCore() {   /* ONE SOURCE: the backend address and the Google client id are read from the shared spgo-core.js, never typed here */
+    return fetch(SHARED_CORE, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function (js) {
+      var g = /const\s+GAS_URL\s*=\s*['"]([^'"]+)['"]/.exec(js), c = /const\s+GOOGLE_CLIENT_ID\s*=\s*['"]([^'"]+)['"]/.exec(js);
+      if (!g || !c) throw new Error('GAS_URL / GOOGLE_CLIENT_ID not found in spgo-core.js');
+      return { gas: g[1], client: c[1] };
+    });
+  }
+  function jsonp(gas, query) {
+    return new Promise(function (res, rej) {
+      var cb = 'sb2cb' + Date.now(), s = document.createElement('script'), done = false;
+      var tm = setTimeout(function () { if (!done) { done = true; s.remove(); rej(new Error('The backend did not answer in 20 seconds')); } }, 20000);
+      window[cb] = function (d) { done = true; clearTimeout(tm); s.remove(); try { delete window[cb]; } catch (e) {} res(d); };
+      s.onerror = function () { if (!done) { done = true; clearTimeout(tm); rej(new Error('The backend could not be reached')); } };
+      s.src = gas + (gas.indexOf('?') < 0 ? '?' : '&') + query + '&callback=' + cb;
+      document.head.appendChild(s);
+    });
+  }
+  function redirectUri() { return location.origin + '/Go5.StyleBook2/index.html'; }
+  gbtn.addEventListener('click', function () {
+    gateShow('Opening Google ...', false);
+    readCore().then(function (cfg) {
+      var p = new URLSearchParams({ client_id: cfg.client, redirect_uri: redirectUri(), response_type: 'token', scope: 'email profile', prompt: 'select_account' });
+      location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + p.toString();
+    }).catch(function (e) { gateShow('Could not start the sign-in: ' + (e.message || e), true); });
+  });
+  function verify(token) {
+    gateShow('Checking your access ...', false);
+    readCore().then(function (cfg) { return jsonp(cfg.gas, 'action=adminCheck&token=' + encodeURIComponent(token)); }).then(function (d) {
+      if (d && d.admin === true) { try { localStorage.setItem(OK_KEY, JSON.stringify({ t: Date.now() })); } catch (e) {} gate.style.display = 'none'; load(); }
+      else if (d && d.admin === false) { gateShow('This Google account is not an admin of SPGo, so the style book stays closed. Sign in with another account if you have one.', true); }
+      else { gateShow('The check failed (' + ((d && d.error) || 'no answer') + '). Please try again.', true); }
+    }).catch(function (e) { gateShow('The check failed: ' + (e.message || e), true); });
+  }
+  function start() {
+    var m = /[#&]access_token=([^&]+)/.exec(location.hash || '');
+    if (m) { var tk = decodeURIComponent(m[1]); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} verify(tk); return; }
+    if (/[#&]error=/.test(location.hash || '')) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} gateShow('Google sign-in was cancelled or refused. Press the button to try again.', true); return; }
+    if (savedOk()) { gate.style.display = 'none'; load(); return; }
+    gateShow('The SPGo Style Book is for admins only. Sign in with the Google account that is listed as Admin.', true);
+  }
+
   /* ---------- go ---------- */
+  function load() {
   fetch(TXT, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(build).catch(function (e) {
     document.getElementById('sb-book').innerHTML = '<div class="sb-error"><b>The style book text could not be read.</b><br>This page needs the file <code>' + TXT + '</code> in the same folder (same repo, next to index.html). Reason: ' + esc(e.message || e) + '</div>';
   });
+  }
+  start();
 })();
 </script>
 </body>
