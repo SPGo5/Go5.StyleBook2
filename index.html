@@ -1,393 +1,350 @@
-<!-- === FILE: SPGo Style Book (reading edition)  |  REPO: Go5.StyleBook2  |  upload it as "index.html" in that repo, next to SPGO-STYLEBOOK.txt === -->
-<!--
-  WHAT THIS PAGE IS: the readable, full-screen version of the SPGo style book.
-  ONE SOURCE: all the words live in SPGO-STYLEBOOK.txt (same folder). This page only READS that file and formats it. To change the book, change the txt and upload it; this page never needs to change.
-  WHAT IT SHOWS: defined terms in a box · every colour code in its own colour with a copy button · every font in its true form · live samples drawn with the real shared styles.
-  Shared design (for the live samples): https://spgo5.github.io/Go5.SHARED/spgo-core.css
-  The page's own layout rules below all start with  sb-  (they belong to this reading page only, never to an app).
--->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>SPGo Style Book</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Cinzel:wght@400;600;700&family=Crimson+Pro:wght@300;400;600;700&family=Quattrocento+Sans:wght@400;700&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&family=Klee+One&family=Ma+Shan+Zheng&family=Iansui&family=New+Tegomin&family=Love+Ya+Like+A+Sister&family=Corinthia&family=Grey+Qo&family=Orbitron:wght@700&family=IM+Fell+English&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://spgo5.github.io/Go5.SHARED/spgo-core.css">
-<style>
-  :root { --sb-bg: #070b2a; --sb-panel: #0d1340; --sb-line: #1c2766; --sb-text: #e6e9ff; --sb-dim: #9aa3d6; --sb-sky: #00BFFF; --sb-side: 300px; }
-  html, body { background: var(--sb-bg); color: var(--sb-text); font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 17px; line-height: 1.65; }
-  html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+// SPGO-STYLEBOOK.txt  (repo Go5.StyleBook2)  -  the ONE source of the style book. index.html reads this file and formats it. Attach this file to any chat that builds or changes an app.
+// HOW THIS FILE IS WRITTEN (the page and any chat can read it as plain text):
+//   # Title        = the book title        ## Header        = big header        ### [[Term]]  = sub-header that DEFINES a term (shown in a box)
+//   [[Term]]       = a defined term. At its definition it gets a box; anywhere else it is a boxed link back to the definition.
+//   #rrggbb        = any colour code is shown in its own colour with a copy button.      Font names are shown in their own font.
+//   @colours       = the table below it (name | code | used for) becomes colour swatches.     @fonts = the table below it (font | used for) shows each font in its true form.
+//   @demo name     = a live sample drawn with the real shared styles.      - text = list item.      A line starting with // is not shown.
+// Numbers were MEASURED in a real browser at phone width (412 px) on 18 Dec 2026 from the live shared files (spgo-core.css, spgo-extras.js, ui.txt).
 
-  /* top bar */
-  .sb-top { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: rgba(7,11,42,0.94); border-bottom: 1px solid var(--sb-line); backdrop-filter: blur(6px); }
-  .sb-top-title { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .06em; color: #f5f0e8; white-space: nowrap; }
-  .sb-top-space { flex: 1; }
-  .sb-find { width: 230px; max-width: 38vw; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--sb-line); background: #0a0f36; color: var(--sb-text); font: 16px 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; }
-  .sb-find:focus { outline: 2px solid var(--sb-sky); }
-  .sb-tbtn { height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--sb-line); background: #111952; color: var(--sb-text); font: 600 14px 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; cursor: pointer; white-space: nowrap; }
-  .sb-tbtn:hover { border-color: var(--sb-sky); }
-  .sb-menu-btn { display: none; }
+# SPGo Style Book
 
-  /* side contents */
-  .sb-side { position: fixed; top: 58px; left: 0; bottom: 0; width: var(--sb-side); overflow-y: auto; padding: 18px 14px 40px 18px; border-right: 1px solid var(--sb-line); background: #080d33; z-index: 40; }
-  .sb-side h4 { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 13px; letter-spacing: .08em; color: var(--sb-dim); margin: 14px 0 6px; text-transform: uppercase; }
-  .sb-side a { display: block; color: var(--sb-text); text-decoration: none; padding: 3px 8px; border-radius: 5px; font-size: 15px; line-height: 1.35; }
-  .sb-side a:hover { background: rgba(0,191,255,0.14); }
-  .sb-side a.sb-s-h2 { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 15px; margin-top: 12px; color: #f5f0e8; }
-  .sb-side a.sb-s-term { padding-left: 22px; color: #c9d0ff; font-size: 14.5px; }
-  .sb-side a.sb-hide { display: none; }
-  .sb-none { color: var(--sb-dim); font-size: 14px; padding: 6px 8px; display: none; }
+For the owner and for every Claude chat that builds or changes an SPGo app. A boxed term, for example [[Standard Button]], means EXACTLY the component defined under that term. When the owner types a boxed term, build that component and nothing else.
+Colours that differ only by transparency are not separate colours: a see-through version of a colour is the same colour.
 
-  /* main reading column */
-  .sb-main { margin-left: var(--sb-side); padding: 86px 34px 120px; }
-  .sb-col { max-width: 940px; margin: 0 auto; }
-  .sb-col h1 { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 48px; line-height: 1.15; color: #f5f0e8; letter-spacing: .02em; margin: 6px 0 22px; }
-  .sb-col h2 { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2; color: #f5f0e8; margin: 64px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--sb-sky); }
-  .sb-col h3 { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 23px; line-height: 1.3; color: #ffffff; margin: 38px 0 6px; }
-  .sb-col p { margin: 8px 0; }
-  .sb-col .sb-sub { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 14px; color: var(--sb-dim); margin: 0 0 10px; }
-  .sb-col ul, .sb-col ol { margin: 10px 0 10px 24px; }
-  .sb-col li { margin: 5px 0; }
-  .sb-lab { font-weight: 700; color: #ffffff; }
-  .sb-col code, .sb-cls { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 0.86em; background: rgba(255,255,255,0.08); border-radius: 4px; padding: 1px 5px; color: #d8dcff; white-space: nowrap; }
+## 🛑 0. Rules for any chat
+1. Load the three shared files from Go5.SHARED in this order: spgo-core.css, then spgo-core.js, then spgo-extras.js. Everything in this book already exists in them. USE it. Never rebuild, copy or restyle it inside an app.
+2. If a thing is CLICKABLE it is a button and it must be one of the button terms below. If it is NOT clickable it is NOT a button: plain text, no box, no border, no background, no glow, no pointer finger.
+3. An EMOJI or ICON used as a button gets NO box, NO background, NO border. Only the glow: see [[Glowing Emoji]]. Never put a frame round it.
+4. RED is only for the [[Exit Button]]. A warning TEXT may be red #ff3b3b. Nothing else is ever red.
+5. Information is plain text: no box, no border, no divider line round it. The only boxes are the [[Result Box]], the [[Light Box]] and pop-ups.
+6. Text always uses one of the text terms (Instruction Text, Status Text, Handwritten Text, Note ...). No local font, size or colour for them.
+7. Pop-ups: an info message is always the [[Info Message]]; an error or notice is the [[Notice Pop-up]]; choices use the [[Choice Pop-up]]. Never alert(), never a new look.
+8. Icons: there is NO icon library. Emojis are normal characters from the phone. The close sign is the text character ✕ (U+2715). The round menu icons (exit, camera, full screen, reload, scroll arrow, splash controls) are small line drawings (SVG) made by spgo-extras.js. Do not add Font Awesome, Material Icons or any other icon set.
+9. Colours and sizes come from the tokens at the top of spgo-core.css (:root) and from ui.txt. An app may change ONLY a colour token, never size or layout.
+10. Every link to a picture, font or script goes in a txt file (links.txt), never typed in the code.
+11. If you need a component that is not in this book: STOP and ask the owner. Do not invent one.
+12. Before delivering: open every screen at 412 px width, click every button, check the console is empty.
 
-  /* DEFINED TERM: a thin rectangle round the word, like a character border in Word */
-  .term { display: inline-block; border: 1.5px solid var(--sb-sky); border-radius: 2px; padding: 0 .4em; line-height: 1.35; background: rgba(0,191,255,0.10); color: #ffffff; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  a.term:hover { background: rgba(0,191,255,0.28); }
-  .term.sb-broken { border-color: #ff5a5a; border-style: dashed; }
-  h3 .term { font-size: 1em; padding: 0 .5em; }
+Labels used under each term: What it is = its job in plain words. Look = how it looks (font, size, colour). Box, Font, Size, Used for, Optional, Disabled, Behaviour = just what they say.
 
-  /* colour code chip: the code is written IN its own colour, with a copy button */
-  .sb-chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 4px 1px 7px; border-radius: 6px; background: var(--chipbg); border: 1px solid rgba(128,128,160,0.45); vertical-align: baseline; white-space: nowrap; }
-  .sb-chip b { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 0.92em; color: var(--c); }
-  .sb-dot { width: 13px; height: 13px; border-radius: 3px; background: var(--c); border: 1px solid rgba(255,255,255,0.5); flex: none; }
-  .sb-copy { border: none; background: none; cursor: pointer; font-size: 15px; line-height: 1; padding: 3px 3px; border-radius: 4px; }
-  .sb-copy:hover { background: rgba(128,128,160,0.35); }
-  .sb-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); opacity: 0; background: #14206b; color: #fff; border: 1px solid var(--sb-sky); padding: 8px 16px; border-radius: 8px; z-index: 200; pointer-events: none; transition: opacity .18s, transform .18s; font-size: 16px; }
-  .sb-toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+## 🎨 1. Colours and fonts
+Colours are named by what they are for.
+@colours
+Brand navy | #000073 | page background; text on light boxes and on the info box
+Dark navy | #00004a | splash fallback colour, oracle pop-up background, deepest background
+Sky blue | #00BFFF | borders and glow of buttons, camera icon, links
+Lime | #CCFF00 | STATUS text (Loading…, errors, empty lists) and the "current / today" highlight
+Cyan | #00E5FF | HANDWRITTEN text (questions, advice, personal messages)
+Hint grey | #B0B2C6 | instruction text ("Tap anywhere to enter")
+Warning red | #ff3b3b | warning TEXT only (starts with the warning sign)
+Exit red | #d62828 | the Exit button ONLY
+Cream | #f0efe9 | light boxes, light buttons, notice pop-ups
+Info grey | #e4e7ee | the info box
+Name white | #f5f0e8 | app name in the header, big names
+Lilac | #E0B0FF | sub-names under a logo / name
+Han Viet purple | #9900ff | ALL Han Viet text
+Pinyin dark red | #980000 | ALL pinyin text
+Opinion pink | #ff007f | the owner's own opinion / comment
+Good star blue | #5aa9ff | good stars (always blue)
+Bad star red | #ff5a5a | bad stars (always this red)
+Glow pale green | #CBFFC0 | logo glow, the scroll-down arrow
 
-  /* colour gallery */
-  .sb-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; margin: 16px 0 10px; }
-  .sb-colcard { display: flex; flex-direction: column; border: 1px solid var(--sb-line); border-radius: 10px; overflow: hidden; background: var(--sb-panel); }
-  .sb-swatch { height: 64px; background: var(--c); }
-  .sb-colbody { padding: 10px 12px 12px; }
-  .sb-colname { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 16px; color: #f5f0e8; margin-bottom: 4px; }
-  .sb-coluse { font-size: 15px; color: var(--sb-dim); margin-top: 6px; line-height: 1.4; }
+Fonts are shown in their true form.
+@fonts
+Cinzel | names, titles, sub-titles, footer, ordinary button words
+~ Header name | #f5f0e8 | 22 | Super Portal Go | 400 | Header
+~ Header sub-title | #E0B0FF | 10 | THE PORTAL OF SPGO | 400 | Header
+~ Home title | #f5f0e8 | 48 | SPGo | 400 | Brand
+~ Home sub-title | #E0B0FF | 14 | PORTAL | 400 | Brand
+~ Label above a box | #ffffff/55 | 12 | DATE OF BIRTH | 400 | Field Label
+Grey Qo | the second (decorative) name
+~ Second name on a card | #e0b0ff | 16 | SPGo Portal | 400 | Card
+Crimson Pro | normal body text, notes, date buttons, cards, light buttons
+~ Note | #ffffff/50 | 14 | A short note under a button. | 400 | Note
+~ Typed text | #ffffff | 16 | What you type in a box | 400 | Text Field
+~ Pop-up text | #000073 | 19 | The text inside a pop-up card. | 400 | Notice Pop-up
+~ Hour gloss | #ffffff/38 | 11 | hour meaning in English | 400 | Chinese With Gloss
+Quattrocento Sans | instruction text (hint)
+~ Instruction text (hint) | #B0B2C6 | 12 | Choose a date, then press Look up. | 400 | Instruction Text
+EB Garamond | status text
+~ Status text | #CCFF00 | 18 | Looking up the stars ... | 400 | Status Text
+~ Status text on its own screen | #CCFF00 | 20 | Please wait ... | 400 | Status Text
+Corinthia | handwritten content
+~ Handwritten text | #00E5FF | 28 | Good morning, dear friend | 400 | Handwritten Text
+Inter | ONLY inside the info box
+~ Info box title | #000073 | 16 | What this does | 600 | Info Message
+~ Info box text | #000073 | 14.5 | Plain explanation text inside the info box. | 400 | Info Message
+Klee One | all Chinese text (Ma Shan Zheng is its back-up)
+~ Chinese on an hour button | #f5f0e8 | 26 | 子丑寅卯 | 400 | Hour Button
+~ Star name | #000073 | 20 | 天機 | 400 | Glowing Emoji
+~ Star info line | #000073 | 16 | 紫微斗數 | 400 | Star Columns
+Iansui | second Chinese font (12DO)
+~ Chinese in 12DO | #f5f0e8 | 36 | 子丑寅卯 | 400 | Hour Button
+New Tegomin | Han Viet and pinyin
+~ Pinyin | #980000 | 16 | Zǐ wēi dǒu shù | 400 | Chinese With Gloss
+~ Han Viet | #9900ff | 16 | Tử vi đẩu số | 400 | Chinese With Gloss
+~ Han Viet gloss | #9900ff | 12 | Tử, Sửu, Dần | 400 | Chinese With Gloss
+Love Ya Like A Sister | the owner's opinion / comment
+~ Owner's opinion | #ff007f | 16 | My own opinion: lovely day | 400 | Opinion Text
+Orbitron | the digital clock
+~ Clock | #CCFF00 | 23 | 23:31:07 | 700 | Digital Clock
 
-  /* font gallery */
-  .sb-fonts { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 16px 0 10px; }
-  .sb-fontcard { border: 1px solid var(--sb-line); border-radius: 10px; background: var(--sb-panel); padding: 14px 18px 16px; }
-  .sb-fontname { font-size: 38px; line-height: 1.2; color: #ffffff; }
-  .sb-gate { position: fixed; inset: 0; z-index: 9999; background: #05082e; align-items: center; justify-content: center; padding: 16px; }
-  .sb-gate-card { max-width: 380px; width: 100%; text-align: center; }
-  .sb-gate-title { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 28px; color: #f5f0e8; margin-bottom: 18px; }
-  .sb-gate-msg { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 19px; color: #dfe3ff; line-height: 1.4; margin-bottom: 22px; }
-  .sb-gate-btn { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 14px; color: #fff; background: linear-gradient(#1b2a8f,#0b1466); border: 1.5px solid #00BFFF; border-radius: 10px; padding: 14px 26px; cursor: pointer; }
-  .sb-x { margin-top: 26px; }
-  .sb-xrow1 { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; font-size: 15px; color: #8f98c8; line-height: 1.7; }
-  .sb-xlabel { font-weight: 700; color: #c9d0ff; font-size: 15px; }
-  button.sb-xlink { background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; text-decoration: underline dotted; text-underline-offset: 4px; }
-  button.sb-xlink:hover, button.sb-xlink[aria-expanded="true"] { color: #7fd4ff; }
-  .sb-xsep { opacity: .5; }
-  .sb-xhex { font-weight: 700; }
-  .sb-xslot { position: relative; margin-top: 6px; }
-  .sb-xsample { line-height: 1.3; overflow-wrap: anywhere; text-align: left; max-width: 48%; }
-  .sb-xinfo { position: absolute; top: 0; right: 0; width: 50%; box-sizing: border-box; background: #eef0fb; color: #0b1466; border-radius: 10px; padding: 10px 34px 10px 14px; font-size: 14.5px; line-height: 1.45; z-index: 2; overflow: auto; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
-  .sb-xinfo[hidden] { display: none; }
-  .sb-xinfo .sb-chip { background: none !important; border: none !important; padding: 0 !important; box-shadow: none !important; } .sb-xinfo .sb-chip b { color: inherit !important; }
-  .sb-xinfo p { margin: 3px 0; } .sb-xinfo-t { font-weight: 700; margin-bottom: 2px; }
-  .sb-xinfo .term, .sb-xinfo a { color: #0b1466; }
-  .sb-xclose { position: absolute; top: 4px; right: 6px; background: none; border: none; font-size: 16px; cursor: pointer; color: #0b1466; }
-  .sb-lightcard .sb-xinfo { background: #0b1466; color: #eef0fb; } .sb-lightcard .sb-xinfo .term, .sb-lightcard .sb-xinfo a, .sb-lightcard .sb-xclose { color: #eef0fb; }
-  .sb-lightpanel { background: #f2f2fa; border-radius: 10px; padding: 4px 18px 22px; margin-top: 30px; }
-  .sb-lpcap { font-size: 13px; color: #6a6f99; padding-top: 12px; }
-  .sb-lightpanel .sb-xlabel, .sb-lightcard .sb-xlabel { color: #3b4175; } .sb-lightpanel .sb-xrow1, .sb-lightcard .sb-xrow1 { color: #5a5f8c; }
-  .sb-lightpanel button.sb-xlink:hover, .sb-lightcard button.sb-xlink:hover, .sb-lightpanel button.sb-xlink[aria-expanded="true"], .sb-lightcard button.sb-xlink[aria-expanded="true"] { color: #0066cc; }
-  .sb-lightpanel .sb-xinfo { background: #0b1466; color: #eef0fb; } .sb-lightpanel .sb-xinfo .term, .sb-lightpanel .sb-xinfo a, .sb-lightpanel .sb-xclose { color: #eef0fb; }
-  .sb-lightcard { background: #f2f2fa; border-color: #c9cbe6; }
-  .sb-lightcard .sb-fontname { color: #0b1466; } .sb-lightcard .sb-fontsample { color: #2c3366; } .sb-lightcard .sb-fontuse { color: #4a4f80; }
-  @media (max-width: 700px) { .sb-xsample { max-width: none; } .sb-xinfo { width: 100%; } }
-  .sb-links { margin: 12px 0; }
-  .sb-linkrow { display: grid; grid-template-columns: 190px 1fr; gap: 2px 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--sb-line); }
-  .sb-linkname { font-weight: 700; color: #fff; }
-  .sb-linkwhat { color: var(--sb-dim, #aab); }
-  .sb-linkurl { grid-column: 1; word-break: break-all; color: #7fd4ff; }
-  .sb-linkrow .sb-copy { justify-self: start; }
-  @media (max-width: 700px) { .sb-linkrow { grid-template-columns: 1fr auto; } .sb-linkname, .sb-linkwhat { grid-column: 1 / -1; } .sb-linkurl { grid-column: 1; } .sb-linkrow .sb-copy { grid-column: 2; justify-self: end; font-size: 20px; padding: 6px; } }
-  .sb-fontsample { font-size: 22px; line-height: 1.5; color: #dfe3ff; margin-top: 4px; }
-  .sb-fontuse { margin-top: 8px; font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 15.5px; color: var(--sb-dim); }
+## 🔘 2. Buttons
+Everything clickable. If it does not click, it is not in this list. Two families: WITH WORDS (a box you read) and ICON ONLY (emoji or small drawing).
 
-  /* live samples: drawn with the REAL shared styles on an app-like navy background */
-  .sb-demo { margin: 30px 0 30px; padding: 22px 18px 18px; border-radius: 10px; border: 1px solid var(--sb-line); background: radial-gradient(ellipse at 50% 0%, #00008f 0%, #000073 45%, #00004a 100%); position: relative; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
-  .sb-demo::before { content: 'Live sample'; position: absolute; top: 5px; left: 10px; font: 700 12px 'Source Sans 3', system-ui, Arial, sans-serif; letter-spacing: .1em; color: rgba(255,255,255,0.7); text-transform: uppercase; }
-  .sb-demo > .sb-wide { width: 100%; max-width: 420px; }
-  .sb-demo .sb-block { width: 100%; display: flex; justify-content: center; }
-  .sb-lightwrap { width: 100%; max-width: 320px; padding: 14px; border-radius: 12px; background: #f0efe9; }
-  .sb-cardwrap { width: 100%; max-width: 320px; }
-  .sb-closewrap { position: relative; width: 70px; height: 50px; }
-  .sb-staticcard { position: relative; width: 100%; max-width: 420px; }
-  .sb-logo-ph { position: absolute; right: 14px; bottom: 10px; height: 38px; width: 38px; border-radius: 50%; border: 2px dashed #000073; display: flex; align-items: center; justify-content: center; font: 10px/1 'Inter', sans-serif; color: #000073; text-align: center; }
-  .sb-note-cap { font-size: 14px; color: var(--sb-dim); margin: 2px 0 12px; }
+### [[Standard Button]]  class sp-btn
+What it is: the normal button for any action (Look up, Draw, Copy, Back to menu ...). There is no separate back style: a back button is a Standard Button.
+Box: yes. Navy gradient #1b2a8f to #0b1466, 1.5 px sky-blue border #00BFFF, rounded corners 10 px, soft blue glow, pops a little when pressed.
+Font: Cinzel 12 px, white. Small padding (12 px top and bottom).
+Disabled: 40% see-through, no glow. Never remove a disabled button, dim it.
+@demo standard-button
 
-  .sb-error { border: 1px solid #ff5a5a; border-radius: 10px; padding: 16px; color: #ffb4b4; background: rgba(255,90,90,0.08); }
+### [[Main Button]]  class sp-btn sp-btn--main
+What it is: the ONE primary action of a screen. Same look as the Standard Button but Cinzel 16 px BOLD, wider (66% of the width, at most 277 px), taller padding (14 px).
+@demo main-button
 
-  /* phone / narrow */
-  @media (max-width: 900px) {
-    .sb-menu-btn { display: inline-block; }
-    .sb-side { transform: translateX(-102%); transition: transform .2s; width: min(86vw, 340px); box-shadow: 0 0 40px rgba(0,0,0,0.6); }
-    .sb-side.open { transform: none; }
-    .sb-main { margin-left: 0; padding: 82px 16px 100px; }
-    .sb-col h1 { font-size: 36px; }
-    .sb-col h2 { font-size: 27px; margin-top: 50px; }
-    .sb-col h3 { font-size: 21px; }
-    .sb-top-title { display: none; }                  /* on a phone the bar keeps only Contents, Find and Full screen so all three fit */
-    .sb-find { width: auto; flex: 1; min-width: 0; max-width: none; }
-    .sb-top-space { display: none; }
-    .sb-fontname { font-size: 30px; }
-    .sb-fontsample { font-size: 19px; }
-  }
-  body.sb-full .sb-top-title::after { content: ' · full screen'; font-weight: 400; color: var(--sb-dim); }
-</style>
-</head>
-<body>
+### [[Small Button]]  class sp-btn sp-btn--std
+What it is: a Standard Button inside a row. Cinzel 12 px, padding 12 x 14.
+@demo small-button
 
-<div id="sb-gate" class="sb-gate" style="display:none">
-  <div class="sb-gate-card">
-    <div class="sb-gate-title">SPGo Style Book</div>
-    <div class="sb-gate-msg" id="sb-gate-msg">Checking ...</div>
-    <button type="button" class="sb-gate-btn" id="sb-gate-btn" style="display:none">Sign in with Google</button>
-  </div>
-</div>
+### [[Current Button]]  class sp-btn is-current
+What it is: marks "today" or "the current hour". Lime fill #CCFF00, dark navy text, bold, lime glow. Only the CURRENT item gets it.
+@demo current-button
 
-<div class="sb-top">
-  <button class="sb-tbtn sb-menu-btn" id="sb-menu" type="button" aria-label="Open the contents">☰ Contents</button>
-  <div class="sb-top-title">SPGo Style Book</div>
-  <div class="sb-top-space"></div>
-  <input class="sb-find" id="sb-find" type="search" placeholder="Find a term…" aria-label="Find a term">
-  <button class="sb-tbtn" id="sb-fs" type="button">⛶ Full screen</button>
-</div>
+### [[Light Button]]  class btn-light
+What it is: a button that sits on a light box. Cream #f0efe9, navy text, Crimson Pro 19 px bold, rounded 12 px, full width, thin navy border.
+@demo light-button
 
-<nav class="sb-side" id="sb-side" aria-label="Contents"></nav>
+### [[Choice Tile]]  class sp-btn sp-choice  (also sp-choice--round, sp-choice--tile)
+What it is: pick one of several (dice count, die type, randomness source). The chosen one carries class is-on and glows. Sizes seen: round 40 x 40 (a number inside), tile about 110 x 99. Wrap them in sp-choice-row (a centred row).
+@demo choice-tile
 
-<main class="sb-main">
-  <div class="sb-col" id="sb-book"><p>Reading the style book…</p></div>
-</main>
+### [[Link Button]]  class sp-btn sp-info-link
+What it is: an address button inside an [[Info Message]] (for example "Get your own free ANU API key"). Full width, standard look, Inter font.
 
-<div class="sb-toast" id="sb-toast"></div>
+### [[Card]]  class card
+What it is: a big row on a main screen that opens another page or app.
+Box: yes. See-through white (12%) fill, 1 px sky-blue border (25%), rounded 16 px, padding 10 x 14, icon and text side by side, 16 px gap.
+Font: Crimson Pro 16 px, white. Pressed: shrinks slightly and turns sky-tinted. A greyed-out card (class grayed) is 35% see-through and not clickable.
+Colour types (hub, portal, external, tool, screen) come from the --color-*-bg / border / glow tokens.
+@demo card
 
-<script>
-(function () {
-  'use strict';
-  var TXT = 'SPGO-STYLEBOOK.txt';
-  var FONTS = ['Love Ya Like A Sister', 'Quattrocento Sans', 'Ma Shan Zheng', 'IM Fell English', 'New Tegomin', 'EB Garamond', 'Crimson Pro', 'Klee One', 'Corinthia', 'Grey Qo', 'Orbitron', 'Iansui', 'Cinzel', 'Inter'];
-  var SAMPLES = {
-    'Klee One': '丙午 甲子 日月 天地 吉凶', 'Ma Shan Zheng': '丙午 甲子 日月 天地 吉凶', 'Iansui': '閉 建 除 滿 平 定 執 破',
-    'New Tegomin': 'Bính Ngọ — Bingwu', 'Corinthia': 'What will tomorrow bring?', 'Orbitron': '12:34  0123456789',
-    'Grey Qo': 'SPGo Portal', 'Love Ya Like A Sister': 'My own opinion: lovely day', 'IM Fell English': 'Look up · Go · Another'
-  };
-  var DEFAULT_SAMPLE = 'The quick brown fox · 0123456789 · Tiếng Việt';
+### [[Date Picker]]  built by SPGo.datePicker:  [calendar icon] [Day] [Month] [Year]
+What it is: Day, Month and Year are Standard Buttons (class sp-btn sp-dp-btn): Crimson Pro 18 px, about 47 px high. The label above each is Cinzel 11 px, see-through white.
+The calendar icon is a PICTURE button (48 x 48, no box, a slow pulsing glow). Its picture comes from links.txt, name calendar-icon (an emoji if empty).
 
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
-  function lum(hex) { var h = hex.slice(1); if (h.length === 3) h = h.replace(/./g, '$&$&'); var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255;
-    function f(v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); } return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); }
-  function chip(code) { var bg = lum(code) > 0.42 ? '#0b0f33' : '#eef0fb';          /* light colours sit on a dark chip, dark colours on a light chip, so the code is always readable */
-    return '<span class="sb-chip" style="--c:' + code + ';--chipbg:' + bg + '"><i class="sb-dot"></i><b>' + code + '</b><button class="sb-copy" type="button" data-code="' + code + '" title="Copy ' + code + '" aria-label="Copy ' + code + '">📋</button></span>'; }
+### [[Hour Button]]  built by SPGo.hourButton and SPGo.hourList (12 buttons, 3 x 4)
+What it is: 144 px tall, rounded 12 px, Standard Button colours.
+Left 4/5: animal emoji, Chinese hour (Klee One 26 px), Han Viet and English, time (Crimson Pro 9 to 11 px), extra line (11 px). Right 1/5: small mark emojis stacked from the bottom.
+An app may only change the two colour tokens --sp-hour-top-fg and --sp-hour-bot-fg.
 
-  var defined = {};      // slug -> true (filled in a first pass)
-  var MASTER = new RegExp('\\[\\[(.+?)\\]\\]|(#[0-9a-fA-F]{6}\\b|#[0-9a-fA-F]{3}\\b)|\\b(' + FONTS.map(function (f) { return f.replace(/ /g, ' '); }).join('|') + ')\\b|\\b((?:sp|btn|han|star|glow|brand|result|light)-[a-z0-9][a-z0-9-]*)\\b', 'g');
-  function inline(raw) {
-    return esc(raw).replace(MASTER, function (m, term, col, font, cls) {
-      if (term) { var s = slug(term); return '<a class="term' + (defined[s] ? '' : ' sb-broken') + '" href="#t-' + s + '">' + term + '</a>'; }
-      if (col) return chip(col);
-      if (font) return '<span style="font-family:\'' + font + '\',serif">' + font + '</span>';
-      if (cls) return '<code>' + cls + '</code>';
-      return m;
-    });
-  }
+### [[Copy Pair]]  classes sp-copy-pair and sp-copy-cell
+What it is: two buttons side by side, EQUAL width, same height (46 px), one line each. Labels "Copy Result 📷" and "Copy Result 📄" (in some apps).
 
-  /* ---------- live samples (real shared classes) ---------- */
-  var DEMOS = {
-    'standard-button': '<button class="sp-btn" type="button">Standard Button</button><button class="sp-btn" type="button" disabled>Disabled</button>',
-    'main-button': '<button class="sp-btn sp-btn--main" type="button">Look up</button>',
-    'small-button': '<button class="sp-btn sp-btn--std" type="button">Small Button</button>',
-    'current-button': '<button class="sp-btn sp-btn--std is-current" type="button">Today</button><button class="sp-btn sp-btn--std" type="button">Tomorrow</button>',
-    'light-button': '<div class="sb-lightwrap"><button class="btn-light" type="button">Light Button</button></div>',
-    'choice-tile': '<div class="sp-choice-row"><button class="sp-btn sp-choice sp-choice--round is-on" type="button">1</button><button class="sp-btn sp-choice sp-choice--round" type="button">2</button><button class="sp-btn sp-choice sp-choice--round" type="button">3</button><button class="sp-btn sp-choice sp-choice--round" type="button">4</button></div>',
-    'card': '<div class="sb-cardwrap"><div class="card"><span>🎲</span><span>Dice Roller</span></div></div>',
-    'fold-line': '<div class="sp-fold sb-wide"><div class="sp-hint">Expand to view the details</div><button class="sp-fold-btn" type="button" aria-expanded="false"><span class="sp-fold-line"></span><svg class="sp-fold-tri" viewBox="0 0 24 24"><path d="M5 8l7 8 7-8z"/></svg><span class="sp-fold-line"></span></button></div>',
-    'glowing-emoji': '<span class="sp-tappable sp-tappable--icon">📷</span><span class="sp-tappable sp-tappable--icon">📄</span><span class="sp-tappable">A star name</span>',
-    'randomness-row': '<div class="sp-rng-row"><button class="sp-rng-pick is-on" type="button">⚛️</button><button class="sp-rng-pick" type="button">📡</button><button class="sp-rng-pick" type="button">🔐</button><button class="sp-rng-pick sp-rng-help" type="button">ℹ️</button></div>',
-    'close-sign': '<div class="sb-closewrap"><button class="sp-pop-x" type="button" aria-label="Close">✕</button></div>',
-    'instruction-text': '<div class="sp-hint">Tap anywhere outside to close</div>',
-    'warning-instruction': '<div class="sp-hint sp-warn">⚠️ Do not roll again until you have asked your question.</div>',
-    'status-text': '<div class="sp-status">Searching… No results found.</div>',
-    'handwritten-text': '<div class="sp-hand">What will tomorrow bring?</div>',
-    'note': '<p class="sp-note">Press the button to see when this app was last updated.</p>',
-    'text-field': '<div class="sb-wide"><input class="sp-input" type="text" placeholder="Type your question here" style="width:100%"></div>',
-    'info-message': '<div class="sp-pop-card light-box sp-info-card has-logo sb-staticcard"><span class="sp-info-i">ℹ️</span><button class="sp-pop-x" type="button" aria-label="Close">✕</button><div class="sp-info-title">Title of the message</div><div class="sp-info-text">First paragraph of the explanation. It is only information.</div><div class="sp-info-sep"></div><div class="sp-info-text">Second paragraph. The ✕ is the only way to close.</div><a class="sp-btn sp-info-link" href="#" onclick="return false">Link Button</a><div class="sb-logo-ph">app logo</div></div>',
-    'notice-popup': '<div class="sp-pop-card light-box sb-staticcard"><button class="sp-pop-x" type="button" aria-label="Close">✕</button><div class="sp-pop-title">Something went wrong</div><div class="sp-pop-text">Please try again in a moment.</div></div>',
-    'oracle-popup': '<div class="sp-pop-card light-box sp-oracle-card sb-staticcard"><button class="sp-pop-x" type="button" aria-label="Close">✕</button><div class="sp-pop-title">Oracle</div><div class="sp-pop-text">A gentle wind carries the answer.</div></div>',
-    'busy-overlay': '<div class="sp-busy-text" style="display:block">Searching</div>'
-  };
+### [[Settings Row]]  class sp-set-line
+What it is: one Standard Button (276 x 46) plus its [[Info Icon]] on the right. Every row identical. Rows: Reload text files, Version info.
 
-  /* ---------- parse the txt and build the page ---------- */
-  function build(text) {
-    var lines = text.replace(/\r/g, '').split('\n');
-    var i, ln;
-    for (i = 0; i < lines.length; i++) { var m = /^###\s+\[\[(.+?)\]\]/.exec(lines[i]); if (m) defined[slug(m[1])] = true; }
-    var termBody = {};      /* term name -> its lines (for the click-info boxes in the font section) */
-    for (i = 0; i < lines.length; i++) { var mt = /^###\s+\[\[(.+?)\]\]/.exec(lines[i]); if (mt) { var bl = []; for (var k = i + 1; k < lines.length && !/^#/.test(lines[k]); k++) { if (lines[k].trim() && !/^@/.test(lines[k]) && !/^\/\//.test(lines[k])) bl.push(lines[k]); } termBody[mt[1]] = bl; } }
-    var out = [], side = [], h2n = 0, terms = [], list = null, listKind = '';
-    function closeList() { if (list) { out.push('</' + listKind + '>'); list = null; } }
-    for (i = 0; i < lines.length; i++) {
-      ln = lines[i];
-      if (!ln.trim() || /^\/\//.test(ln)) { if (!ln.trim()) closeList(); continue; }
-      var t;
-      if ((t = /^#\s+(.*)$/.exec(ln)) && !/^##/.test(ln)) { closeList(); out.push('<h1>' + inline(t[1]) + '</h1>'); continue; }
-      if ((t = /^##\s+(.*)$/.exec(ln)) && !/^###/.test(ln)) { closeList(); h2n++; out.push('<h2 id="s-' + h2n + '">' + inline(t[1]) + '</h2>'); side.push({ k: 'h2', id: 's-' + h2n, t: t[1] }); continue; }
-      if ((t = /^###\s+\[\[(.+?)\]\]\s*(.*)$/.exec(ln))) { closeList(); var s = slug(t[1]); out.push('<h3 id="t-' + s + '"><span class="term">' + esc(t[1]) + '</span></h3>' + (t[2] ? '<div class="sb-sub">' + inline(t[2]) + '</div>' : '')); side.push({ k: 'term', id: 't-' + s, t: t[1] }); terms.push(t[1]); continue; }
-      if (/^@colours\b/.test(ln)) { closeList(); var rows = []; while (i + 1 < lines.length && / \| /.test(lines[i + 1])) { rows.push(lines[++i].split(' | ')); }
-        out.push('<div class="sb-cols">' + rows.map(function (r) { var code = (r[1] || '').trim(); return '<div class="sb-colcard"><div class="sb-swatch" style="--c:' + code + '"></div><div class="sb-colbody"><div class="sb-colname">' + esc(r[0]) + '</div>' + chip(code) + '<div class="sb-coluse">' + inline(r[2] || '') + '</div></div></div>'; }).join('') + '</div>'); continue; }
-      if (/^@fonts\b/.test(ln)) { closeList(); var frows = []; while (i + 1 < lines.length && / \| /.test(lines[i + 1])) { var fl = lines[++i]; if (/^~\s/.test(fl)) { if (frows.length) frows[frows.length - 1].ex.push(fl.replace(/^~\s+/, '').split(' | ')); } else { var fr = fl.split(' | '); fr.ex = []; frows.push(fr); } }
-        function xs(f, e, H) { var cs = (e[1] || '#ffffff').trim().split('/'), col = cs[0], wt = (e[4] || '400').trim(), sz = (e[2] || '16').trim(), term = (e[5] || '').trim();
-          var info = ''; if (term && termBody[term]) { info = '<div class="sb-xinfo" hidden><button type="button" class="sb-xclose" aria-label="Close">✕</button><div class="sb-xinfo-t">' + esc(term) + '</div>' + termBody[term].map(function (b) { return '<p>' + inline(b) + '</p>'; }).join('') + '</div>'; }
-          var row1 = (info ? '<button type="button" class="sb-xlabel sb-xlink" aria-expanded="false">' + esc(e[0]) + '</button>' : '<span class="sb-xlabel">' + esc(e[0]) + '</span>') + '<span class="sb-xsep">|</span><span class="sb-xsize">' + esc(sz) + ' px' + (cs[1] ? ', ' + cs[1] + '% see-through' : '') + (wt !== '400' ? ', weight ' + wt : '') + '</span><span class="sb-xsep">|</span><span class="sb-xhex" style="color:' + col + '">' + col + '</span><button class="sb-copy" type="button" data-code="' + col + '" title="Copy ' + col + '" aria-label="Copy ' + col + '">📋</button>';
-          return '<div class="sb-x"><div class="sb-xrow1">' + row1 + '</div><div class="sb-xslot" style="height:' + H + 'px" data-h="' + H + '"><div class="sb-xsample" style="font-family:\'' + f + '\',serif;font-size:' + sz + 'px;color:' + col + ';opacity:' + (cs[1] ? (+cs[1] / 100) : 1) + ';font-weight:' + wt + '">' + esc(e[3] || '') + '</div>' + info + '</div></div>'; }
-        function needsLight(e) { var cs = (e[1] || '#ffffff').trim().split('/'); return !cs[1] && lum(cs[0]) < 0.30; }
-        out.push('<div class="sb-fonts">' + frows.map(function (r) { var f = r[0].trim(), ex = r.ex, nl = ex.filter(needsLight).length, allLight = ex.length && nl === ex.length, mixed = nl > 0 && nl < ex.length;
-          var mx = 0; ex.forEach(function (e) { mx = Math.max(mx, +(e[2] || 16)); }); var H = Math.max(44, Math.ceil(mx * 1.35));      /* the tallest sample of this font sets the height of every sample slot */
-          var body = mixed ? ex.filter(function (e) { return !needsLight(e); }).map(function (e) { return xs(f, e, H); }).join('') + '<div class="sb-lightpanel"><div class="sb-lpcap">Shown on a light background, as in the app</div>' + ex.filter(needsLight).map(function (e) { return xs(f, e, H); }).join('') + '</div>' : ex.map(function (e) { return xs(f, e, H); }).join('');
-          return '<div class="sb-fontcard' + (allLight ? ' sb-lightcard' : '') + '"><div class="sb-fontname" style="font-family:\'' + f + '\',serif">' + esc(f) + '</div><div class="sb-fontsample" style="font-family:\'' + f + '\',serif">' + esc(SAMPLES[f] || DEFAULT_SAMPLE) + '</div><div class="sb-fontuse">' + inline(r[1] || '') + '</div>' + body + '</div>'; }).join('') + '</div>'); continue; }
-      if (/^@links\b/.test(ln)) { closeList(); var lrows = []; while (i + 1 < lines.length && / \| /.test(lines[i + 1])) { lrows.push(lines[++i].split(' | ')); }
-        out.push('<div class="sb-links">' + lrows.map(function (r) { var u = (r[2] || '').trim(); return '<div class="sb-linkrow"><span class="sb-linkname">' + esc(r[0]) + '</span><span class="sb-linkwhat">' + esc(r[1] || '') + '</span><a class="sb-linkurl" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u) + '</a><button type="button" class="sb-copy" data-code="' + esc(u) + '" aria-label="Copy the address">📋</button></div>'; }).join('') + '</div>'); continue; }
-      if ((t = /^@demo\s+(\S+)/.exec(ln))) { closeList(); out.push('<div class="sb-demo">' + (DEMOS[t[1]] || '<span class="sb-note-cap">(sample "' + esc(t[1]) + '" is not drawn yet)</span>') + '</div>'); continue; }
-      if ((t = /^-\s+(.*)$/.exec(ln))) { if (listKind !== 'ul' || !list) { closeList(); out.push('<ul>'); list = true; listKind = 'ul'; } out.push('<li>' + inline(t[1]) + '</li>'); continue; }
-      if ((t = /^(\d+)\.\s+(.*)$/.exec(ln))) { if (listKind !== 'ol' || !list) { closeList(); out.push('<ol start="' + t[1] + '">'); list = true; listKind = 'ol'; } out.push('<li>' + inline(t[2]) + '</li>'); continue; }
-      closeList();
-      var lab = /^([A-Z][A-Za-z0-9 \/-]{1,22}):\s+(.*)$/.exec(ln);
-      out.push('<p>' + (lab ? '<span class="sb-lab">' + esc(lab[1]) + ':</span> ' + inline(lab[2]) : inline(ln)) + '</p>');
-    }
-    closeList();
-    document.getElementById('sb-book').innerHTML = out.join('\n');
-    document.title = 'SPGo Style Book';
+### [[Menu Item]]  class btn-blue sp-menu-item
+What it is: the entries of the profile menu: Profile 📝, Settings ⚙️, Log out. Cinzel 12 px, sky-blue text, no fill.
 
-    var sh = ['<h4>Contents</h4>'];
-    side.forEach(function (x) { sh.push('<a class="' + (x.k === 'h2' ? 'sb-s-h2' : 'sb-s-term') + '" data-q="' + esc(x.t.toLowerCase()) + '" data-k="' + x.k + '" href="#' + x.id + '">' + esc(x.t) + '</a>'); });
-    sh.push('<div class="sb-none" id="sb-none">No term matches.</div>');
-    document.getElementById('sb-side').innerHTML = sh.join('');
-    if (location.hash) { var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) setTimeout(function () { el.scrollIntoView(); }, 60); }
-  }
+### [[Fold Line]]  class sp-fold
+What it is: NOT a box. A thin line with a glowing sky-blue TRIANGLE (30 px) in the middle; the triangle is what is pressed. The text above it is an [[Instruction Text]].
+@demo fold-line
 
-  /* ---------- copy buttons ---------- */
-  var toastT;
-  function toast(msg) { var t = document.getElementById('sb-toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 1500); }
-  function copyText(txt) {
-    function fallback() { var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-999px;top:0;opacity:0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); return ok; }
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).then(function () { return true; }, function () { return fallback(); });
-    return Promise.resolve(fallback());
-  }
-  document.addEventListener('click', function (e) {
-    var xl = e.target.closest && e.target.closest('.sb-xlink, .sb-xclose');
-    if (xl) {
-      var xb = xl.closest('.sb-x'), slot = xb.querySelector('.sb-xslot'), inf = slot.querySelector('.sb-xinfo'), lab = xb.querySelector('.sb-xlink'), open = inf.hidden;
-      document.querySelectorAll('.sb-xinfo').forEach(function (n) { if (n !== inf) { n.hidden = true; var s = n.parentNode; s.style.height = s.getAttribute('data-h') + 'px'; var l = s.parentNode.querySelector('.sb-xlink'); if (l) l.setAttribute('aria-expanded', 'false'); } });
-      inf.hidden = !open; lab.setAttribute('aria-expanded', open ? 'true' : 'false');
-      slot.style.height = open ? Math.max(+slot.getAttribute('data-h'), inf.scrollHeight) + 'px' : slot.getAttribute('data-h') + 'px';
-      return;
-    }
-    var b = e.target.closest && e.target.closest('.sb-copy');
-    if (b) { var code = b.getAttribute('data-code'); copyText(code).then(function (ok) { toast(ok ? 'Copied ' + code : 'Could not copy ' + code + ' — select it and copy by hand'); if (ok) { b.textContent = '✅'; setTimeout(function () { b.textContent = '📋'; }, 1300); } }); return; }
-    var f = e.target.closest && e.target.closest('.sp-fold-btn');          /* live sample of the fold line */
-    if (f) { f.setAttribute('aria-expanded', f.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); }
-    var r = e.target.closest && e.target.closest('.sp-rng-pick:not(.sp-rng-help)');   /* live sample of the randomness row */
-    if (r) { Array.prototype.forEach.call(r.parentNode.querySelectorAll('.sp-rng-pick'), function (x) { x.classList.toggle('is-on', x === r); }); }
-    var side = document.getElementById('sb-side'); if (side.classList.contains('open') && e.target.closest && e.target.closest('#sb-side a')) side.classList.remove('open');
-  });
+### [[Glowing Emoji]]  class sp-tappable  (bigger: sp-tappable sp-tappable--icon, 17 px)
+What it is: any emoji, icon, star name or short text that can be pressed but is not a button.
+Size: the normal one follows the text around it. The icon size (sp-tappable--icon) is 17 px, with 4 px space round it (about 25 x 25 px to tap). It was 26 px until 19 Dec 2026 and was reduced to two thirds because four of them took half the phone screen in GYO.
+Look: NO frame, NO background. Only a soft blue glow (4 px) that grows on hover and shrinks a little when pressed.
+Used for: star names, 📷 📄 under the GYO result, ↺ 📷 🗑️ in the history, ↶ ✕ in the question box.
+@demo glowing-emoji
 
-  /* ---------- find, menu, full screen ---------- */
-  document.getElementById('sb-find').addEventListener('input', function () {
-    var q = this.value.trim().toLowerCase(), any = false;
-    Array.prototype.forEach.call(document.querySelectorAll('#sb-side a'), function (a) {
-      if (a.getAttribute('data-k') === 'h2') { a.classList.toggle('sb-hide', !!q); return; }
-      var hit = !q || a.getAttribute('data-q').indexOf(q) !== -1; a.classList.toggle('sb-hide', !hit); if (hit) any = true;
-    });
-    document.getElementById('sb-none').style.display = (q && !any) ? 'block' : 'none';
-    if (q) document.getElementById('sb-side').classList.add('open');
-  });
-  document.getElementById('sb-menu').addEventListener('click', function () { document.getElementById('sb-side').classList.toggle('open'); });
-  var fsBtn = document.getElementById('sb-fs');
-  function fsOn() { return document.fullscreenElement || document.webkitFullscreenElement; }
-  function fsSync() { fsBtn.textContent = fsOn() ? '⛶ Exit full screen' : '⛶ Full screen'; document.body.classList.toggle('sb-full', !!fsOn()); }
-  var root = document.documentElement;
-  if (!(root.requestFullscreen || root.webkitRequestFullscreen)) { fsBtn.title = 'This browser cannot do full screen from a page: use its own full-screen command (F11 on a computer).'; }
-  fsBtn.addEventListener('click', function () {
-    if (fsOn()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
-    var rq = root.requestFullscreen || root.webkitRequestFullscreen;
-    if (!rq) { toast('Use your browser\'s own full-screen command (F11 on a computer)'); return; }
-    try { var p = rq.call(root); if (p && p.catch) p.catch(function () { toast('Full screen was refused by the browser'); }); } catch (e) { toast('Full screen was refused by the browser'); }
-  });
-  document.addEventListener('fullscreenchange', fsSync); document.addEventListener('webkitfullscreenchange', fsSync);
+### [[Randomness Row]]  class sp-rng-row with sp-rng-pick buttons: [⚛️][📡][🔐][ℹ️]
+What it is: 38 x 38 each, emoji 22 px, no box. The chosen one is full strength and glows lime; the others are 35% see-through. The ℹ️ (class sp-rng-help) explains all three. Left-aligned, directly under the thing it serves. Same widget in every app: SPGo.random.mount.
+@demo randomness-row
 
-  /* ---------- admin gate ---------- */
-  var SHARED_CORE = 'https://spgo5.github.io/Go5.SHARED/spgo-core.js';
-  var OK_KEY = 'sb2_admin_ok', OK_DAYS = 30;
-  var gate = document.getElementById('sb-gate'), gmsg = document.getElementById('sb-gate-msg'), gbtn = document.getElementById('sb-gate-btn');
-  function gateShow(msg, showBtn) { gate.style.display = 'flex'; gmsg.textContent = msg; gbtn.style.display = showBtn ? '' : 'none'; }
-  function savedOk() { try { var o = JSON.parse(localStorage.getItem(OK_KEY) || 'null'); return !!(o && o.t && (Date.now() - o.t) < OK_DAYS * 86400000); } catch (e) { return false; } }
-  function readCore() {   /* ONE SOURCE: the backend address and the Google client id are read from the shared spgo-core.js, never typed here */
-    return fetch(SHARED_CORE, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function (js) {
-      var g = /const\s+GAS_URL\s*=\s*['"]([^'"]+)['"]/.exec(js), c = /const\s+GOOGLE_CLIENT_ID\s*=\s*['"]([^'"]+)['"]/.exec(js);
-      if (!g || !c) throw new Error('GAS_URL / GOOGLE_CLIENT_ID not found in spgo-core.js');
-      return { gas: g[1], client: c[1] };
-    });
-  }
-  function jsonp(gas, query) {
-    return new Promise(function (res, rej) {
-      var cb = 'sb2cb' + Date.now(), s = document.createElement('script'), done = false;
-      var tm = setTimeout(function () { if (!done) { done = true; s.remove(); rej(new Error('The backend did not answer in 20 seconds')); } }, 20000);
-      window[cb] = function (d) { done = true; clearTimeout(tm); s.remove(); try { delete window[cb]; } catch (e) {} res(d); };
-      s.onerror = function () { if (!done) { done = true; clearTimeout(tm); rej(new Error('The backend could not be reached')); } };
-      s.src = gas + (gas.indexOf('?') < 0 ? '?' : '&') + query + '&callback=' + cb;
-      document.head.appendChild(s);
-    });
-  }
-  function redirectUri() { return location.origin + '/Go5.StyleBook2/index.html'; }
-  gbtn.addEventListener('click', function () {
-    gateShow('Opening Google ...', false);
-    readCore().then(function (cfg) {
-      var p = new URLSearchParams({ client_id: cfg.client, redirect_uri: redirectUri(), response_type: 'token', scope: 'email profile', prompt: 'select_account' });
-      location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + p.toString();
-    }).catch(function (e) { gateShow('Could not start the sign-in: ' + (e.message || e), true); });
-  });
-  function verify(token) {
-    gateShow('Checking your access ...', false);
-    readCore().then(function (cfg) { return jsonp(cfg.gas, 'action=adminCheck&token=' + encodeURIComponent(token)); }).then(function (d) {
-      if (d && d.admin === true) { try { localStorage.setItem(OK_KEY, JSON.stringify({ t: Date.now() })); } catch (e) {} gate.style.display = 'none'; load(); }
-      else if (d && d.admin === false) { gateShow('This Google account is not an admin of SPGo, so the style book stays closed. Sign in with another account if you have one.', true); }
-      else { gateShow('The check failed (' + ((d && d.error) || 'no answer') + '). Please try again.', true); }
-    }).catch(function (e) { gateShow('The check failed: ' + (e.message || e), true); });
-  }
-  function start() {
-    var m = /[#&]access_token=([^&]+)/.exec(location.hash || '');
-    if (m) { var tk = decodeURIComponent(m[1]); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} verify(tk); return; }
-    if (/[#&]error=/.test(location.hash || '')) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} gateShow('Google sign-in was cancelled or refused. Press the button to try again.', true); return; }
-    if (savedOk()) { gate.style.display = 'none'; load(); return; }
-    gateShow('The SPGo Style Book is for admins only. Sign in with the Google account that is listed as Admin.', true);
-  }
+### [[Info Icon]]  classes sp-set-info and sp-info-corner
+What it is: a ℹ️ that opens an [[Info Message]]. No box. In Settings (sp-set-info): ℹ️ 20 px in a 38 x 38 hit area. On a splash or single-screen app (sp-info-corner): ℹ️ 24 px, top-left, 38 x 38, soft shadow. Never bottom-right.
 
-  /* ---------- go ---------- */
-  function load() {
-  fetch(TXT, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(build).catch(function (e) {
-    document.getElementById('sb-book').innerHTML = '<div class="sb-error"><b>The style book text could not be read.</b><br>This page needs the file <code>' + TXT + '</code> in the same folder (same repo, next to index.html). Reason: ' + esc(e.message || e) + '</div>';
-  });
-  }
-  start();
-})();
-</script>
-</body>
-</html>
+### [[Splash Controls]]  class sp-splash-btn
+What it is: plain WHITE signs, 40 x 40, no circle and no background: ⏮ ⏯ ⏭ stacked at the bottom right, and ℹ️ at the top-left.
+
+### [[Exit Button]]  class sp-exit
+What it is: top 10 px, right 22 px. Red circle 34 px #d62828, thin white border, red glow, white drawn X. THE ONLY RED BUTTON. Automatic on every page: never build it, never restyle it.
+
+### [[Profile Picture]]  #profile-corner
+What it is: right side, 50 px wide: a round picture with the user code under it. Press it to open the menu (Profile, Settings, Log out). Automatic.
+
+### [[Camera Button]]  class sp-cam
+What it is: right side, below the profile (top 150 px). Dark navy circle 34 px with sky-blue border and icon. Saves the screen as a picture. Automatic.
+
+### [[Full Screen Button]]  class sp-fs
+What it is: bottom-left, 38 px rounded square, dark see-through, white icon. Browser only (not on an installed app). Automatic.
+
+### [[Reload Button]]  class sp-rf
+What it is: bottom-left above the full-screen button, 38 px rounded square. ONLY on splash screens (and in Settings). Reloads the text files. Automatic.
+
+### [[Scroll Down Button]]  class sp-more
+What it is: bottom-right, 46 px circle, pale-green glow #CBFFC0, double arrow. Appears only on pages longer than the screen. Automatic.
+
+### [[Close Sign]]  class sp-pop-x
+What it is: a BLACK circle #111, 34 px, thin white border, white ✕ (the text character U+2715, 18 px), top right of the pop-up (8 px from the top, 10 px from the right).
+It is the ONLY way to close an [[Info Message]]. It is never red, never coloured. A pop-up that closes by tapping outside may drop it but must say so in an [[Instruction Text]].
+@demo close-sign
+
+## 💬 3. Text
+Use the class. Never restyle.
+
+### [[Instruction Text]]  class sp-hint
+Look: Quattrocento Sans 12 px, #B0B2C6, centred, no italic, no bold, sentence case. Example: "Tap anywhere outside to close".
+@demo instruction-text
+
+### [[Warning Instruction]]  class sp-hint sp-warn
+Look: the same as the Instruction Text but #ff3b3b. Any hint that starts with the warning sign turns red automatically.
+@demo warning-instruction
+
+### [[Section Title]]  class sp-section-title
+Look: looks exactly like an Instruction Text; it names a part of the page reached by scrolling and is followed by the animated double chevron (sp-chevrons).
+
+### [[Status Text]]  class sp-status
+Look: EB Garamond 18 px, lime #CCFF00, no italic. Loading…, Saving…, No results found, Something went wrong.
+When the status owns the whole screen ("Loading…") it is the same font and colour at 20 px (token --status-screen-size). Classes sp-loading and sp-busy-text.
+@demo status-text
+
+### [[Handwritten Text]]  class sp-hand
+Look: Corinthia, cyan #00E5FF, line height 1.5, no bold, no italic. Size by place (28 px in the oracle pop-up). The font follows the MEANING: questions, saved questions, advice for a date, personal messages, result words.
+@demo handwritten-text
+
+### [[Note]]  class sp-note
+Look: Crimson Pro 14 px, white 50%, centred. A small explanation. An app may only change the colour (--note-color).
+@demo note
+
+### [[Field Label]]  class sp-label
+Look: the small label above a field. Cinzel 12 px, see-through white.
+
+### [[Text Field]]  class sp-input
+Look: Crimson Pro 16 px, white text on a dark see-through fill (black 35%). Also used for a textarea.
+@demo text-field
+
+### [[Chinese With Gloss]]  classes han-gloss, han, han-gloss-hv, han-gloss-en
+Look: the Chinese is Klee One; the Han Viet line under it is New Tegomin purple #9900ff, class sp-hv; the English or pinyin line is see-through white pinyin class sp-py, #980000. Skip an empty gloss line.
+
+### [[Opinion Text]]  class sp-opinion
+Look: Love Ya Like A Sister, pink #ff007f. The owner's own opinion or comment.
+
+### [[Star Columns]]  classes star-cols and star-col
+Look: good stars blue #5aa9ff, bad stars red #ff5a5a, the "OK" mark is a blue box with white text. NEVER a line between the two columns.
+
+### [[Glow Text]]  classes glow-crisp and glow-crisp-dark
+Look: a glow on letters: glow-crisp for coloured text, glow-crisp-dark for black text.
+
+### [[Digital Clock]]  SPGo.clock()  class sp-clock
+Look: Orbitron 23 px bold, lime, the colon blinks.
+
+### [[Screen Edge Space]]  variable --space-edge (20 px), class screen
+What it is: the empty space from the top, left and right edge of the screen to the first item, like page margins in Word.
+Look: always 20 px on every screen of every app, set once in spgo-core.css. This includes everything that floats at an edge: the exit, profile and camera buttons (right), the refresh and fullscreen buttons (left), and on a splash the info icon, the playback buttons and the credit line. Gaps between the stacked edge buttons are 12 px. Headers, back rows and blocks add no top space of their own. The exit, profile and camera buttons take their distance from the same value. Full-screen canvases carry class sp-edge-free.
+
+### [[Date Labels]]  SPGo.pillars() in spgo-extras.js, classes sp-pillars, sp-pillar, sp-cap, sp-han, sp-12do
+What it is: the Chinese date labels (Hour, Day, Month, Year) with Han Viet and English underneath. ONE rule for every app, kept in the shared folder only.
+Look: with an hour the order is Hour, Day, Month, Year and there is no 12DO. Without an hour the order is Day, Month, Year, then 12DO below (or in the same row when compact). Chinese 28 px, 12DO 36 px on its own row, captions Cinzel 9 px, gap 8 px, 12DO light blue unless a colour rule painted it, clock under the block when asked. Apps never build these labels themselves: they call SPGo.pillars (or take the order from SPGo.pillarKeys when they use their own grid).
+
+### [[Latin In Chinese]]  SPGo.mixText  class sp-latin
+Look: Latin letters inside a Chinese-font title use Cinzel.
+
+## 🪟 4. Pop-ups
+Every pop-up has the same dim background: dark navy 82% over the page, 24 px edge space.
+
+### [[Info Message]]  SPGo.info({title, text, links})  or  SPGo.infoKey('key')
+What it is: explains something. It is information, NOT a question. It is the one allowed information box.
+Box: light grey #e4e7ee, NO border, rounded 14 px, soft shadow, width up to 420 px. Padding 44 px top, 22 px sides, 24 px bottom (62 px bottom when the logo is shown).
+Top-left: ℹ️ (20 px), so people know it is only information.
+Top-right: the [[Close Sign]]. It is the ONLY button that closes it. NEVER a "Close" or "OK" button at the bottom.
+Bottom-right: the app's OWN logo (38 px high, the same picture as in its header). It appears automatically when the page has an app logo.
+Font: title Inter 16 px semi-bold, brand navy #000073. Text Inter 14.5 px regular, line height 1.5, navy. Between paragraphs a hairline in navy at 18%.
+Optional: a [[Link Button]] at the bottom, full width.
+Behaviour: always opens ABOVE the menu or settings box. Tapping the dark area outside also closes it. Wording can be stored in ui.txt.
+@demo info-message
+
+### [[Notice Pop-up]]  classes sp-pop, sp-pop-card light-box, with sp-pop-x, sp-pop-title, sp-pop-text
+What it is: an error or notice. Box: cream #f0efe9, navy text, rounded 14 px. Title Cinzel 12 px in CAPITALS, navy 60%. Text Crimson Pro 19 px, line height 1.6. The [[Close Sign]] at top right. Errors show a small "Technical detail" line so a failure can be reported precisely.
+@demo notice-popup
+
+### [[Choice Pop-up]]  the Notice Pop-up plus class sp-pop-choices
+What it is: stacked full-width Standard Buttons (min 44 px high, 8 px apart, 16 px under the text). A pop-up that offers a choice keeps its choice buttons; a notice has only the Close Sign.
+
+### [[Pick-list Pop-up]]  class sp-pop sp-pop-clear
+What it is: for choosing a day, month, year or hour. No card: the page below stays visible, dimmed (78%). Title in white 80%, centred. The choices are Standard Buttons.
+
+### [[Oracle Pop-up]]  class sp-oracle-card
+What it is: dark navy #00004a card with a thin cyan border. Text is [[Handwritten Text]] (Corinthia 28 px cyan). Chinese lines Klee One 21 px cyan.
+@demo oracle-popup
+
+### [[Busy Overlay]]  class sp-busy  with sp-busy-text  (add or remove class show)
+What it is: dark navy 78% over everything. The text is Status Text owning the screen (EB Garamond 20 px lime). The three dots animate by themselves: never type them.
+@demo busy-overlay
+
+### [[Settings Box]]
+What it is: opens from the profile menu. Its rows are [[Settings Row]]s. Its ℹ️ opens an [[Info Message]].
+
+## 🏗️ 5. Page parts
+
+### [[Header]]  <div class="sp-header" data-header="app-header.txt">
+What it is: the same on every screen. Logo with glow, app name Cinzel 22 px #f5f0e8, sub-title Cinzel 10 px lilac #E0B0FF. About 1/5 of the screen height. Text from Header_App.txt and Header_SubApp.txt.
+A field that is empty or only a dash is NOT shown and takes NO space; all empty = no header at all. An app opened inside another app (frame) shows no header.
+
+### [[Brand]]  classes brand, brand-logo, brand-title, brand-sub
+What it is: the big name and logo on the splash and login. Title Cinzel 48 px, sub Cinzel 14 px lilac. Sizes: brand--lg splash, brand--md login, brand--sm inner screens.
+
+### [[Footer]]  <div class="sp-footer" data-stat="visits_APPNAME">
+What it is: the app must call SPGo.footer() once.
+FULL (home screen only): visit count (Cinzel 11 px), thin divider, random system logo, credit (10 px), copyright (9 px), Last Updated line (10 px).
+COMPACT (every other screen): SPGo logo (30 px high) with the word "SPGo" (Cinzel 10 px) under it. Tap the logo to open SPGo. The splash has no footer.
+
+### [[Blocks]]  class sp-blocks
+What it is: wrap screens in sp-blocks. One space only: 24 px between blocks, 20 px at the left and right edge, 12 px inside a block. No one-off margins.
+
+### [[Result Box]]  class result-box
+What it is: see-through white fill (12%) with a thin sky border. The container for result lists.
+
+### [[Light Box]]  class light-box
+What it is: cream #f0efe9 with navy text.
+
+### [[Page Background]]
+What it is: the splash picture from splashes.txt (random, never the same twice in a row). Every other page of an app that has a splash shows the SAME picture dimmed (78%, token --page-dim in ui.txt, 0 = no dimming). An empty splashes.txt means solid dark navy everywhere.
+Every pressable thing also shrinks a little while pressed (automatic).
+
+## 🧭 6. How to build (for the chat that writes code)
+- Skeleton: copy the structure of Go5.2Hs (login screen, verify screen, splash, home with sp-header, sp-blocks, sp-footer, SPGo.homeGuard()).
+- Page start (as 2Hs does it): SPGo.homeGuard({home:'screen-...-home'}); SPGo.splash({list:'splashes.txt', key:'...', splash:'...'}); SPGo.footer(); SPGo.header().
+- The page backgrounds, the right-hand menu, the info corner and the image cache are added automatically. Do not call or rebuild them.
+- First line of index.html: <!-- === FILE: App name | REPO: Go5.repo | upload it as "index.html" in that repo === -->
+- Files per app: index.html, links.txt, splashes.txt, Header_App.txt, Header_SubApp.txt, manifest.json (and a favicon line in Header_App.txt).
+- Private data kept on the device (past draws, questions) must be encrypted. Never plain localStorage.
+
+## ⚠️ 7. Known differences
+Found while measuring. To be settled by the owner, NOT changed silently.
+1. The main action buttons of 2Hs (Go), Jikan (Go, Another) and Kami (Look up) use their OWN font (IM Fell English, 18 px bold) instead of the shared [[Main Button]] font (Cinzel 16 px bold).
+2. Some older notes in SPGO-DESIGN-RULES.txt say "Inter is no longer used", "status 20 px" or "information is never in a box". Reality: Inter is used by the Info Message; status text is 18 px inline and 20 px when it owns the screen; the Info Message is the one allowed information box. THIS BOOK is the current truth.
+3. GYO has its own small classes for its icon rows (kw-qicons, kw-res-tools, hist-slot-icons). They follow the Glowing Emoji rule but have local names.
+4. Not measured on a real phone: the exact position of the splash ℹ️, the font size on very small screens, forced dark mode on some phones.
+
+## 🔗 8. Links to every app
+Each address opens the app. 📋 copies it. Pattern: https://spgo5.github.io/ + repo name + /
+@links
+Go5 | the launcher (home of all apps) | https://spgo5.github.io/Go5/
+Go5.GYO | GYO | https://spgo5.github.io/Go5.GYO/
+Go5.GYO.Directory | GYO directory (iframe repo) | https://spgo5.github.io/Go5.GYO.Directory/
+Go5.DSSKosame | DSS Kosame | https://spgo5.github.io/Go5.DSSKosame/
+Go5.DSSKami | DSS Kami | https://spgo5.github.io/Go5.DSSKami/
+Go5.DSSJikan | DSS Jikan | https://spgo5.github.io/Go5.DSSJikan/
+Go5.2Hs | 2Hs | https://spgo5.github.io/Go5.2Hs/
+Go5.24JQs | 24JQs | https://spgo5.github.io/Go5.24JQs/
+Go5.FORTUNEWHEEL | Fortune Wheel | https://spgo5.github.io/Go5.FORTUNEWHEEL/
+Go5.DICEROLLER | Dice Roller | https://spgo5.github.io/Go5.DICEROLLER/
+Go5.FengshuiMOMO | Feng Shui Momo | https://spgo5.github.io/Go5.FengshuiMOMO/
+Go5.StyleBook | old style book | https://spgo5.github.io/Go5.StyleBook/
+Go5.StyleBook2 | this style book (admins only) | https://spgo5.github.io/Go5.StyleBook2/
+Go5.SHARED | shared files (not an app) | https://spgo5.github.io/Go5.SHARED/
+Structure-full | structure chart, full | https://spgo5.github.io/Structure-full/
+Structure-drilldown | structure chart, drill-down | https://spgo5.github.io/Structure-drilldown/
