@@ -241,6 +241,10 @@ Look: a glow on letters: glow-crisp for coloured text, glow-crisp-dark for black
 ### [[Digital Clock]]  SPGo.clock()  class sp-clock
 Look: Orbitron 23 px bold, lime, the colon blinks.
 
+### [[Screen Edge Space]]  variable --space-edge (20 px), class screen
+What it is: the empty space from the top, left and right edge of the screen to the first item, like page margins in Word.
+Look: always 20 px on every screen of every app, set once in spgo-core.css. Headers, back rows and blocks add no top space of their own. The exit, profile and camera buttons take their distance from the same value. Full-screen canvases carry class sp-edge-free.
+
 ### [[Date Labels]]  SPGo.pillars() in spgo-extras.js, classes sp-pillars, sp-pillar, sp-cap, sp-han, sp-12do
 What it is: the Chinese date labels (Hour, Day, Month, Year) with Han Viet and English underneath. ONE rule for every app, kept in the shared folder only.
 Look: with an hour the order is Hour, Day, Month, Year and there is no 12DO. Without an hour the order is Day, Month, Year, then 12DO below (or in the same row when compact). Chinese 28 px, 12DO 36 px on its own row, captions Cinzel 9 px, gap 8 px, 12DO light blue unless a colour rule painted it, clock under the block when asked. Apps never build these labels themselves: they call SPGo.pillars (or take the order from SPGo.pillarKeys when they use their own grid).
