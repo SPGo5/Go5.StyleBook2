@@ -16,7 +16,7 @@ Colours that differ only by transparency are not separate colours: a see-through
 1. Load the three shared files from Go5.SHARED in this order: spgo-core.css, then spgo-core.js, then spgo-extras.js. Everything in this book already exists in them. USE it. Never rebuild, copy or restyle it inside an app.
 2. If a thing is CLICKABLE it is a button and it must be one of the button terms below. If it is NOT clickable it is NOT a button: plain text, no box, no border, no background, no glow, no pointer finger.
 3. An EMOJI or ICON used as a button gets NO box, NO background, NO border. Only the glow: see [[Glowing Emoji]]. Never put a frame round it.
-4. RED is only for the [[Exit Button]]. A warning TEXT may be red (#ff3b3b). Nothing else is ever red.
+4. RED is only for the [[Exit Button]]. A warning TEXT may be red #ff3b3b. Nothing else is ever red.
 5. Information is plain text: no box, no border, no divider line round it. The only boxes are the [[Result Box]], the [[Light Box]] and pop-ups.
 6. Text always uses one of the text terms (Instruction Text, Status Text, Handwritten Text, Note ...). No local font, size or colour for them.
 7. Pop-ups: an info message is always the [[Info Message]]; an error or notice is the [[Notice Pop-up]]; choices use the [[Choice Pop-up]]. Never alert(), never a new look.
@@ -95,7 +95,7 @@ Everything clickable. If it does not click, it is not in this list. Two families
 
 ### [[Standard Button]]  class sp-btn
 What it is: the normal button for any action (Look up, Draw, Copy, Back to menu ...). There is no separate back style: a back button is a Standard Button.
-Box: yes. Navy gradient (#1b2a8f to #0b1466), 1.5 px sky-blue border (#00BFFF), rounded corners 10 px, soft blue glow, pops a little when pressed.
+Box: yes. Navy gradient #1b2a8f to #0b1466, 1.5 px sky-blue border #00BFFF, rounded corners 10 px, soft blue glow, pops a little when pressed.
 Font: Cinzel 12 px, white. Small padding (12 px top and bottom).
 Disabled: 40% see-through, no glow. Never remove a disabled button, dim it.
 @demo standard-button
@@ -109,11 +109,11 @@ What it is: a Standard Button inside a row. Cinzel 12 px, padding 12 x 14.
 @demo small-button
 
 ### [[Current Button]]  class sp-btn is-current
-What it is: marks "today" or "the current hour". Lime fill (#CCFF00), dark navy text, bold, lime glow. Only the CURRENT item gets it.
+What it is: marks "today" or "the current hour". Lime fill #CCFF00, dark navy text, bold, lime glow. Only the CURRENT item gets it.
 @demo current-button
 
 ### [[Light Button]]  class btn-light
-What it is: a button that sits on a light box. Cream (#f0efe9), navy text, Crimson Pro 19 px bold, rounded 12 px, full width, thin navy border.
+What it is: a button that sits on a light box. Cream #f0efe9, navy text, Crimson Pro 19 px bold, rounded 12 px, full width, thin navy border.
 @demo light-button
 
 ### [[Choice Tile]]  class sp-btn sp-choice  (also sp-choice--round, sp-choice--tile)
@@ -170,7 +170,7 @@ What it is: a ℹ️ that opens an [[Info Message]]. No box. In Settings (sp-set
 What it is: plain WHITE signs, 40 x 40, no circle and no background: ⏮ ⏯ ⏭ stacked at the bottom right, and ℹ️ at the top-left.
 
 ### [[Exit Button]]  class sp-exit
-What it is: top 10 px, right 22 px. Red circle 34 px (#d62828), thin white border, red glow, white drawn X. THE ONLY RED BUTTON. Automatic on every page: never build it, never restyle it.
+What it is: top 10 px, right 22 px. Red circle 34 px #d62828, thin white border, red glow, white drawn X. THE ONLY RED BUTTON. Automatic on every page: never build it, never restyle it.
 
 ### [[Profile Picture]]  #profile-corner
 What it is: right side, 50 px wide: a round picture with the user code under it. Press it to open the menu (Profile, Settings, Log out). Automatic.
@@ -185,10 +185,10 @@ What it is: bottom-left, 38 px rounded square, dark see-through, white icon. Bro
 What it is: bottom-left above the full-screen button, 38 px rounded square. ONLY on splash screens (and in Settings). Reloads the text files. Automatic.
 
 ### [[Scroll Down Button]]  class sp-more
-What it is: bottom-right, 46 px circle, pale-green glow (#CBFFC0), double arrow. Appears only on pages longer than the screen. Automatic.
+What it is: bottom-right, 46 px circle, pale-green glow #CBFFC0, double arrow. Appears only on pages longer than the screen. Automatic.
 
 ### [[Close Sign]]  class sp-pop-x
-What it is: a BLACK circle (#111, 34 px), thin white border, white ✕ (the text character U+2715, 18 px), top right of the pop-up (8 px from the top, 10 px from the right).
+What it is: a BLACK circle #111, 34 px, thin white border, white ✕ (the text character U+2715, 18 px), top right of the pop-up (8 px from the top, 10 px from the right).
 It is the ONLY way to close an [[Info Message]]. It is never red, never coloured. A pop-up that closes by tapping outside may drop it but must say so in an [[Instruction Text]].
 @demo close-sign
 
@@ -227,19 +227,23 @@ Look: Crimson Pro 16 px, white text on a dark see-through fill (black 35%). Also
 @demo text-field
 
 ### [[Chinese With Gloss]]  classes han-gloss, han, han-gloss-hv, han-gloss-en
-Look: the Chinese is Klee One; the Han Viet line under it is New Tegomin purple (#9900ff, class sp-hv); the English or pinyin line is see-through white (pinyin class sp-py, #980000). Skip an empty gloss line.
+Look: the Chinese is Klee One; the Han Viet line under it is New Tegomin purple #9900ff, class sp-hv; the English or pinyin line is see-through white pinyin class sp-py, #980000. Skip an empty gloss line.
 
 ### [[Opinion Text]]  class sp-opinion
 Look: Love Ya Like A Sister, pink #ff007f. The owner's own opinion or comment.
 
 ### [[Star Columns]]  classes star-cols and star-col
-Look: good stars blue (#5aa9ff), bad stars red (#ff5a5a), the "OK" mark is a blue box with white text. NEVER a line between the two columns.
+Look: good stars blue #5aa9ff, bad stars red #ff5a5a, the "OK" mark is a blue box with white text. NEVER a line between the two columns.
 
 ### [[Glow Text]]  classes glow-crisp and glow-crisp-dark
 Look: a glow on letters: glow-crisp for coloured text, glow-crisp-dark for black text.
 
 ### [[Digital Clock]]  SPGo.clock()  class sp-clock
 Look: Orbitron 23 px bold, lime, the colon blinks.
+
+### [[Date Labels]]  SPGo.pillars() in spgo-extras.js, classes sp-pillars, sp-pillar, sp-cap, sp-han, sp-12do
+What it is: the Chinese date labels (Hour, Day, Month, Year) with Han Viet and English underneath. ONE rule for every app, kept in the shared folder only.
+Look: with an hour the order is Hour, Day, Month, Year and there is no 12DO. Without an hour the order is Day, Month, Year, then 12DO below (or in the same row when compact). Chinese 28 px, 12DO 36 px on its own row, captions Cinzel 9 px, gap 8 px, 12DO light blue unless a colour rule painted it, clock under the block when asked. Apps never build these labels themselves: they call SPGo.pillars (or take the order from SPGo.pillarKeys when they use their own grid).
 
 ### [[Latin In Chinese]]  SPGo.mixText  class sp-latin
 Look: Latin letters inside a Chinese-font title use Cinzel.
@@ -282,7 +286,7 @@ What it is: opens from the profile menu. Its rows are [[Settings Row]]s. Its ℹ
 ## 🏗️ 5. Page parts
 
 ### [[Header]]  <div class="sp-header" data-header="app-header.txt">
-What it is: the same on every screen. Logo with glow, app name (Cinzel 22 px #f5f0e8), sub-title (Cinzel 10 px lilac #E0B0FF). About 1/5 of the screen height. Text from Header_App.txt and Header_SubApp.txt.
+What it is: the same on every screen. Logo with glow, app name Cinzel 22 px #f5f0e8, sub-title Cinzel 10 px lilac #E0B0FF. About 1/5 of the screen height. Text from Header_App.txt and Header_SubApp.txt.
 A field that is empty or only a dash is NOT shown and takes NO space; all empty = no header at all. An app opened inside another app (frame) shows no header.
 
 ### [[Brand]]  classes brand, brand-logo, brand-title, brand-sub
