@@ -243,7 +243,7 @@ Look: Orbitron 23 px bold, lime, the colon blinks.
 
 ### [[Screen Edge Space]]  variable --space-edge (20 px), class screen
 What it is: the empty space from the top, left and right edge of the screen to the first item, like page margins in Word.
-Look: always 20 px on every screen of every app, set once in spgo-core.css. Headers, back rows and blocks add no top space of their own. The exit, profile and camera buttons take their distance from the same value. Full-screen canvases carry class sp-edge-free.
+Look: always 20 px on every screen of every app, set once in spgo-core.css. This includes everything that floats at an edge: the exit, profile and camera buttons (right), the refresh and fullscreen buttons (left), and on a splash the info icon, the playback buttons and the credit line. Gaps between the stacked edge buttons are 12 px. Headers, back rows and blocks add no top space of their own. The exit, profile and camera buttons take their distance from the same value. Full-screen canvases carry class sp-edge-free.
 
 ### [[Date Labels]]  SPGo.pillars() in spgo-extras.js, classes sp-pillars, sp-pillar, sp-cap, sp-han, sp-12do
 What it is: the Chinese date labels (Hour, Day, Month, Year) with Han Viet and English underneath. ONE rule for every app, kept in the shared folder only.
@@ -348,3 +348,47 @@ Go5.StyleBook2 | this style book (admins only) | https://spgo5.github.io/Go5.Sty
 Go5.SHARED | shared files (not an app) | https://spgo5.github.io/Go5.SHARED/
 Structure-full | structure chart, full | https://spgo5.github.io/Structure-full/
 Structure-drilldown | structure chart, drill-down | https://spgo5.github.io/Structure-drilldown/
+
+## ✅ 9. Audit checklist (compliance)
+For the owner and for every Claude chat. Use it before ANY delivery of an app and whenever the owner asks "is it compliant?". 📋 at the top copies the WHOLE list with the audit instruction. 📋 on a group copies that group. 📋 on a point copies that one point.
+How to audit: open the real page at 412 px width, at a short window (700 × 420) and at a wide window (1280 × 800). Click every button on every screen. Measure with numbers, never by eye. Answer every point PASS or FAIL with the measured number. A FAIL is fixed in the shared files (Go5.SHARED), never with a one-off in the app, and then the audit is repeated for ALL apps. Say plainly what was NOT verified (real phone, real Google sign-in, real backend).
+@checklist
+Files | The first line of index.html is the comment naming the app and its repo (see 6). The file is delivered complete, with the repo name in the caption.
+Files | The page loads the three shared files from Go5.SHARED in this order: spgo-core.css, spgo-core.js, spgo-extras.js. Nothing from them is copied, rebuilt or restyled inside the app.
+Files | Every link to a picture, font or script is in a txt file. All app texts that can change are in txt files, not typed in the code.
+Files | One source only for any data. The same list or value is never kept in two places.
+Files | The files listed in 6 exist (index.html, links.txt, splashes.txt, header txt files, manifest.json). Every txt file that is not private is in the repo; private files are not.
+Files | No key, sheet ID or secret is written in the page or in a reply. Private data kept on the device is encrypted, never plain localStorage.
+Spacing | [[Screen Edge Space]]: on every screen the distance from the top, left and right edge to the FIRST item is --space-edge (20 px). The app writes no top or side padding for a screen. The splash and full-screen canvases are the only exceptions.
+Spacing | Everything that floats at an edge is 20 px from its edge: [[Exit Button]], [[Profile Picture]], [[Camera Button]], [[Reload Button]], [[Full Screen Button]], and on a splash the [[Info Icon]], the [[Splash Controls]] and the credit line. Stacked edge buttons have 12 px between them. Measured, not looked at.
+Spacing | [[Blocks]]: every screen is wrapped in sp-blocks. 24 px between blocks, 12 px inside a block. No one-off margin or pixel number for space anywhere in the app.
+Spacing | [[Header]]: 12 px before and after the logo, no top space of its own, and a short window never squeezes the logo against the name or the sub-title.
+Spacing | The splash is exactly one window: no scroll bar, nothing touching an edge.
+Spacing | No horizontal scroll at 412 px. Nothing is cut off at 700 × 420 or 1280 × 800.
+Spacing | A new item placed at an edge or between parts takes its space from the shared rule. If no rule covers it, the rule is added to Go5.SHARED and to this book first.
+Screens | [[Footer]]: SPGo.footer() is called once. The FULL footer is on the home screen only (the first screen after sign-in). Every screen after it has the COMPACT footer. The splash has no footer. An app opened in a frame has none.
+Screens | [[Header]]: the same on every screen. An empty field takes no space. An app opened inside another app shows no header.
+Screens | [[Page Background]]: the splash picture is random and never the same twice in a row; every other page shows the SAME picture dimmed.
+Screens | The screen flow is the standard one: login, verify, splash, home, and SPGo.homeGuard() is used. Back buttons go to the right screen from every screen.
+Screens | The right-hand menu, the info corner and the page backgrounds are the automatic ones. The app does not call or rebuild them.
+Date | [[Date Labels]]: built only by SPGo.pillars (or SPGo.pillarKeys for a grid). With an hour: Hour, Day, Month, Year and no 12DO. Without an hour: Day, Month, Year, then 12DO. The app builds none itself.
+Date | The date shown on screen, the date in any copied text and the date in the backend call use the same order and the same source.
+Buttons | Everything clickable is one of the button terms in this book. Everything not clickable is plain text: no box, no border, no glow, no pointer finger.
+Buttons | The main action is the [[Main Button]]; the current choice is the [[Current Button]]; inside a [[Light Box]] the [[Light Button]] is used; choices are [[Choice Tile]]s; small actions are [[Small Button]]s. No local font, size, colour or shape on any button.
+Buttons | An emoji or icon used as a button has NO box, NO background, NO border: only the [[Glowing Emoji]] glow, icon size 17 px where the book says so.
+Buttons | RED is only the [[Exit Button]] and warning text #ff3b3b. Nothing else is red.
+Buttons | The same action has the same name and the same look in every app (for example "Look Up", "Today", "T-1", "Another hour").
+Buttons | Every button was clicked in the test. None is dead, none gives an error, the console is empty afterwards. Disabled buttons look disabled and do nothing.
+Text | Text uses the text terms ([[Instruction Text]], [[Status Text]], [[Handwritten Text]], [[Note]], [[Section Title]], [[Field Label]]). No local font, size or colour. Nothing is italic.
+Text | Chinese uses [[Chinese With Gloss]] (Hán Việt, English) and the shared classes. Names are never typed by hand twice.
+Text | Information is plain text: no box, no border, no divider round it. The only boxes are the [[Result Box]], the [[Light Box]] and pop-ups.
+Text | Colours come from the tokens at the top of spgo-core.css. Nothing is typed as a one-off colour. Colours that differ only by transparency are one colour.
+Pop-ups | An info message is the [[Info Message]]; an error or notice is the [[Notice Pop-up]]; choices use the [[Choice Pop-up]]; long lists the [[Pick-list Pop-up]]. Never alert(). The [[Close Sign]] is the text ✕ and has free space round it, not touching an edge.
+Pop-ups | Tap outside closes a pop-up that can be closed. A pop-up never grows beyond the window: it scrolls inside itself.
+Data | Sign-in uses the shared flow. The redirect address of the app is registered in Google Cloud. The e-mail is proven by the Google token on the server, not typed. Tier and Admin limits are checked on the server.
+Data | The backend action the app calls exists in the router and is DEPLOYED as a new version. The app handles an error answer with a [[Notice Pop-up]], never a blank screen.
+Data | The visits row for the app exists in the Stats sheet.
+Delivery | A rule made for one app is made in Go5.SHARED so that every app follows it. The audit was run on ALL apps, not only the one being changed.
+Delivery | The files are complete (never only the changed part), one at a time for repeated names, with the repo name in each caption. Files never loaded by the app are not asked to be uploaded.
+Delivery | The handover file and this book are updated for anything new. A component not in this book is not invented: ask the owner first.
+Delivery | The report says what was changed, what was measured with numbers, and what was NOT verified.
