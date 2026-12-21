@@ -300,7 +300,7 @@ What it is: opens from the profile menu. Its rows are [[Settings Row]]s. Its ℹ
 ## 🏗️ 5. Page parts
 
 ### [[Header]]  <div class="sp-header" data-header="app-header.txt">
-What it is: the same on every screen. Logo with glow, app name Cinzel 22 px #f5f0e8, sub-title Cinzel 10 px lilac #E0B0FF. About 1/5 of the screen height. Text from Header_App.txt and Header_SubApp.txt.
+What it is: the same on every screen. Logo with glow, app name Cinzel 22 px #f5f0e8, sub-title Cinzel 10 px lilac #E0B0FF. The title and sub-title have one fixed size. Only the picture scales: 110 px x scale (0.2 to 5, set by scale | N or the 5th part of a page line in Header_SubApp.txt), with NO limit of 1/5 of the screen; the header grows with it. Text from Header_App.txt and Header_SubApp.txt.
 A field that is empty or only a dash is NOT shown and takes NO space; all empty = no header at all. An app opened inside another app (frame) shows no header.
 
 ### [[Brand]]  classes brand, brand-logo, brand-title, brand-sub
