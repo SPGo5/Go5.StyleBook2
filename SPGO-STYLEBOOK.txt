@@ -245,6 +245,10 @@ Look: Orbitron 23 px bold, lime, the colon blinks.
 What it is: the empty space from the top, left and right edge of the screen to the first item, like page margins in Word.
 Look: always 20 px on every screen of every app, set once in spgo-core.css. This includes everything that floats at an edge: the exit, profile and camera buttons (right), the refresh and fullscreen buttons (left), and on a splash the info icon, the playback buttons and the credit line. Gaps between the stacked edge buttons are 12 px. Headers, back rows and blocks add no top space of their own. The exit, profile and camera buttons take their distance from the same value. Full-screen canvases carry class sp-edge-free.
 
+### [[Saved Picture]]  SPGo.screenshot() in spgo-extras.js, class sp-noshot
+What it is: the picture saved by the camera button (and by any Save / Download / Print picture button). It is a real capture of the screen, never a drawing made by hand.
+Look: the screen exactly as it is shown (background picture and dimming, header, app logo, profile picture, texts, result, footer) MINUS the operation buttons. Operation buttons carry class sp-noshot; the back button and the right-hand menu are always left out. Canvases (wheels, charts) are copied with their pixels. The background is never flat: a fixed background layer is copied with its real picture. The file name is set by the app (window.spShotName) and the date and time are added by the shared camera. An app never draws its own card with canvas code; a screen that cannot be photographed (a drawing made of SVG) may define window.spShotOverride.
+
 ### [[Date Labels]]  SPGo.pillars() in spgo-extras.js, classes sp-pillars, sp-pillar, sp-cap, sp-han, sp-12do
 What it is: the Chinese date labels (Hour, Day, Month, Year) with Han Viet and English underneath. ONE rule for every app, kept in the shared folder only.
 Look: with an hour the order is Hour, Day, Month, Year and there is no 12DO. Without an hour the order is Day, Month, Year, then 12DO below (or in the same row when compact). Chinese 28 px, 12DO 36 px on its own row, captions Cinzel 9 px, gap 8 px, 12DO light blue unless a colour rule painted it, clock under the block when asked. Apps never build these labels themselves: they call SPGo.pillars (or take the order from SPGo.pillarKeys when they use their own grid).
@@ -272,6 +276,12 @@ What it is: an error or notice. Box: cream #f0efe9, navy text, rounded 14 px. Ti
 
 ### [[Choice Pop-up]]  the Notice Pop-up plus class sp-pop-choices
 What it is: stacked full-width Standard Buttons (min 44 px high, 8 px apart, 16 px under the text). A pop-up that offers a choice keeps its choice buttons; a notice has only the Close Sign.
+
+### [[Visibility Picker]]  class sp-vis, sp-vis-btn (with sp-btn sp-choice)
+What it is: under a field, one row of four equal small buttons that says WHO MAY SEE that field: 🌐 Everyone, 🤝 Close, 🆘 Emergency, 🔒 Only me. Exactly one is chosen.
+Look: the same choice tiles as [[Choice Tile]], smaller: Cinzel 10 px, equal widths, 6 px between. The chosen one is lit (is-on).
+Used for: the Contact Book. Any later app with "who can see this" uses this and no other picker.
+@demo visibility-picker
 
 ### [[Pick-list Pop-up]]  class sp-pop sp-pop-clear
 What it is: for choosing a day, month, year or hour. No card: the page below stays visible, dimmed (78%). Title in white 80%, centred. The choices are Standard Buttons.
@@ -373,6 +383,7 @@ Screens | The screen flow is the standard one: login, verify, splash, home, and 
 Screens | The right-hand menu, the info corner and the page backgrounds are the automatic ones. The app does not call or rebuild them.
 Date | [[Date Labels]]: built only by SPGo.pillars (or SPGo.pillarKeys for a grid). With an hour: Hour, Day, Month, Year and no 12DO. Without an hour: Day, Month, Year, then 12DO. The app builds none itself.
 Date | The date shown on screen, the date in any copied text and the date in the backend call use the same order and the same source.
+Screens | [[Saved Picture]]: the camera / save picture is the shared SPGo.screenshot of the real screen. Operation buttons are marked sp-noshot, nothing else is left out, nothing is drawn by hand, the background is the real picture (not flat), and the app name, logo, profile and footer are in the picture.
 Buttons | Everything clickable is one of the button terms in this book. Everything not clickable is plain text: no box, no border, no glow, no pointer finger.
 Buttons | The main action is the [[Main Button]]; the current choice is the [[Current Button]]; inside a [[Light Box]] the [[Light Button]] is used; choices are [[Choice Tile]]s; small actions are [[Small Button]]s. No local font, size, colour or shape on any button.
 Buttons | An emoji or icon used as a button has NO box, NO background, NO border: only the [[Glowing Emoji]] glow, icon size 17 px where the book says so.
