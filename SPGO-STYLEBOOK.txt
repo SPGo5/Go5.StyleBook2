@@ -241,6 +241,7 @@ Look: a glow on letters: glow-crisp for coloured text, glow-crisp-dark for black
 
 ### [[Digital Clock]]  SPGo.clock()  class sp-clock
 Look: Orbitron 23 px bold, lime, the colon blinks.
+Where: ONLY in the Hours app (Go5.DSSJikan). It is never shown on any other page or app.
 
 ### [[Screen Edge Space]]  variable --space-edge (20 px), class screen
 What it is: the empty space from the top, left and right edge of the screen to the first item, like page margins in Word.
