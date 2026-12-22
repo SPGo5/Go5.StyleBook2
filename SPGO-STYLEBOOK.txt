@@ -75,6 +75,7 @@ Corinthia | handwritten content
 Inter | ONLY inside the info box
 ~ Info box title | #000073 | 16 | What this does | 600 | Info Message
 ~ Info box text | #000073 | 14.5 | Plain explanation text inside the info box. | 400 | Info Message
+~ Info box footnote | #000073 | 8/11 of the info text | Notes under the divider (class sp-footnote), e.g. (p) ~ Personal. 11 px text = 8 px footnote. | 400 | Info Message
 Klee One | all Chinese text (Ma Shan Zheng is its back-up)
 ~ Chinese on an hour button | #f5f0e8 | 26 | 子丑寅卯 | 400 | Hour Button
 ~ Star name | #000073 | 20 | 天機 | 400 | Glowing Emoji
