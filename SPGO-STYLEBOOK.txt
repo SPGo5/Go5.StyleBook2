@@ -256,6 +256,15 @@ What it is: the anchor colours of the text roles (red Chinese --color-pinyin, pu
 What it is: the empty space from the top, left and right edge of the screen to the first item, like page margins in Word.
 Look: always 20 px on every screen of every app, set once in spgo-core.css. This includes everything that floats at an edge: the exit, profile and camera buttons (right), the refresh and fullscreen buttons (left), and on a splash the info icon, the playback buttons and the credit line. Gaps between the stacked edge buttons are 12 px. Headers, back rows and blocks add no top space of their own. The exit, profile and camera buttons take their distance from the same value. Full-screen canvases carry class sp-edge-free.
 
+### [[App Link Button]]  class sp-btn sp-btn--main sp-app
+What it is: a button that opens ANOTHER SPGo app (Kami, Hours / Jikan, Tenjiku, Momo from Kosame).
+Look: the main button; on the left the LOGO of that app (class sp-app-logo, 40 px); next to it two lines: the function name (Cinzel, bold: Haircut Advice) and under it the app name in Grey Qo, grey (Kami). Markup: <button class="sp-btn sp-btn--main sp-app"><img class="sp-app-logo" data-link="logo-kami" data-alt-emoji="💇" alt=""><span class="sp-app-txt"><span class="sp-app-fn">Haircut Advice</span><span class="sp-app-name">Kami</span></span></button>.
+Logos: Go5.SHARED/links.txt, names logo-kami, logo-jikan, logo-tenjiku, logo-momo. An empty link = the emoji in data-alt-emoji is shown.
+Rule: every button that opens another SPGo app has this form. (A site that is not an app: [[External Link Button]].)
+
+### [[Date Picker Look-up Icon]]  SPGo.datePicker({ onLookup })
+What it is: the date picker has NO separate Look Up button. The row is [calendar icon] [Day] [Month] [Year] [🔍]: the 🔍 emoji at the end of the row is an icon button (no box, glow pulse like the calendar icon) that looks up the date. The D / M / Y buttons are squeezed to make room. dp.busy(true/false) greys it while searching.
+
 ### [[External Link Button]]  class sp-btn sp-btn--std sp-ext
 What it is: a button that opens ANOTHER website (a site that is not part of the app).
 Look: the standard button; on the left of the text the LOGO IMAGE of that site (class sp-ext-logo, 20 px), and at the end of the text the diagonal arrow ↗. Both are always there, so a person knows before tapping that it leaves the app. It opens in a new tab (target="_blank" rel="noopener"). Markup: <a class="sp-btn sp-btn--std sp-ext" href="https://..." target="_blank" rel="noopener"><img class="sp-ext-logo" src="logo link" alt=""><span>See further details ↗</span></a>.
