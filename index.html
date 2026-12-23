@@ -257,6 +257,13 @@ Use: <div class="sp-lang"><div class="result-box sp-comment" id="box"></div></di
 ### [[Text On Dark Screens]]  --on-dark-mix
 What it is: the anchor colours of the text roles (red Chinese --color-pinyin, purple Han Viet --color-hv) are never replaced. On a light screen they are used as they are. On a dark screen (prefers-color-scheme: dark) the same hue is mixed with white (--on-dark-mix, 50 %) so it reads. Used in DG's comments (Kosame).
 
+### [[Top Of A Screen]]
+What it is: ONE rule for where a screen's content starts. The top band (20 to 56 px) holds the back button (left), the floating app logo (centre) and exit / profile (right). The back button takes no height of its own. The first content (a page header's picture or title, or the first block) starts 12 px under the logo. Between a page header and the first block: 24 px. .sp-blocks has no top padding.
+Check: at 412 px the first content is 12 px under the logo on every screen of every app (the audit measures it).
+
+### [[Full Screen On Entering]]  SPGo.fsAuto()
+What it is: the automatic full screen when an app is entered happens on PHONES / TABLETS only. On a computer's browser it never happens by itself; the full-screen button is the only way. Each app's xxFsEnter() just calls SPGo.fsAuto().
+
 ### [[Screen Edge Space]]  variable --space-edge (20 px), class screen
 What it is: the empty space from the top, left and right edge of the screen to the first item, like page margins in Word.
 Look: always 20 px on every screen of every app, set once in spgo-core.css. This includes everything that floats at an edge: the exit, profile and camera buttons (right), the refresh and fullscreen buttons (left), and on a splash the info icon, the playback buttons and the credit line. Gaps between the stacked edge buttons are 12 px. Headers, back rows and blocks add no top space of their own. The exit, profile and camera buttons take their distance from the same value. Full-screen canvases carry class sp-edge-free.
