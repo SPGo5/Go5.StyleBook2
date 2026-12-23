@@ -243,6 +243,15 @@ Look: a glow on letters: glow-crisp for coloured text, glow-crisp-dark for black
 Look: Orbitron 23 px bold, lime, the colon blinks.
 Where: ONLY in the Hours app (Go5.DSSJikan). It is never shown on any other page or app.
 
+### [[Jiazi Border]]  SPGo.markJiazi(element, dict, day), class sp-jiazi
+What it is: every 60-Jiazi name inside a running text (丙午, Bính Ngọ) gets a character border like Word's: white background, grey line, navy text (#000073). Small (88 %, line-height 1) so it never makes a line taller.
+Names and spelling: ONLY from Go5.SHARED/hanviet.txt (the app's Han Viet dictionary is passed in). Nothing is hard-coded, no spelling variants.
+The date's own day (day = { zh, hv }) gets the class is-day: background --jiazi-day-bg, also on the day label of the date block, so the reader can match them.
+Use: call SPGo.markJiazi(box, dict, day) after the text is put in the box (DG's comments in Kosame).
+
+### [[Text On Dark Screens]]  --on-dark-mix
+What it is: the anchor colours of the text roles (red Chinese --color-pinyin, purple Han Viet --color-hv) are never replaced. On a light screen they are used as they are. On a dark screen (prefers-color-scheme: dark) the same hue is mixed with white (--on-dark-mix, 50 %) so it reads. Used in DG's comments (Kosame).
+
 ### [[Screen Edge Space]]  variable --space-edge (20 px), class screen
 What it is: the empty space from the top, left and right edge of the screen to the first item, like page margins in Word.
 Look: always 20 px on every screen of every app, set once in spgo-core.css. This includes everything that floats at an edge: the exit, profile and camera buttons (right), the refresh and fullscreen buttons (left), and on a splash the info icon, the playback buttons and the credit line. Gaps between the stacked edge buttons are 12 px. Headers, back rows and blocks add no top space of their own. The exit, profile and camera buttons take their distance from the same value. Full-screen canvases carry class sp-edge-free.
