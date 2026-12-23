@@ -246,7 +246,7 @@ Where: ONLY in the Hours app (Go5.DSSJikan). It is never shown on any other page
 ### [[Jiazi Border]]  SPGo.markJiazi(element, dict, day), class sp-jiazi
 What it is: every 60-Jiazi name inside a running text (丙午, Bính Ngọ) gets a character border like Word's: white background, grey line, navy text (#000073). Small (88 %, line-height 1) so it never makes a line taller.
 Names and spelling: ONLY from Go5.SHARED/hanviet.txt (the app's Han Viet dictionary is passed in). Nothing is hard-coded, no spelling variants.
-The date's own day (day = { zh, hv }) gets the class is-day: background --jiazi-day-bg, also on the day label of the date block, so the reader can match them.
+The date's own day (day = { zh, hv }) gets the class is-day: background = the CURRENT colour (lime #CCFF00, as the Current Button), also on the day label of the date block, so the reader can match them.
 Use: call SPGo.markJiazi(box, dict, day) after the text is put in the box (DG's comments in Kosame).
 
 ### [[Text On Dark Screens]]  --on-dark-mix
