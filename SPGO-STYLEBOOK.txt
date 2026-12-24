@@ -249,18 +249,33 @@ Names and spelling: ONLY from Go5.SHARED/hanviet.txt (the app's Han Viet diction
 The date's own day (day = { zh, hv }) gets the class is-day: background = the CURRENT colour (lime #CCFF00, as the Current Button), also on the day label of the date block, so the reader can match them.
 Use: call SPGo.markJiazi(box, dict, day) after the text is put in the box (DG's comments in Kosame).
 
+### [[Language Comment]]  .sp-lang + SPGo.langFlags() + .result-box.sp-comment
+What it is: ONE display for a text that exists in English / Chinese / Vietnamese: DG's comment (Kosame), the verse of a lot (GYO), and any later one. Apps never restyle it.
+Look: the 3 flags 🇺🇸 🇨🇳 🇻🇳 are emoji-icon buttons (like the randomness row), aligned LEFT, OUTSIDE and 4 px above the box, never inside it; the chosen flag glows, the others are dimmed. Below them the box (.result-box.sp-comment). English: Inter 16 px, cream; Chinese: New Tegomin 21 px, red anchor #980000 (class sp-py); Han Viet / Vietnamese: New Tegomin 17 px, purple anchor #9900ff (class sp-hv); text left aligned, line-height 1.6. Empty rows of the source are dropped by the app before showing.
+Use: <div class="sp-lang"><div class="result-box sp-comment" id="box"></div></div>, then insert SPGo.langFlags(function (k) { show k = 'en' | 'zh' | 'vn' }) as the first child of the .sp-lang. Each line goes in its own div with the class of its language.
+
 ### [[Text On Dark Screens]]  --on-dark-mix
 What it is: the anchor colours of the text roles (red Chinese --color-pinyin, purple Han Viet --color-hv) are never replaced. On a light screen they are used as they are. On a dark screen (prefers-color-scheme: dark) the same hue is mixed with white (--on-dark-mix, 50 %) so it reads. Used in DG's comments (Kosame).
+
+### [[Top Of A Screen]]
+What it is: ONE rule for where a screen's content starts. The top band (20 to 56 px) holds the back button (left), the floating app logo (centre) and exit / profile (right). The back button takes no height of its own. The first content (a page header's picture or title, or the first block) starts 12 px under the logo. Between a page header and the first block: 24 px. .sp-blocks has no top padding.
+Check: at 412 px the first content is 12 px under the logo on every screen of every app (the audit measures it).
+
+### [[Full Screen On Entering]]  SPGo.fsAuto()
+What it is: the automatic full screen when an app is entered happens on PHONES / TABLETS only. On a computer's browser it never happens by itself; the full-screen button is the only way. Each app's xxFsEnter() just calls SPGo.fsAuto().
 
 ### [[Screen Edge Space]]  variable --space-edge (20 px), class screen
 What it is: the empty space from the top, left and right edge of the screen to the first item, like page margins in Word.
 Look: always 20 px on every screen of every app, set once in spgo-core.css. This includes everything that floats at an edge: the exit, profile and camera buttons (right), the refresh and fullscreen buttons (left), and on a splash the info icon, the playback buttons and the credit line. Gaps between the stacked edge buttons are 12 px. Headers, back rows and blocks add no top space of their own. The exit, profile and camera buttons take their distance from the same value. Full-screen canvases carry class sp-edge-free.
 
-### [[App Link Button]]  class sp-btn sp-btn--main sp-app
-What it is: a button that opens ANOTHER SPGo app (Kami, Hours / Jikan, Tenjiku, Momo from Kosame).
-Look: the main button; on the left the LOGO of that app (class sp-app-logo, 40 px); next to it two lines: the function name (Cinzel, bold: Haircut Advice) and under it the app name in Grey Qo, grey (Kami). Markup: <button class="sp-btn sp-btn--main sp-app"><img class="sp-app-logo" data-link="logo-kami" data-alt-emoji="💇" alt=""><span class="sp-app-txt"><span class="sp-app-fn">Haircut Advice</span><span class="sp-app-name">Kami</span></span></button>.
-Logos: Go5.SHARED/links.txt, names logo-kami, logo-jikan, logo-tenjiku, logo-momo. An empty link = the emoji in data-alt-emoji is shown.
-Rule: every button that opens another SPGo app has this form. (A site that is not an app: [[External Link Button]].)
+### [[Icon Link In An Info Box]]  class sp-iconlink-line > a.sp-iconlink > img
+A link inside an info box or comment box (Sora in the star info; the lot's link in GYO's verse box) is ONLY the app's logo as a glowing round icon (40 px, lime glow), no button and no text. Greyed with .is-off when locked. Never a full-width button inside a box.
+
+### [[App Link Card]]  class card card-hub (the SPGo Card)
+What it is: a row that opens ANOTHER SPGo app (Kami, Hours / Jikan, Tenjiku, Momo from Kosame). It is the normal [[Card]] of the launcher, not a button.
+Look: card-icon = the app's logo; card-title = what it does (Cinzel, e.g. Haircut Advice); card-alias = the app's own name in Grey Qo (Kami). Markup: <div class="card card-hub" role="button" tabindex="0" onclick="..."><div class="card-icon"><img data-link="logo-kami" data-alt-emoji="💇" alt=""></div><div class="card-text"><div class="card-title">Haircut Advice</div><div class="card-alias">Kami</div></div></div>.
+Logos: Go5.SHARED/links.txt, names logo-kami, logo-jikan, logo-tenjiku, logo-momo (empty = the emoji in data-alt-emoji). A locked card gets class grayed.
+Rule: every row that opens another SPGo app is a card like this. (A site that is not an app: [[External Link Button]].)
 
 ### [[Date Picker Look-up Icon]]  SPGo.datePicker({ onLookup })
 What it is: the date picker has NO separate Look Up button. The row is [calendar icon] [Day] [Month] [Year] [🔍]: the 🔍 emoji at the end of the row is an icon button (no box, glow pulse like the calendar icon) that looks up the date. The D / M / Y buttons are squeezed to make room. dp.busy(true/false) greys it while searching.
