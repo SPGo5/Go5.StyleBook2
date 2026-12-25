@@ -271,6 +271,26 @@ Look: always 20 px on every screen of every app, set once in spgo-core.css. This
 ### [[Icon Link In An Info Box]]  class sp-iconlink-line > a.sp-iconlink > img
 A link inside an info box or comment box (Sora in the star info; the lot's link in GYO's verse box) is ONLY the app's logo as a glowing round icon (40 px, lime glow), no button and no text. Greyed with .is-off when locked. Never a full-width button inside a box.
 
+### [[Emoji Switch]]  .sp-tgl-row > button.sp-rng-cur.sp-tgl
+What it is: an emoji-icon switch between 2 or more views of the same content (Fuki: 🏡 houses first / ♈♉… signs first). Same family as the language flags and the randomness row.
+Look: emoji buttons in a row, aligned LEFT, OUTSIDE and above what they switch, gap 8 px, 26 px symbol. The chosen one has class is-on and glows (the CURRENT colour glow of .sp-rng-cur); the others are dimmed (opacity .45, no glow). Never a boxed button.
+
+### [[Impact Word]]  .sp-impact  (+ .is-current)
+What it is: a key word inside a sentence (a planet in Fuki) shown big in the Impact-like Google font Anton (--font-impact), never bold. Size = 20/14 of the text around it (calc(1em * 20 / 14)). .is-current = the CURRENT colour (lime); used only when the thing it names is the current one.
+
+### [[Character Border]]  .sp-cb  (same look as .sp-jiazi)
+What it is: a number or short word that must stand out inside a sentence (Fuki: "4th" and "15" in the year line). White background, grey 1 px line, navy text, 88 % size, line-height 1 so the line never grows.
+
+### [[Year-Only Picker]]  SPGo.datePicker({ yearOnly: true })
+What it is: the shared date picker with only the Year button and the 🔍 icon (no day, month or calendar). The year grid is the usual one (this year first; years outside years.min / years.max are not listed). Fuki limits it to the years of the person's own Mahadashas.
+
+### [[Main Menu App Cards]]  (Kosame)
+What it is: the cards that open the other apps of the family (Hours, Flying Stars, Yijing, Vedic Astrology, Haircut Advice) live in the MAIN MENU of Kosame, under the date picker, as App Link Cards. The result screen keeps only DG's comment. Hours and Yijing open with the date shown in the picker. Tier 1 only cards are greyed with a lock note.
+
+### [[Planet Background]]  (Fuki: bg-sun.txt … bg-venus.txt)
+What it is: behind the Mahadasha screens (current, all, another year) the picture of the planet of the Mahadasha shown, dimmed like every page background (.sp-page-bg + .sp-page-bg-dim, --page-dim in ui.txt). One txt file per planet (bg-sun, bg-moon, bg-mars, bg-rahu, bg-jupiter, bg-saturn, bg-mercury, bg-ketu, bg-venus), one direct image link per line; one is picked at random each time. An empty file = the normal background stays.
+Cheap on purpose: one still picture, loaded only when needed, faded in. No bloom / pan animation (that belongs to the splash only). Another-year screen: the planet of the Mahadasha shown (if two, the current one, else the later one).
+
 ### [[App Link Card]]  class card card-hub (the SPGo Card)
 What it is: a row that opens ANOTHER SPGo app (Kami, Hours / Jikan, Tenjiku, Momo from Kosame). It is the normal [[Card]] of the launcher, not a button.
 Look: card-icon = the app's logo; card-title = what it does (Cinzel, e.g. Haircut Advice); card-alias = the app's own name in Grey Qo (Kami). Markup: <div class="card card-hub" role="button" tabindex="0" onclick="..."><div class="card-icon"><img data-link="logo-kami" data-alt-emoji="💇" alt=""></div><div class="card-text"><div class="card-title">Haircut Advice</div><div class="card-alias">Kami</div></div></div>.
