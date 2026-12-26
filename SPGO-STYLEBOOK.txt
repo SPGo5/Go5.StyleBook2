@@ -282,7 +282,7 @@ What it is: a key word inside a sentence (a planet in Fuki) shown big in the Imp
 What it is: a number or short word that must stand out inside a sentence (Fuki: "4th" and "15" in the year line). White background, grey 1 px line, navy text, 88 % size, line-height 1 so the line never grows.
 
 ### [[Year-Only Picker]]  SPGo.datePicker({ yearOnly: true })
-What it is: the shared date picker with only the Year button and the 🔍 icon (no day, month or calendar). The year grid is the usual one (this year first; years outside years.min / years.max are not listed). Fuki limits it to the years of the person's own Mahadashas.
+What it is: the shared date picker with only the Year button (no day, month, calendar or 🔍). CHOOSING THE YEAR IS THE LOOK-UP: onLookup(year) runs at once, nothing else to press. (A picker that needs Year + Month + Day keeps its 🔍 icon, because the three are chosen one by one.) The year grid is the usual one (this year first; years outside years.min / years.max are not listed). Fuki limits it to the years of the person's own Mahadashas. The rule lives in spgo-extras.js, so every app that uses yearOnly follows it.
 
 ### [[Main Menu App Cards]]  (Kosame)
 What it is: the cards that open the other apps of the family (Hours, Flying Stars, Yijing, Vedic Astrology, Haircut Advice) live in the MAIN MENU of Kosame, under the date picker, as App Link Cards. The result screen keeps only DG's comment. Hours and Yijing open with the date shown in the picker. Tier 1 only cards are greyed with a lock note.
