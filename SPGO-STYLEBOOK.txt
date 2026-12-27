@@ -34,6 +34,7 @@ Colours are named by what they are for.
 Brand navy | #000073 | page background; text on light boxes and on the info box
 Dark navy | #00004a | splash fallback colour, oracle pop-up background, deepest background
 Sky blue | #00BFFF | borders and glow of buttons, camera icon, links
+Highlighted blue | #00CCFF | HIGHLIGHTED BUTTON colours: the important buttons among many (Fuki charts D1, D9) and a good day (Kami haircut days). Fill #00CCFF, navy text #000073, glow 0,204,255
 Lime | #CCFF00 | STATUS text (Loading…, errors, empty lists) and the "current / today" highlight
 Cyan | #00E5FF | HANDWRITTEN text (questions, advice, personal messages)
 Hint grey | #B0B2C6 | instruction text ("Tap anywhere to enter")
@@ -112,6 +113,15 @@ What it is: a Standard Button inside a row. Cinzel 12 px, padding 12 x 14.
 ### [[Current Button]]  class sp-btn is-current
 What it is: marks "today" or "the current hour". Lime fill #CCFF00, dark navy text, bold, lime glow. Only the CURRENT item gets it.
 @demo current-button
+
+### [[Highlighted Button]]  class sp-btn sp-btn--hl  (colours: "Highlighted button colors")
+What it is: the standard button with a bright blue fill #00CCFF, navy text, blue glow. Tokens --btn-hl-bg / --btn-hl-fg / --btn-hl-glow. Use it to point out the important choice(s) among many (Fuki Charts D1 and D9, listed in texts.txt key "important") or a good day (Kami haircut days). Never use lime for this: lime means "current".
+
+### [[Current Ring]]  class sp-btn is-current sp-btn--ring
+What it is: "this is today" WITHOUT hiding what the button says. The button keeps its own fill (standard navy, or Highlighted blue) and gets a 3 px lime #CCFF00 border. Used by Kami's Today tile. The plain [[Current Button]] (lime fill) stays for buttons that carry no other meaning.
+
+### [[Tile Grid]]  class sp-tile-grid
+What it is: rich buttons (several lines each, Kami's 7 days) in two equal columns; every tile has the same width and the same height (the tallest decides); an odd last tile is centred. Inside the tile the app only sets the text.
 
 ### [[Light Button]]  class btn-light
 What it is: a button that sits on a light box. Cream #f0efe9, navy text, Crimson Pro 19 px bold, rounded 12 px, full width, thin navy border.
