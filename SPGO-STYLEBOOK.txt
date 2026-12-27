@@ -34,6 +34,7 @@ Colours are named by what they are for.
 Brand navy | #000073 | page background; text on light boxes and on the info box
 Dark navy | #00004a | splash fallback colour, oracle pop-up background, deepest background
 Sky blue | #00BFFF | borders and glow of buttons, camera icon, links
+Aquamarine | #7fffd4 | SANSKRIT text (Devanagari + roman spelling), class sp-sa
 Highlighted blue | #00CCFF | HIGHLIGHTED BUTTON colours: the important buttons among many (Fuki charts D1, D9) and a good day (Kami haircut days). Fill #00CCFF, navy text #000073, glow 0,204,255
 Lime | #CCFF00 | STATUS text (Loading…, errors, empty lists) and the "current / today" highlight
 Cyan | #00E5FF | HANDWRITTEN text (questions, advice, personal messages)
@@ -83,7 +84,7 @@ Klee One | all Chinese text (Ma Shan Zheng is its back-up)
 ~ Star info line | #000073 | 16 | 紫微斗數 | 400 | Star Columns
 Iansui | second Chinese font (12DO)
 ~ Chinese in 12DO | #f5f0e8 | 36 | 子丑寅卯 | 400 | Hour Button
-New Tegomin | Han Viet and pinyin
+New Tegomin | Han Viet, pinyin and Sanskrit (Devanagari falls back to Noto Serif Devanagari)
 ~ Pinyin | #980000 | 16 | Zǐ wēi dǒu shù | 400 | Chinese With Gloss
 ~ Han Viet | #9900ff | 16 | Tử vi đẩu số | 400 | Chinese With Gloss
 ~ Han Viet gloss | #9900ff | 12 | Tử, Sửu, Dần | 400 | Chinese With Gloss
@@ -312,6 +313,29 @@ What it is: raw data nobody reads for pleasure (chart data, numbers pasted from 
 
 ### [[Shared Splash List]]  Go5.SHARED/splashes-fuki.txt
 What it is: apps of one family can share ONE splash list. SPGo.splash({list:['/Go5.SHARED/splashes-fuki.txt','splashes.txt'], ...}): the FIRST file that has a picture line is used; if the shared file has none, the app's own splashes.txt is used. DSS Fuki and Fuki Charts share splashes-fuki.txt (edit it once). Other apps keep their own splashes.txt.
+
+### [[Sanskrit Text]]  class sp-sa  (font token --font-sa, colour --color-sa)
+What it is: a Sanskrit name: Devanagari + roman spelling in ONE line, "गुरु Guru". Same family as Han Viet (sp-hv) and pinyin (sp-py): New Tegomin, regular weight, 17 px; only the colour differs: aquamarine #7fffd4. New Tegomin has no Devanagari letters, so the phone uses Noto Serif Devanagari for those (the roman letters stay New Tegomin).
+
+### [[Tagline Text]]  class sp-satisfy sp-tagline
+What it is: a short motto of a star or a planet ("Protection, Wisdom, Expansion"). Satisfy font, 1.4 x the size of the text around it (22.4 px next to 16 px text), light blue (--hand-color). Used for the star message in the star info box and for the planet tagline.
+
+### [[Link Signs]]  class sp-link-emoji and sp-outarrow
+What it is: the two signs that tell people "this opens an outside page". 🔗 (sp-link-emoji) goes next to TEXT that is a link (the planet name). ↗ (sp-outarrow, a small subscript) goes next to a PICTURE that is a link (the logo of an outside site). Both are drawn in a plain system font (token --font-symbol, regular size) and never in the font of the text beside them, so they always show properly.
+
+### [[More-Details Link]]  class sp-detail   (SPGo.detailLink(logo, href, alt))
+What it is: the bottom of an [[Info Message]] (star info) or a result box (GYO verse) that leads to an outside site: [logo picture] for more details. ↗   The WHOLE row (logo, words and arrow) is the link. The logo keeps its own glow (follows the real shape of the picture); the words are Inter 14.5 px in the colour of the box text; ↗ is the small subscript [[Link Signs]]. No link available = class is-off (dimmed, not pressable). Mark its line sp-noshot. Replaces the old logo-only buttons (sp-star-sora, sp-iconlink).
+Static page: <a class="sp-detail" href target="_blank" rel="noopener"><img data-link="logo-..." alt="For more details"><span class="sp-detail-text">for more details.</span><sub class="sp-outarrow">↗</sub></a>
+
+### [[Planet]]  SPGo.planet(label, {current})   class sp-planet   (data: Go5.SHARED/planets.txt)
+What it is: how a graha is shown wherever it is a RESULT in a Fuki app (current Mahadasha / Antardasha, a year's Mahadasha / Antardasha).
+L1 name as the sheet writes it ("♃ Jupiter"): Impact font (the [[Impact Word]] size, never bold); lime (the current colour) when it is the current one, otherwise #00CCFF (token --color-planet). When planets.txt has a link: 🔗 after the name, and name + 🔗 are ONE pressable link (opens the page in a new tab), with the glow of a [[Glowing Emoji]].
+L2 [[Sanskrit Text]].  L3 [[Tagline Text]] (only if the file has a tagline).
+Compact lists (the "See all Mahadashas" table and its nested Antardashas) stay plain names: no Sanskrit, no tagline, no link.
+Before showing a planet the page must call SPGo.vedicLoad('planets') (DSS Fuki does it when it loads the Dashas).
+
+### [[Vedic Terms Files]]  Go5.SHARED/planets.txt  (later houses.txt, signs.txt)
+What it is: the Sanskrit name, roman spelling, tagline and link of every Vedic term, ONE txt per kind, always the same 5 columns: key | Sanskrit | roman | tagline | link. SPGo.vedicLoad(kind) reads it, SPGo.vedicTerm(kind, name) finds a row (letters only, then first 3 letters). Never type these words or links in an app's code.
 
 ### [[Planet Background]]  (Fuki: bg-sun.txt … bg-venus.txt)
 What it is: behind the Mahadasha screens (current, all, another year) the picture of the planet of the Mahadasha shown, dimmed like every page background (.sp-page-bg + .sp-page-bg-dim, --page-dim in ui.txt). One txt file per planet (bg-sun, bg-moon, bg-mars, bg-rahu, bg-jupiter, bg-saturn, bg-mercury, bg-ketu, bg-venus), one direct image link per line; one is picked at random each time. An empty file = the normal background stays.
