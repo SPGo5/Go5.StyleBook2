@@ -287,6 +287,22 @@ What it is: the shared date picker with only the Year button (no day, month, cal
 ### [[Main Menu App Cards]]  (Kosame)
 What it is: the cards that open the other apps of the family (Hours, Flying Stars, Yijing, Vedic Astrology, Haircut Advice) live in the MAIN MENU of Kosame, under the date picker, as App Link Cards. The result screen keeps only DG's comment. Hours and Yijing open with the date shown in the picker. Tier 1 only cards are greyed with a lock note.
 
+### [[Copy Icon Row]]  class sp-icon-row (+ sp-icon-msg for the message)
+What it is: the place of the copy emoji. ALWAYS ABOVE the box it copies (a result box, a data box), icons on the RIGHT, the confirmation "Copied!" on the left (11 px grey, shown 2 s). Mark the row sp-noshot.
+Icon: a [[Glowing Emoji]] (sp-tappable sp-tappable--icon): 📄 = copy as text, 📷 = copy as picture. No box, no "Copy All" button.
+Code: <div class="sp-icon-row sp-noshot"><span class="sp-icon-msg" id="...">Copied!</span><span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy as text" onclick="...">📄</span></div>   (set the message opacity to 1, then back to 0 after 2 s). Nothing to copy = hide the icon (visibility hidden).
+Used by: Fuki Charts. Known difference: GYO still has its own copy of this (kw-res-tools / kw-res-msg, BELOW the result box) and 2Hs / Fortune Wheel / Dice Roller use "Copy Result 📄" buttons: to be moved here when those apps are next touched.
+
+### [[Equal-Width Button Grid]]  class sp-chip-grid
+What it is: many short buttons (chart names D1 ... D124) that must all be the SAME width, centred, wrapping to the next line. Buttons are normal [[Standard Button]]s. Width = token --chip-w on the grid (72 px = fits the longest label D124 with room; change the token only if a longer label comes).
+Code: <div class="sp-chip-grid"> <button class="sp-btn sp-btn--std">D1</button> ... </div>
+
+### [[Data Text]]  class sp-data  (font token --font-data)
+What it is: raw data nobody reads for pleasure (chart data, numbers pasted from a sheet). JetBrains Mono (fallback: the phone's monospace), weight 400 (never bold), 13 px, line-height 1.5, cream #f5f0e8, left, line breaks kept. Put it on a [[Result Box]]: <div class="result-box sp-data">. Not for normal reading text: that stays [[Comment Text]] (Inter).
+
+### [[Shared Splash List]]  Go5.SHARED/splashes-fuki.txt
+What it is: apps of one family can share ONE splash list. SPGo.splash({list:['/Go5.SHARED/splashes-fuki.txt','splashes.txt'], ...}): the FIRST file that has a picture line is used; if the shared file has none, the app's own splashes.txt is used. DSS Fuki and Fuki Charts share splashes-fuki.txt (edit it once). Other apps keep their own splashes.txt.
+
 ### [[Planet Background]]  (Fuki: bg-sun.txt … bg-venus.txt)
 What it is: behind the Mahadasha screens (current, all, another year) the picture of the planet of the Mahadasha shown, dimmed like every page background (.sp-page-bg + .sp-page-bg-dim, --page-dim in ui.txt). One txt file per planet (bg-sun, bg-moon, bg-mars, bg-rahu, bg-jupiter, bg-saturn, bg-mercury, bg-ketu, bg-venus), one direct image link per line; one is picked at random each time. An empty file = the normal background stays.
 Cheap on purpose: one still picture, loaded only when needed, faded in. No bloom / pan animation (that belongs to the splash only). Another-year screen: the planet of the Mahadasha shown (if two, the current one, else the later one).
@@ -388,14 +404,14 @@ Every pressable thing also shrinks a little while pressed (automatic).
 - Page start (as 2Hs does it): SPGo.homeGuard({home:'screen-...-home'}); SPGo.splash({list:'splashes.txt', key:'...', splash:'...'}); SPGo.footer(); SPGo.header().
 - The page backgrounds, the right-hand menu, the info corner and the image cache are added automatically. Do not call or rebuild them.
 - First line of index.html: <!-- === FILE: App name | REPO: Go5.repo | upload it as "index.html" in that repo === -->
-- Files per app: index.html, links.txt, splashes.txt, Header_App.txt, Header_SubApp.txt, manifest.json (and a favicon line in Header_App.txt).
+- Files per app: index.html, links.txt, splashes.txt (apps that use a [[Shared Splash List]] keep an empty splashes.txt as fallback), Header_App.txt, Header_SubApp.txt, manifest.json (and a favicon line in Header_App.txt).
 - Private data kept on the device (past draws, questions) must be encrypted. Never plain localStorage.
 
 ## ⚠️ 7. Known differences
 Found while measuring. To be settled by the owner, NOT changed silently.
 1. The main action buttons of 2Hs (Go), Jikan (Go, Another) and Kami (Look up) use their OWN font (IM Fell English, 18 px bold) instead of the shared [[Main Button]] font (Cinzel 16 px bold).
 2. Some older notes in SPGO-DESIGN-RULES.txt say "Inter is no longer used", "status 20 px" or "information is never in a box". Reality: Inter is used by the Info Message; status text is 18 px inline and 20 px when it owns the screen; the Info Message is the one allowed information box. THIS BOOK is the current truth.
-3. GYO has its own small classes for its icon rows (kw-qicons, kw-res-tools, hist-slot-icons). They follow the Glowing Emoji rule but have local names.
+3. GYO has its own small classes for its icon rows (kw-qicons, kw-res-tools, hist-slot-icons). They follow the Glowing Emoji rule but have local names. Its copy icons sit BELOW the result box; the shared [[Copy Icon Row]] puts them ABOVE.
 4. Not measured on a real phone: the exact position of the splash ℹ️, the font size on very small screens, forced dark mode on some phones.
 
 ## 🔗 8. Links to every app
@@ -406,6 +422,8 @@ Go5.GYO | GYO | https://spgo5.github.io/Go5.GYO/
 Go5.GYO.Directory | GYO directory (iframe repo) | https://spgo5.github.io/Go5.GYO.Directory/
 Go5.DSSKosame | DSS Kosame | https://spgo5.github.io/Go5.DSSKosame/
 Go5.DSSKami | DSS Kami | https://spgo5.github.io/Go5.DSSKami/
+Go5.DSSFuki | DSS Fuki (Vedic) | https://spgo5.github.io/Go5.DSSFuki/
+Go5.FukiChartData | Fuki Charts (divisional chart data) | https://spgo5.github.io/Go5.FukiChartData/
 Go5.DSSJikan | DSS Jikan | https://spgo5.github.io/Go5.DSSJikan/
 Go5.2Hs | 2Hs | https://spgo5.github.io/Go5.2Hs/
 Go5.24JQs | 24JQs | https://spgo5.github.io/Go5.24JQs/
