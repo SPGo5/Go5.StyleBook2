@@ -14,8 +14,8 @@
 <meta name="color-scheme" content="dark">
 <title>SPGo Style Book</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="https://i.postimg.cc/Sx8v5zcW/Ajisai-Portal-2.png">
-<link rel="apple-touch-icon" href="https://i.postimg.cc/Sx8v5zcW/Ajisai-Portal-2.png">
+<script>/* favicon = the first icon of manifest.json (the ONE place to change it); nothing is hard-coded here */
+fetch("manifest.json").then(function(r){return r.json();}).then(function(m){var u=m.icons&&m.icons[0]&&m.icons[0].src;if(!u)return;["icon","apple-touch-icon"].forEach(function(rel){var l=document.createElement("link");l.rel=rel;l.href=u;document.head.appendChild(l);});}).catch(function(){});</script>
 <meta name="theme-color" content="#070b2a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
