@@ -265,8 +265,8 @@ What it is: ONE display for a text that exists in English / Chinese / Vietnamese
 Look: the 3 flags 🇺🇸 🇨🇳 🇻🇳 are emoji-icon buttons (like the randomness row), aligned LEFT, OUTSIDE and 4 px above the box, never inside it; the chosen flag glows, the others are dimmed. Below them the box (.result-box.sp-comment). English: Inter 16 px, cream; Chinese: New Tegomin 21 px, red anchor #980000 (class sp-py); Han Viet / Vietnamese: New Tegomin 17 px, purple anchor #9900ff (class sp-hv); text left aligned, line-height 1.6. Empty rows of the source are dropped by the app before showing.
 Use: <div class="sp-lang"><div class="result-box sp-comment" id="box"></div></div>, then insert SPGo.langFlags(function (k) { show k = 'en' | 'zh' | 'vn' }) as the first child of the .sp-lang. Each line goes in its own div with the class of its language.
 
-### [[Text On Dark Screens]]  --on-dark-mix
-What it is: the anchor colours of the text roles (red Chinese --color-pinyin, purple Han Viet --color-hv) are never replaced. On a light screen they are used as they are. On a dark screen (prefers-color-scheme: dark) the same hue is mixed with white (--on-dark-mix, 50 %) so it reads. Used in DG's comments (Kosame).
+### [[Text On Dark Screens]]  (Chinese / Han Viet glow)
+What it is: the anchor colours of the text roles (red Chinese --color-pinyin, purple Han Viet --color-hv) are NEVER replaced and never lightened: the same on every screen. To be readable on the dark box the Chinese and Han Viet lines GLOW #ffccff (soft pink text-shadow, a holy text). English verse lines (class sp-en) use Cormorant Garamond 19 px weight 500; the footnote / link line of the box keeps the info font. Used in GYO's verse and DG's comments (Kosame).
 
 ### [[Top Of A Screen]]
 What it is: ONE rule for where a screen's content starts. The top band (20 to 56 px) holds the back button (left), the floating app logo (centre) and exit / profile (right). The back button takes no height of its own. The first content (a page header's picture or title, or the first block) starts 12 px under the logo. Between a page header and the first block: 24 px. .sp-blocks has no top padding.
@@ -311,31 +311,70 @@ Code: <div class="sp-chip-grid"> <button class="sp-btn sp-btn--std">D1</button> 
 ### [[Data Text]]  class sp-data  (font token --font-data)
 What it is: raw data nobody reads for pleasure (chart data, numbers pasted from a sheet). JetBrains Mono (fallback: the phone's monospace), weight 400 (never bold), 13 px, line-height 1.5, cream #f5f0e8, left, line breaks kept. Put it on a [[Result Box]]: <div class="result-box sp-data">. Not for normal reading text: that stays [[Comment Text]] (Inter).
 
-### [[Shared Splash List]]  Go5.SHARED/splashes-fuki.txt
-What it is: apps of one family can share ONE splash list. SPGo.splash({list:['/Go5.SHARED/splashes-fuki.txt','splashes.txt'], ...}): the FIRST file that has a picture line is used; if the shared file has none, the app's own splashes.txt is used. DSS Fuki and Fuki Charts share splashes-fuki.txt (edit it once). Other apps keep their own splashes.txt.
+### [[Shared Splash List]]  Go5.SHARED/Fuki-Splashes.txt
+What it is: apps of one family can share ONE splash list. SPGo.splash({list:['/Go5.SHARED/Fuki-Splashes.txt','splashes.txt'], ...}): the FIRST file that has a picture line is used; if the shared file has none, the app's own splashes.txt is used. DSS Fuki and Fuki Charts share Fuki-Splashes.txt (edit it once). Other apps keep their own splashes.txt.
 
 ### [[Sanskrit Text]]  class sp-sa  (font token --font-sa, colour --color-sa)
 What it is: a Sanskrit name: Devanagari + roman spelling in ONE line, "गुरु Guru". Same family as Han Viet (sp-hv) and pinyin (sp-py): New Tegomin, regular weight, 17 px; only the colour differs: aquamarine #7fffd4. New Tegomin has no Devanagari letters, so the phone uses Noto Serif Devanagari for those (the roman letters stay New Tegomin).
 
 ### [[Tagline Text]]  class sp-satisfy sp-tagline
-What it is: a short motto of a star or a planet ("Protection, Wisdom, Expansion"). Satisfy font, 1.4 x the size of the text around it (22.4 px next to 16 px text), light blue (--hand-color). Used for the star message in the star info box and for the planet tagline.
+What it is: a short motto of a star or a planet ("Protection, Wisdom, Expansion"). Satisfy font, 1.4 x the size of the text around it (22.4 px next to 16 px text), light blue (--hand-color). It ALWAYS sits half a line (.5 em) lower than whatever is above it, never touching it (one rule, class sp-tagline). Used for the star message in the star info box and for the planet tagline.
 
 ### [[Link Signs]]  class sp-link-emoji and sp-outarrow
 What it is: the two signs that tell people "this opens an outside page". 🔗 (sp-link-emoji) goes next to TEXT that is a link (the planet name). ↗ (sp-outarrow, a small subscript) goes next to a PICTURE that is a link (the logo of an outside site). Both are drawn in a plain system font (token --font-symbol, regular size) and never in the font of the text beside them, so they always show properly.
 
 ### [[More-Details Link]]  class sp-detail   (SPGo.detailLink(logo, href, alt))
-What it is: the bottom of an [[Info Message]] (star info) or a result box (GYO verse) that leads to an outside site: [logo picture] for more details. ↗   The WHOLE row (logo, words and arrow) is the link. The logo keeps its own glow (follows the real shape of the picture); the words are Inter 14.5 px in the colour of the box text; ↗ is the small subscript [[Link Signs]]. No link available = class is-off (dimmed, not pressable). Mark its line sp-noshot. Replaces the old logo-only buttons (sp-star-sora, sp-iconlink).
+What it is: the bottom of an [[Info Message]] (star info) or a result box (GYO verse) that leads to an outside site: [logo picture] for more details. ↗   The WHOLE row (logo, words and arrow) is the link. The logo keeps its own glow (follows the real shape of the picture); the words are Inter 14.5 px in the colour of the box text; ↗ is the small subscript [[Link Signs]]. A subscription-only link carries its 🔒 ON the logo (bottom right corner; SPGo.detailLink(logo, href, alt, true)), never beside it. No link available = class is-off (dimmed, not pressable). Mark its line sp-noshot. Replaces the old logo-only buttons (sp-star-sora, sp-iconlink).
 Static page: <a class="sp-detail" href target="_blank" rel="noopener"><img data-link="logo-..." alt="For more details"><span class="sp-detail-text">for more details.</span><sub class="sp-outarrow">↗</sub></a>
 
-### [[Planet]]  SPGo.planet(label, {current})   class sp-planet   (data: Go5.SHARED/planets.txt)
+### [[Planet]]  SPGo.planet(label, {current})   class sp-planet   (data: Go5.SHARED/Fuki-Planets.txt)
 What it is: how a graha is shown wherever it is a RESULT in a Fuki app (current Mahadasha / Antardasha, a year's Mahadasha / Antardasha).
-L1 name as the sheet writes it ("♃ Jupiter"): Impact font (the [[Impact Word]] size, never bold); lime (the current colour) when it is the current one, otherwise #00CCFF (token --color-planet). When planets.txt has a link: 🔗 after the name, and name + 🔗 are ONE pressable link (opens the page in a new tab), with the glow of a [[Glowing Emoji]].
+L1 name as the sheet writes it ("♃ Jupiter"): Impact font (the [[Impact Word]] size, never bold); lime (the current colour) when it is the current one, otherwise #00CCFF (token --color-planet). When Fuki-Planets.txt has a link: 🔗 after the name, and name + 🔗 are ONE pressable link (opens the page in a new tab), with the glow of a [[Glowing Emoji]].
 L2 [[Sanskrit Text]].  L3 [[Tagline Text]] (only if the file has a tagline).
-Compact lists (the "See all Mahadashas" table and its nested Antardashas) stay plain names: no Sanskrit, no tagline, no link.
+Compact lists (the "See all Mahadashas" table and its nested Antardashas) stay plain names: no Sanskrit, no tagline, no link. Tables that need only the name + link use the [[Planet Link]].
 Before showing a planet the page must call SPGo.vedicLoad('planets') (DSS Fuki does it when it loads the Dashas).
 
-### [[Vedic Terms Files]]  Go5.SHARED/planets.txt  (later houses.txt, signs.txt)
-What it is: the Sanskrit name, roman spelling, tagline and link of every Vedic term, ONE txt per kind, always the same 5 columns: key | Sanskrit | roman | tagline | link. SPGo.vedicLoad(kind) reads it, SPGo.vedicTerm(kind, name) finds a row (letters only, then first 3 letters). Never type these words or links in an app's code.
+### [[Vedic Terms Files]]  Go5.SHARED/Fuki-Planets.txt  (later Fuki-Houses.txt, Fuki-Signs.txt)
+What it is: the Sanskrit name, roman spelling, tagline and link of every Vedic term, ONE txt per kind, always the same columns: key | Sanskrit | roman | tagline | link  (+ a 6th: signs = degrees, houses = classes). Files: Fuki-Planets.txt, Fuki-Signs.txt, Fuki-Houses.txt. SPGo.vedicLoad(kind) reads it, SPGo.vedicTerm(kind, name) finds a row (letters only, then first 3 letters). Always name the file Fuki-<Kind>.txt so it is easy to find in the long Go5.SHARED list. Never type these words or links in an app's code.
+
+### [[Vedic Info Box]]  SPGo.vedicInfo('planets'|'signs'|'houses', label)   class sp-vinfo
+What it is: THE Info Box ([[Info Message]]) of a planet, a zodiac sign or a house; the same for every Fuki app. Lines, top to bottom: name in the Impact font (navy inside the box; a planet with a picture shows it first) · [[Sanskrit Text]] · a SIGN: its degrees and its Lord(s) (from Fuki-Sign-Lords.txt) · a HOUSE: every class it belongs to, one line each (emoji + name, from Fuki-Symbols.txt), BEFORE the tagline · [[Tagline Text]] · [[More-Details Link]] with the Fuki logo (EMPTY link in the file = greyed). Data: Fuki-Planets.txt, Fuki-Signs.txt, Fuki-Houses.txt. Before showing it the page calls SPGo.vedicLoad(kind) and SPGo.symbolsLoad().
+
+### [[Vedic Symbols]]  Go5.SHARED/Fuki-Symbols.txt   (SPGo.sym(text), SPGo.houseSym(text))
+What it is: ONE rule for how Vedic terms are written on screen. A planet or a sign is ALWAYS "symbol + space + English name" (♃ Jupiter, ♌ Leo, 🪐 ♄ Saturn) and a house is ALWAYS 🏡n, whatever way it was typed in a txt file or came from a sheet (jupiter, ♃Jupiter, 1st house, house 1, H1, 🏡 1). The symbols (and the emoji of the house classes 🔺 Trikona, 🧭 Kendra, ⚠️ Dusthana, 🕉️ Moksha, 🌱 Upachaya) are defined only in Fuki-Symbols.txt: kind | key | symbol | English name. Every text that comes from a txt file or a sheet is passed through SPGo.sym before it is shown.
+
+### [[Planet Picture]]  class sp-planet-img   (data: Go5.SHARED/Fuki-Planet-Images.txt: key | link)
+What it is: the small round picture of a planet shown INLINE in front of its name in the [[Planet]] block (Mahadasha, Antardasha) and in the [[Vedic Info Box]]. Height 0.85 em of the Impact name (about the height of its capitals), width automatic. Empty link = no picture (Moon, Rahu, Ketu until the pictures exist). Links live only in the txt.
+
+### [[Number Text]]  class sp-num
+What it is: the font of the lot number in GYO (Cormorant Garamond, bold, 1.25 x the button's size because the face is small) for EVERY button that shows only a number: the Day and Year buttons of the date picker and the day / year buttons in its lists (months are words, so they stay Crimson Pro). New number-only buttons get class sp-num; nobody picks another font.
+
+### [[Planet Link]]  class sp-planet-link   (SPGo.planetLink(label); houses and signs: SPGo.termLink(kind, label))
+What it is: the SMALL way to show a planet, a sign or a house inside a table or list (where the big [[Planet]] block is too much): the name in #00CCFF, pressable (glowing), NO 🔗 because it does not leave the app. Pressing it opens THE [[Vedic Info Box]]; the outside link is inside that box. No row for the name in its file = plain text. Used for every column of Fuki's Houses & Signs (🏡 house, sign, Lord).
+
+### [[Sign Lords File]]  Go5.SHARED/Fuki-Sign-Lords.txt
+What it is: who rules each sign: sign | first lord | second lord ( - = none). SPGo.signLordsLoad() then SPGo.signLords("♌ Leo") -> list of lords. Aquarius = Saturn + Rahu, Scorpio = Mars + Ketu. The planet name inside a lord is what finds its link in Fuki-Planets.txt.
+
+### [[Key-Link Files]]  Go5.SHARED/Fuki-Dasha-Links.txt
+What it is: a txt of  key | link  lines for a group of buttons (here the "Find out more" buttons of the Dashas screen: sun … ketu = "<Planet> in Dashas", house-1 … house-12 = "🏡n's Lord in Dashas"). SPGo.keyLinksLoad(file) then SPGo.keyLink(file, key). EMPTY link = the button is greyed out. The owner fills the links in the txt only.
+
+### [[Dashas Screen]]  (DSS Fuki)
+Box 1 (result box): ID / Lagna / Moon, divider, "Your current Mahadasha is:", the [[Planet]] block, "<Planet> is the Lord of your 🏡5 & 🏡8.", started / year lines, then "Find out more ⤵️" and up to 3 [[External Link Button]]s (the planet in Dashas, then the Lord of each of its houses in Dashas; logo-fuki on the left, ↗ at the end; greyed when Fuki-Dasha-Links.txt has no link yet). Box 2 (its own result box, 24 px below): the current Antardasha with the same Lord line (no buttons).
+
+### [[Highlighted Panel]]  class result-box sp-panel-hl sp-panel-hl--top / --high
+What it is: a [[Result Box]] on a PALE YELLOW surface = "this is the best". --top #ffffb3 (excellent, 6/6), --high #ffffe7 (5/6); anything lower keeps the normal dark box. Text inside switches to the dark roles (navy Chinese, purple Han Viet, dark English). Used by Kosame's DG rating.
+
+### [[Big Sign]]  class sp-big-sign
+What it is: an emoji shown big (34 px) next to a Chinese word (😨 凶). Plain system font (--font-symbol), regular weight. Chinese beside it stays 28 px.
+
+### [[Corner Marks]]  class sp-corner-marks
+What it is: "⚠️: ❓❗" at the TOP RIGHT of a box. Shown only when the sheet has a mark; every mark is a [[Glowing Emoji]] that opens an [[Info Message]] (text in ui.txt: dg.mark.excl, dg.mark.q). ❗ = the rating is for certain functions only; ❓ = based on stars not found in classic DS texts (協紀, 通書).
+
+### [[Claude Button]]  SPGo.langFlags(onPick, {ai:true})
+What it is: a 4th emoji button after the language flags: the Claude logo (links.txt key logo-claude; no link = ✳️). Pressing it shows Claude's translation (k = 'ai') in the same comment box and a small [[Hint Text]] footnote below it (ui.txt dg.claude.note: "This translation was done by Claude without review by SPGo. Use at your discretion."). No translation for the day = the button is dimmed.
+
+### [[Text Colour Rules]]  Go5.SHARED/textcolors.txt  (SPGo.textColorsLoad / SPGo.textColor)
+What it is: term | colour lines; a text that CONTAINS the term gets that colour, first match wins. ONE shared reader for every app (Kosame and Jikan no longer have their own). Applies to star names, 12DO, Chinese date labels and, in the star Info Message, the star's TAGLINE (no rule = the usual light blue).
 
 ### [[Planet Background]]  (Fuki: bg-sun.txt … bg-venus.txt)
 What it is: behind the Mahadasha screens (current, all, another year) the picture of the planet of the Mahadasha shown, dimmed like every page background (.sp-page-bg + .sp-page-bg-dim, --page-dim in ui.txt). One txt file per planet (bg-sun, bg-moon, bg-mars, bg-rahu, bg-jupiter, bg-saturn, bg-mercury, bg-ketu, bg-venus), one direct image link per line; one is picked at random each time. An empty file = the normal background stays.
