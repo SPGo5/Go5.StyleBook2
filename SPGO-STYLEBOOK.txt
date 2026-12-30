@@ -146,6 +146,20 @@ Colour types (hub, portal, external, tool, screen) come from the --color-*-bg / 
 What it is: Day, Month and Year are Standard Buttons (class sp-btn sp-dp-btn): Crimson Pro 18 px, about 47 px high. The label above each is Cinzel 11 px, see-through white.
 The calendar icon is a PICTURE button (48 x 48, no box, a slow pulsing glow). Its picture comes from links.txt, name calendar-icon (an emoji if empty).
 
+### [[Year List]]  the pop-up of the Year button (SPGo.datePicker, years mode 'current')
+Applicable: Kosame, Kami, Jikan, Tenjiku, Fuki (any picker whose data may reach next year or later)
+Grid: 5 columns, newest year first, reading left to right then down
+Default view (future years exist):
+- Row 1: the future years, ending at this year + 2 (top right)
+- Row 2: next year leftmost, this year right beside it, then back in time
+- Scroll up: every further future year in the data
+Default view (no future year): this year top left (lime), then back in time
+Years without data: greyed, with a note under them
+Data: asked from the server once a day; the ⟳ above the grid asks at once
+Notes:
+- A year already chosen opens in the middle row of the 5 visible rows
+- Blank cells in front of the newest row keep next year leftmost
+
 ### [[Hour Button]]  built by SPGo.hourButton and SPGo.hourList (12 buttons, 3 x 4)
 What it is: 144 px tall, rounded 12 px, Standard Button colours.
 Left 4/5: animal emoji, Chinese hour (Klee One 26 px), Han Viet and English, time (Crimson Pro 9 to 11 px), extra line (11 px). Right 1/5: small mark emojis stacked from the bottom.
@@ -328,35 +342,116 @@ What it is: the bottom of an [[Info Message]] (star info) or a result box (GYO v
 Static page: <a class="sp-detail" href target="_blank" rel="noopener"><img data-link="logo-..." alt="For more details"><span class="sp-detail-text">for more details.</span><sub class="sp-outarrow">↗</sub></a>
 
 ### [[Planet]]  SPGo.planet(label, {current})   class sp-planet   (data: Go5.SHARED/Fuki-Planets.txt)
-What it is: how a graha is shown wherever it is a RESULT in a Fuki app (current Mahadasha / Antardasha, a year's Mahadasha / Antardasha).
-L1 name as the sheet writes it ("♃ Jupiter"): Impact font (the [[Impact Word]] size, never bold); lime (the current colour) when it is the current one, otherwise #00CCFF (token --color-planet). When Fuki-Planets.txt has a link: 🔗 after the name, and name + 🔗 are ONE pressable link (opens the page in a new tab), with the glow of a [[Glowing Emoji]].
-L2 [[Sanskrit Text]].  L3 [[Tagline Text]] (only if the file has a tagline).
-Compact lists (the "See all Mahadashas" table and its nested Antardashas) stay plain names: no Sanskrit, no tagline, no link. Tables that need only the name + link use the [[Planet Link]].
-Before showing a planet the page must call SPGo.vedicLoad('planets') (DSS Fuki does it when it loads the Dashas).
+Applicable: a graha shown as a RESULT in a Fuki app (current Mahadasha / Antardasha, a year's Mahadasha / Antardasha)
+Line 1: name as the sheet writes it ("♃ Jupiter"), small [[Planet Picture]] in front
+- Font: Impact, size of the [[Impact Word]], never bold
+- Colour: lime (the current colour) when it is the current one, otherwise #00CCFF (token --color-planet)
+- Link: when Fuki-Planets.txt has one, 🔗 after the name; name + 🔗 are ONE pressable link (new tab) with the glow of a [[Glowing Emoji]]
+Line 2: [[Sanskrit Text]]
+Line 3: [[Tagline Text]] (only if the file has one)
+Notes:
+- Compact tables (See all Mahadashas and its nested Antardashas) use the [[Planet Link]]: name only, pressable
+- Before showing a planet: SPGo.vedicLoad('planets')
 
-### [[Vedic Terms Files]]  Go5.SHARED/Fuki-Planets.txt  (later Fuki-Houses.txt, Fuki-Signs.txt)
-What it is: the Sanskrit name, roman spelling, tagline and link of every Vedic term, ONE txt per kind, always the same columns: key | Sanskrit | roman | tagline | link  (+ a 6th: signs = degrees, houses = classes). Files: Fuki-Planets.txt, Fuki-Signs.txt, Fuki-Houses.txt. SPGo.vedicLoad(kind) reads it, SPGo.vedicTerm(kind, name) finds a row (letters only, then first 3 letters). Always name the file Fuki-<Kind>.txt so it is easy to find in the long Go5.SHARED list. Never type these words or links in an app's code.
+### [[Vedic Terms Files]]  Go5.SHARED/Fuki-<Kind>.txt
+Applicable: every planet, sign and house in every Fuki app
+Files: Fuki-Planets.txt, Fuki-Signs.txt, Fuki-Houses.txt (always named Fuki-<Kind>.txt)
+Columns: key | name | roman | tagline | link | 6th column
+- Planets: key | Sanskrit | roman | tagline | link
+- Signs: key | Sanskrit | roman | tagline | link | degrees
+- Houses: key | name (Sanskrit + roman together) | Bhava Karaka (planets, comma-separated) | tagline | link | classes
+Read with: SPGo.vedicLoad(kind); find a row with SPGo.vedicTerm(kind, name) (letters only, then first 3 letters)
+Notes:
+- Never type these words or links in an app's code
 
 ### [[Vedic Info Box]]  SPGo.vedicInfo('planets'|'signs'|'houses', label)   class sp-vinfo
-What it is: THE Info Box ([[Info Message]]) of a planet, a zodiac sign or a house; the same for every Fuki app. Lines, top to bottom: name in the Impact font (navy inside the box; a planet with a picture shows it first) · [[Sanskrit Text]] · a SIGN: its degrees and its Lord(s) (from Fuki-Sign-Lords.txt) · a HOUSE: every class it belongs to, one line each (emoji + name, from Fuki-Symbols.txt), BEFORE the tagline · [[Tagline Text]] · [[More-Details Link]] with the Fuki logo (EMPTY link in the file = greyed). Data: Fuki-Planets.txt, Fuki-Signs.txt, Fuki-Houses.txt. Before showing it the page calls SPGo.vedicLoad(kind) and SPGo.symbolsLoad().
+Applicable: a planet, a zodiac sign or a house, pressed anywhere in a Fuki app
+Opens: THE Info Box ([[Info Message]]), the same in every Fuki app
+Lines, top to bottom:
+- Name in the Impact font, navy (a planet with a picture shows it first)
+- [[Sanskrit Text]] (a house: Sanskrit + roman together)
+- Sign: degrees, then Lord(s), each a pressable planet (from Fuki-Sign-Lords.txt)
+- House: Bhava Karaka, each planet pressable; then every class, one line each (emoji + name, from Fuki-Symbols.txt)
+- [[Tagline Text]]
+- [[More-Details Link]] with the Fuki logo (EMPTY link in the file = greyed)
+Data: Fuki-Planets.txt, Fuki-Signs.txt, Fuki-Houses.txt, Fuki-Symbols.txt
+Before showing: SPGo.vedicLoad(kind) and SPGo.symbolsLoad() (the planets are loaded by the box itself)
+Notes:
+- Pressing a planet inside the box replaces it with that planet's box
 
 ### [[Vedic Symbols]]  Go5.SHARED/Fuki-Symbols.txt   (SPGo.sym(text), SPGo.houseSym(text))
-What it is: ONE rule for how Vedic terms are written on screen. A planet or a sign is ALWAYS "symbol + space + English name" (♃ Jupiter, ♌ Leo, 🪐 ♄ Saturn) and a house is ALWAYS 🏡n, whatever way it was typed in a txt file or came from a sheet (jupiter, ♃Jupiter, 1st house, house 1, H1, 🏡 1). The symbols (and the emoji of the house classes 🔺 Trikona, 🧭 Kendra, ⚠️ Dusthana, 🕉️ Moksha, 🌱 Upachaya) are defined only in Fuki-Symbols.txt: kind | key | symbol | English name. Every text that comes from a txt file or a sheet is passed through SPGo.sym before it is shown.
+Applicable: every planet, sign and house written on screen
+Planet or sign: ALWAYS "symbol + space + English name" (♃ Jupiter, ♌ Leo, 🪐 ♄ Saturn)
+House: ALWAYS 🏡n
+Typed any way, shown one way: jupiter, ♃Jupiter, 1st house, house 1, H1, 🏡 1
+Defined only in Fuki-Symbols.txt: kind | key | symbol | English name
+- kind planet or sign: the symbol in front of the name
+- kind class: the house classes 🔺 Trikona, 🧭 Kendra, ⚠️ Dusthana, 🕉️ Moksha, 🌱 Upachaya
+- kind label: a word used in the Info Box, no symbol (Bhava Karaka)
+Notes:
+- Every text from a txt file or a sheet is passed through SPGo.sym before it is shown
 
 ### [[Planet Picture]]  class sp-planet-img   (data: Go5.SHARED/Fuki-Planet-Images.txt: key | link)
-What it is: the small round picture of a planet shown INLINE in front of its name in the [[Planet]] block (Mahadasha, Antardasha) and in the [[Vedic Info Box]]. Height 0.85 em of the Impact name (about the height of its capitals), width automatic. Empty link = no picture (Moon, Rahu, Ketu until the pictures exist). Links live only in the txt.
+Applicable: the [[Planet]] block (Mahadasha, Antardasha) and the [[Vedic Info Box]]
+What: small round picture of the planet, INLINE in front of its name
+Height: 0.85 em of the Impact name (about the height of its capitals)
+Width: automatic
+Notes:
+- Empty link = no picture (Moon, Rahu, Ketu until the pictures exist)
+- Links live only in the txt
 
 ### [[Number Text]]  class sp-num
-What it is: the font of the lot number in GYO (Cormorant Garamond, bold, 1.25 x the button's size because the face is small) for EVERY button that shows only a number: the Day and Year buttons of the date picker and the day / year buttons in its lists (months are words, so they stay Crimson Pro). New number-only buttons get class sp-num; nobody picks another font.
+Applicable: any button that shows only numbers
+- Year buttons, Day buttons
+- Flying Star Fengshui buttons
+- GYO Lots
+Font: Cormorant Garamond
+Style: Bold
+Size: 1.25 × the button's size (the face is small)
+Notes:
+- Date picker: the Day and Year buttons and the day / year buttons in its lists
+- Months are words, so they stay Crimson Pro
+- A new number-only button gets class sp-num; nobody picks another font
 
 ### [[Planet Link]]  class sp-planet-link   (SPGo.planetLink(label); houses and signs: SPGo.termLink(kind, label))
-What it is: the SMALL way to show a planet, a sign or a house inside a table or list (where the big [[Planet]] block is too much): the name in #00CCFF, pressable (glowing), NO 🔗 because it does not leave the app. Pressing it opens THE [[Vedic Info Box]]; the outside link is inside that box. No row for the name in its file = plain text. Used for every column of Fuki's Houses & Signs (🏡 house, sign, Lord).
+Applicable: a planet, a sign or a house inside a table, a list, a sentence or an Info Box (where the big [[Planet]] block is too much)
+Look: the name in #00CCFF, pressable (glowing), NO 🔗 because it does not leave the app
+Press: opens THE [[Vedic Info Box]]; the outside link is inside that box
+No row for the name in its txt: plain text
+Used in: Fuki's Houses & Signs table, the Lagna and Moon Sign, the Lord sentence, the Dasha lists, the Lord and Bhava Karaka lines of an Info Box
+Rule: see [[Pressable Terms]]
+
+### [[Pressable Terms]]  SPGo.planetLink(label)  ·  SPGo.termLink('signs'|'houses', label)
+Rule: every planet, sign and house that has a row in its txt is pressable wherever it appears, and opens the [[Vedic Info Box]]
+Applicable:
+- The basic box: Lagna and Moon Sign
+- Sentences: "<Planet> is the Lord of your 🏡5 & 🏡8."
+- Tables and lists: houses, signs, Lords, Mahadasha and Antardasha names
+- Inside an Info Box: the Lord of a sign, the Bhava Karaka of a house
+Look: the [[Planet Link]]
+Not pressable:
+- Buttons that already do something (e.g. "Sun in Dashas")
+- The name inside the big [[Planet]] block (it has its own link)
+- A name with no row in its txt (shown as plain text)
+Before showing: SPGo.vedicLoad for each kind used, SPGo.symbolsLoad(), SPGo.signLordsLoad()
 
 ### [[Sign Lords File]]  Go5.SHARED/Fuki-Sign-Lords.txt
-What it is: who rules each sign: sign | first lord | second lord ( - = none). SPGo.signLordsLoad() then SPGo.signLords("♌ Leo") -> list of lords. Aquarius = Saturn + Rahu, Scorpio = Mars + Ketu. The planet name inside a lord is what finds its link in Fuki-Planets.txt.
+Applicable: who rules each sign
+Line: sign | first lord | second lord   ( - = none)
+Read with: SPGo.signLordsLoad(), then SPGo.signLords("♌ Leo") -> list of lords
+Two lords: Aquarius = Saturn + Rahu, Scorpio = Mars + Ketu
+Notes:
+- The planet name inside a lord is what finds its row in Fuki-Planets.txt
 
 ### [[Key-Link Files]]  Go5.SHARED/Fuki-Dasha-Links.txt
-What it is: a txt of  key | link  lines for a group of buttons (here the "Find out more" buttons of the Dashas screen: sun … ketu = "<Planet> in Dashas", house-1 … house-12 = "🏡n's Lord in Dashas"). SPGo.keyLinksLoad(file) then SPGo.keyLink(file, key). EMPTY link = the button is greyed out. The owner fills the links in the txt only.
+Applicable: a group of buttons that each open a link (here the "Find out more" buttons of the Dashas screen)
+Line: key | link
+- sun … ketu = "<Planet> in Dashas"
+- house-1 … house-12 = "🏡n's Lord in Dashas"
+Read with: SPGo.keyLinksLoad(file), then SPGo.keyLink(file, key)
+EMPTY link: the button is greyed out
+Notes:
+- The owner fills the links in the txt only
 
 ### [[Dashas Screen]]  (DSS Fuki)
 Box 1 (result box): ID / Lagna / Moon, divider, "Your current Mahadasha is:", the [[Planet]] block, "<Planet> is the Lord of your 🏡5 & 🏡8.", started / year lines, then "Find out more ⤵️" and up to 3 [[External Link Button]]s (the planet in Dashas, then the Lord of each of its houses in Dashas; logo-fuki on the left, ↗ at the end; greyed when Fuki-Dasha-Links.txt has no link yet). Box 2 (its own result box, 24 px below): the current Antardasha with the same Lord line (no buttons).
