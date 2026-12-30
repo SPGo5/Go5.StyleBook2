@@ -29,6 +29,8 @@ fetch("manifest.json").then(function(r){return r.json();}).then(function(m){var 
   /* top bar */
   .sb-top { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: rgba(7,11,42,0.94); border-bottom: 1px solid var(--sb-line); backdrop-filter: blur(6px); }
   .sb-top-title { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .06em; color: #f5f0e8; white-space: nowrap; }
+  .sb-top-logo { height: 38px; width: auto; flex: none; display: block; }
+  .sb-top-logo[hidden] { display: none; }
   .sb-top-space { flex: 1; }
   .sb-find { width: 230px; max-width: 38vw; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--sb-line); background: #0a0f36; color: var(--sb-text); font: 16px 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; }
   .sb-find:focus { outline: 2px solid var(--sb-sky); }
@@ -94,7 +96,8 @@ fetch("manifest.json").then(function(r){return r.json();}).then(function(m){var 
   /* font gallery */
   .sb-fonts { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 16px 0 10px; }
   .sb-fontcard { border: 1px solid var(--sb-line); border-radius: 10px; background: var(--sb-panel); padding: 14px 18px 16px; }
-  .sb-fontname { font-size: 38px; line-height: 1.2; color: #ffffff; }
+  .sb-fonthead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .sb-fontname { font-size: 38px; line-height: 1.2; color: #ffffff; min-width: 0; overflow-wrap: anywhere; }
   .sb-gate { position: fixed; inset: 0; z-index: 9999; background: #05082e; align-items: center; justify-content: center; padding: 16px; }
   .sb-gate-card { max-width: 380px; width: 100%; text-align: center; }
   .sb-gate-title { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 28px; color: #f5f0e8; margin-bottom: 18px; }
@@ -122,7 +125,7 @@ fetch("manifest.json").then(function(r){return r.json();}).then(function(m){var 
   .sb-lightpanel button.sb-xlink:hover, .sb-lightcard button.sb-xlink:hover, .sb-lightpanel button.sb-xlink[aria-expanded="true"], .sb-lightcard button.sb-xlink[aria-expanded="true"] { color: #0066cc; }
   .sb-lightpanel .sb-xinfo { background: #0b1466; color: #eef0fb; } .sb-lightpanel .sb-xinfo .term, .sb-lightpanel .sb-xinfo a, .sb-lightpanel .sb-xclose { color: #eef0fb; }
   .sb-lightcard { background: #f2f2fa; border-color: #c9cbe6; }
-  .sb-lightcard .sb-fontname { color: #0b1466; } .sb-lightcard .sb-fontsample { color: #2c3366; } .sb-lightcard .sb-fontuse { color: #4a4f80; }
+  .sb-lightcard .sb-fontname { color: #0b1466; } .sb-lightcard .sb-fontuse { color: #4a4f80; }
   @media (max-width: 700px) { .sb-xsample { max-width: none; } .sb-xinfo { width: 100%; } }
   .sb-links { margin: 12px 0; }
   .sb-linkrow { display: grid; grid-template-columns: 190px 1fr; gap: 2px 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--sb-line); }
@@ -131,8 +134,7 @@ fetch("manifest.json").then(function(r){return r.json();}).then(function(m){var 
   .sb-linkurl { grid-column: 1; word-break: break-all; color: #7fd4ff; }
   .sb-linkrow .sb-copy { justify-self: start; }
   @media (max-width: 700px) { .sb-linkrow { grid-template-columns: 1fr auto; } .sb-linkname, .sb-linkwhat { grid-column: 1 / -1; } .sb-linkurl { grid-column: 1; } .sb-linkrow .sb-copy { grid-column: 2; justify-self: end; font-size: 20px; padding: 6px; } }
-  .sb-fontsample { font-size: 22px; line-height: 1.5; color: #dfe3ff; margin-top: 4px; }
-  .sb-fontuse { margin-top: 8px; font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 15.5px; color: var(--sb-dim); }
+  .sb-fontuse { flex: 0 1 42%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 15px; line-height: 1.35; color: var(--sb-dim); padding-top: 6px; }
 
   /* live samples: drawn with the REAL shared styles on an app-like navy background */
   .sb-demo { margin: 30px 0 30px; padding: 22px 18px 18px; border-radius: 10px; border: 1px solid var(--sb-line); background: radial-gradient(ellipse at 50% 0%, #00008f 0%, #000073 45%, #00004a 100%); position: relative; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
@@ -157,12 +159,12 @@ fetch("manifest.json").then(function(r){return r.json();}).then(function(m){var 
     .sb-col h1 { font-size: 36px; }
     .sb-col h2 { font-size: 27px; margin-top: 50px; }
     .sb-col h3 { font-size: 21px; }
+    .sb-top-logo { height: 30px; }
     .sb-top-title { display: none; }                  /* on a phone the bar keeps only Contents, Find and Full screen so all three fit */
     .sb-find { width: auto; flex: 1; min-width: 0; max-width: none; }
     .sb-top-space { display: none; }
     .sb-fontname { font-size: 30px; }
-    .sb-fontsample { font-size: 19px; }
-  }
+    }
   body.sb-full .sb-top-title::after { content: ' · full screen'; font-weight: 400; color: var(--sb-dim); }
 </style>
 </head>
@@ -178,6 +180,7 @@ fetch("manifest.json").then(function(r){return r.json();}).then(function(m){var 
 
 <div class="sb-top">
   <button class="sb-tbtn sb-menu-btn" id="sb-menu" type="button" aria-label="Open the contents">☰ Contents</button>
+  <img class="sb-top-logo" id="sb-logo" alt="" hidden>
   <div class="sb-top-title">SPGo Style Book</div>
   <div class="sb-top-space"></div>
   <input class="sb-find" id="sb-find" type="search" placeholder="Find a term…" aria-label="Find a term">
@@ -196,14 +199,18 @@ fetch("manifest.json").then(function(r){return r.json();}).then(function(m){var 
 (function () {
   'use strict';
   var TXT = 'SPGO-STYLEBOOK.txt';
+  /* the logo before the title: its link is in Go5.SHARED/links.txt (line  logo-stylebook | link ); nothing is hard-coded here */
+  fetch('https://spgo5.github.io/Go5.SHARED/links.txt').then(function (r) { return r.text(); }).then(function (t) {
+    var m = /^logo-stylebook\s*\|\s*(\S+)/m.exec(t); if (!m) return; var im = document.getElementById('sb-logo'); im.onload = function () { im.hidden = false; }; im.src = m[1];
+  }).catch(function () {});
   var FONTS = ['Love Ya Like A Sister', 'Quattrocento Sans', 'Ma Shan Zheng', 'IM Fell English', 'New Tegomin', 'EB Garamond', 'Crimson Pro', 'Klee One', 'Corinthia', 'Grey Qo', 'Orbitron', 'Iansui', 'Cinzel', 'Inter'];
-  var SAMPLES = {
-    'Klee One': '丙午 甲子 日月 天地 吉凶', 'Ma Shan Zheng': '丙午 甲子 日月 天地 吉凶', 'Iansui': '閉 建 除 滿 平 定 執 破',
-    'New Tegomin': 'Bính Ngọ — Bingwu', 'Corinthia': 'What will tomorrow bring?', 'Orbitron': '12:34  0123456789',
-    'Grey Qo': 'SPGo Portal', 'Love Ya Like A Sister': 'My own opinion: lovely day', 'IM Fell English': 'Look up · Go · Another'
-  };
-  var DEFAULT_SAMPLE = 'The quick brown fox · 0123456789 · Tiếng Việt';
 
+  function useStack(t) {   /* the uses of a font, one per line (split at commas outside brackets) */
+    var out = [], cur = '', depth = 0;
+    String(t).split('').forEach(function (c) { if (c === '(') depth++; if (c === ')') depth--; if (c === ',' && !depth) { out.push(cur); cur = ''; } else cur += c; });
+    out.push(cur);
+    return out.map(function (u) { u = u.trim(); return u ? '<span>' + inline(u) + '</span>' : ''; }).join('');
+  }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function lum(hex) { var h = hex.slice(1); if (h.length === 3) h = h.replace(/./g, '$&$&'); var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255;
@@ -276,7 +283,7 @@ fetch("manifest.json").then(function(r){return r.json();}).then(function(m){var 
         out.push('<div class="sb-fonts">' + frows.map(function (r) { var f = r[0].trim(), ex = r.ex, nl = ex.filter(needsLight).length, allLight = ex.length && nl === ex.length, mixed = nl > 0 && nl < ex.length;
           var mx = 0; ex.forEach(function (e) { mx = Math.max(mx, +(e[2] || 16)); }); var H = Math.max(44, Math.ceil(mx * 1.35));      /* the tallest sample of this font sets the height of every sample slot */
           var body = mixed ? ex.filter(function (e) { return !needsLight(e); }).map(function (e) { return xs(f, e, H); }).join('') + '<div class="sb-lightpanel"><div class="sb-lpcap">Shown on a light background, as in the app</div>' + ex.filter(needsLight).map(function (e) { return xs(f, e, H); }).join('') + '</div>' : ex.map(function (e) { return xs(f, e, H); }).join('');
-          return '<div class="sb-fontcard' + (allLight ? ' sb-lightcard' : '') + '"><div class="sb-fontname" style="font-family:\'' + f + '\',serif">' + esc(f) + '</div><div class="sb-fontsample" style="font-family:\'' + f + '\',serif">' + esc(SAMPLES[f] || DEFAULT_SAMPLE) + '</div><div class="sb-fontuse">' + inline(r[1] || '') + '</div>' + body + '</div>'; }).join('') + '</div>'); continue; }
+          return '<div class="sb-fontcard' + (allLight ? ' sb-lightcard' : '') + '"><div class="sb-fonthead"><div class="sb-fontname" style="font-family:\'' + f + '\',serif">' + esc(f) + '</div><div class="sb-fontuse">' + useStack(r[1] || '') + '</div></div>' + body + '</div>'; }).join('') + '</div>'); continue; }
       if (/^@checklist\b/.test(ln)) { closeList(); var crow = []; while (i + 1 < lines.length && / \| /.test(lines[i + 1])) { crow.push(lines[++i].split(' | ')); }
         var groups = [], gmap = {}; crow.forEach(function (r) { var g = r[0].trim(); if (!gmap[g]) { gmap[g] = { name: g, pts: [] }; groups.push(gmap[g]); } gmap[g].pts.push(r.slice(1).join(' | ').trim()); });
         var plain = function (x) { return x.replace(/\[\[(.+?)\]\]/g, '$1'); }, INTRO = 'Audit the app I name (every app if I name none) against the SPGo Style Book, chapter 9 (https://spgo5.github.io/Go5.StyleBook2/). Open the real page at 412 px, 700 x 420 and 1280 x 800, click every button on every screen, and measure with numbers. Answer every point PASS or FAIL with the measured number. Fix every FAIL in the shared files (Go5.SHARED), not in the app, then repeat the audit for ALL apps. Say what you could NOT verify.';
@@ -293,8 +300,8 @@ fetch("manifest.json").then(function(r){return r.json();}).then(function(m){var 
       if ((t = /^-\s+(.*)$/.exec(ln))) { if (listKind !== 'ul' || !list) { closeList(); out.push('<ul>'); list = true; listKind = 'ul'; } out.push('<li>' + inline(t[1]) + '</li>'); continue; }
       if ((t = /^(\d+)\.\s+(.*)$/.exec(ln))) { if (listKind !== 'ol' || !list) { closeList(); out.push('<ol start="' + t[1] + '">'); list = true; listKind = 'ol'; } out.push('<li>' + inline(t[2]) + '</li>'); continue; }
       closeList();
-      var lab = /^([A-Z][A-Za-z0-9 \/-]{1,22}):\s+(.*)$/.exec(ln);
-      out.push('<p>' + (lab ? '<span class="sb-lab">' + esc(lab[1]) + ':</span> ' + inline(lab[2]) : inline(ln)) + '</p>');
+      var lab = /^([A-Z][A-Za-z0-9 \/-]{1,22}):(?:\s+(.*))?$/.exec(ln);   /* a label alone on its line ("Notes:") is allowed: bullets follow */
+      out.push('<p>' + (lab ? '<span class="sb-lab">' + esc(lab[1]) + ':</span> ' + inline(lab[2] || '') : inline(ln)) + '</p>');
     }
     closeList();
     document.getElementById('sb-book').innerHTML = out.join('\n');
