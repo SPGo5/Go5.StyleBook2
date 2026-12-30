@@ -359,7 +359,7 @@ Files: Fuki-Planets.txt, Fuki-Signs.txt, Fuki-Houses.txt (always named Fuki-<Kin
 Columns: key | name | roman | tagline | link | 6th column
 - Planets: key | Sanskrit | roman | tagline | link
 - Signs: key | Sanskrit | roman | tagline | link | degrees
-- Houses: key | name (Sanskrit + roman together) | Bhava Karaka (planets, comma-separated) | tagline | link | classes
+- Houses: key | name (Sanskrit + roman together) | Bhava Karaka: planets (comma-separated) | tagline | link | classes
 Read with: SPGo.vedicLoad(kind); find a row with SPGo.vedicTerm(kind, name) (letters only, then first 3 letters)
 Notes:
 - Never type these words or links in an app's code
@@ -387,7 +387,6 @@ Typed any way, shown one way: jupiter, ♃Jupiter, 1st house, house 1, H1, 🏡 
 Defined only in Fuki-Symbols.txt: kind | key | symbol | English name
 - kind planet or sign: the symbol in front of the name
 - kind class: the house classes 🔺 Trikona, 🧭 Kendra, ⚠️ Dusthana, 🕉️ Moksha, 🌱 Upachaya
-- kind label: a word used in the Info Box, no symbol (Bhava Karaka)
 Notes:
 - Every text from a txt file or a sheet is passed through SPGo.sym before it is shown
 
