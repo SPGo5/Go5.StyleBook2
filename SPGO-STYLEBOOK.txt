@@ -25,6 +25,10 @@ Colours that differ only by transparency are not separate colours: a see-through
 10. Every link to a picture, font or script goes in a txt file (links.txt), never typed in the code.
 11. If you need a component that is not in this book: STOP and ask the owner. Do not invent one.
 12. Before delivering: open every screen at 412 px width, click every button, check the console is empty.
+13. NOTE AT THE TOP OF EVERY FILE (repo files, txt files, Apps Script files): WHAT IT IS | USED BY | NEEDS | IF DELETED. Written when the file is created, updated whenever the file changes or is retired. The first line of every index.html names the app and its repo.
+14. PROOFREADING: when the owner gives the words of a message, a button or a pop-up, check the English of every one: grammar, capital letters, full stops, commas, sense. KEEP every abbreviation the owner uses (Y, M, D, H, DST, EP, HP ...): never guess what it stands for, never expand it. Never change & to "and".
+15. NUMBERS IN TEXT: a number that is a QUANTITY is written in digits (1 book, 2 books, 3 draws). A number that stands for a party or one of a group, as the subject of a sentence, is spelled out (One of them is ready. Two of us agree. This one is fine). Never "two books" or "one book".
+16. CARD COLOURS = WHERE IT GOES: see [[Card Colour Types]]. A row that opens another app is a green portal card, a row that opens a site outside spgo5.github.io is a purple ext card, a row that opens a screen inside the same app is a blue hub card.
 
 Labels used under each term: What it is = its job in plain words. Look = how it looks (font, size, colour). Box, Font, Size, Used for, Optional, Disabled, Behaviour = just what they say.
 
@@ -141,6 +145,16 @@ Box: yes. See-through white (12%) fill, 1 px sky-blue border (25%), rounded 16 p
 Font: Crimson Pro 16 px, white. Pressed: shrinks slightly and turns sky-tinted. A greyed-out card (class grayed) is 35% see-through and not clickable.
 Colour types (hub, portal, external, tool, screen) come from the --color-*-bg / border / glow tokens.
 @demo card
+
+### [[Card Colour Types]]  class card card-hub | card-portal | card-ext | card-tool | card-screen
+What it is: the colour of a [[Card]] tells the person where it goes BEFORE pressing it. Tokens --color-*-bg / border / glow in spgo-core.css.
+Applicable: every Card in every app and in the launcher
+- card-hub (navy, sky border): opens another SCREEN inside the SAME app or launcher (goTo). Never opens a repo.
+- card-portal (green #0CDD08): opens ANOTHER SPGo APP, a different repo under https://spgo5.github.io/ (location.href). Example: Kosame's Jikan, Momo, Tenjiku, Fuki, Kami cards; Fuki's list of Fuki apps; DSS Fuki's Your Sade Sati.
+- card-ext (pink / purple #E0B0FF, purple border): opens a website OUTSIDE https://spgo5.github.io/ in a NEW TAB (window.open, target _blank), for example a Google Sites page. Example: Your own personal Portal FS (vi) (https://sites.google.com/view/fsvi + the ID code in lower case).
+- card-tool (light blue): opens a tool screen of the same app. card-screen (pale): a plain screen row.
+Rule: the type follows the DESTINATION, never the look someone prefers. A card that goes to a screen of its own app is never green or purple.
+Logos: the card icon is the logo of the destination (Go5.SHARED/links.txt, name logo-...).
 
 ### [[Date Picker]]  built by SPGo.datePicker:  [calendar icon] [Day] [Month] [Year]
 What it is: Day, Month and Year are Standard Buttons (class sp-btn sp-dp-btn): Crimson Pro 18 px, about 47 px high. The label above each is Cinzel 11 px, see-through white.
@@ -628,6 +642,7 @@ Screens | The right-hand menu, the info corner and the page backgrounds are the 
 Date | [[Date Labels]]: built only by SPGo.pillars (or SPGo.pillarKeys for a grid). With an hour: Hour, Day, Month, Year and no 12DO. Without an hour: Day, Month, Year, then 12DO. The app builds none itself.
 Date | The date shown on screen, the date in any copied text and the date in the backend call use the same order and the same source.
 Screens | [[Saved Picture]]: the camera / save picture is the shared SPGo.screenshot of the real screen. Operation buttons are marked sp-noshot, nothing else is left out, nothing is drawn by hand, the background is the real picture (not flat), and the app name, logo, profile and footer are in the picture.
+Buttons | [[Card Colour Types]]: every card has the type of its destination (hub = same app, portal = another SPGo app, ext = outside site, new tab). Checked in ALL apps, not only the one changed.
 Buttons | [[External Link Button]]: a button that opens another site shows that site's logo image on the left and the diagonal arrow ↗ after the text (class sp-ext), and opens in a new tab.
 Buttons | Everything clickable is one of the button terms in this book. Everything not clickable is plain text: no box, no border, no glow, no pointer finger.
 Buttons | The main action is the [[Main Button]]; the current choice is the [[Current Button]]; inside a [[Light Box]] the [[Light Button]] is used; choices are [[Choice Tile]]s; small actions are [[Small Button]]s. No local font, size, colour or shape on any button.
@@ -646,5 +661,6 @@ Data | The backend action the app calls exists in the router and is DEPLOYED as 
 Data | The visits row for the app exists in the Stats sheet.
 Delivery | A rule made for one app is made in Go5.SHARED so that every app follows it. The audit was run on ALL apps, not only the one being changed.
 Delivery | The files are complete (never only the changed part), one at a time for repeated names, with the repo name in each caption. Files never loaded by the app are not asked to be uploaded.
+Writing | Rules 14 and 15 of section 0 were followed in every message text: English checked, abbreviations kept, & kept, digits for quantities, words for a party.
 Delivery | The handover file and this book are updated for anything new. A component not in this book is not invented: ask the owner first.
 Delivery | The report says what was changed, what was measured with numbers, and what was NOT verified.
